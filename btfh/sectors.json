@@ -1,0 +1,338 @@
+{
+  "corporation": "Maine First National Bank",
+  "ticker": "MFNB",
+  "ceo": "Matthew Taurineaux",
+  "state_hq": "Maine",
+  "last_updated": "2026-07-09",
+  "total_sectors": 25,
+  "states": {
+    "Maine": {
+      "sectors": [
+        {
+          "sector": "Finance",
+          "revenue": 356163,
+          "margin": 41.75,
+          "growth": 2.37,
+          "wage": 80,
+          "union": null,
+          "status": "State Oligopoly"
+        },
+        {
+          "sector": "Defense",
+          "revenue": 272026,
+          "margin": 36.89,
+          "growth": 2.47,
+          "wage": 90,
+          "union": "UD",
+          "status": "State Monopoly"
+        },
+        {
+          "sector": "Tech",
+          "revenue": 207441,
+          "margin": 44.34,
+          "growth": 2.05,
+          "wage": 80,
+          "union": null,
+          "status": "State Oligopoly"
+        },
+        {
+          "sector": "Agriculture",
+          "revenue": 205511,
+          "margin": 41.17,
+          "growth": 3.51,
+          "wage": 80,
+          "union": null,
+          "status": "State Oligopoly"
+        },
+        {
+          "sector": "Real Estate",
+          "revenue": 166015,
+          "margin": 35.56,
+          "growth": 4.47,
+          "wage": 80,
+          "union": null,
+          "status": null
+        },
+        {
+          "sector": "Mining",
+          "revenue": 163897,
+          "margin": 53.61,
+          "growth": 1.86,
+          "wage": 80,
+          "union": null,
+          "status": "State Monopoly"
+        },
+        {
+          "sector": "Healthcare",
+          "revenue": 149278,
+          "margin": 36.67,
+          "growth": 0.50,
+          "wage": 100,
+          "union": null,
+          "status": null
+        },
+        {
+          "sector": "Transportation",
+          "revenue": 113702,
+          "margin": 38.68,
+          "growth": 2.47,
+          "wage": 80,
+          "union": null,
+          "status": null
+        },
+        {
+          "sector": "Media",
+          "revenue": 105267,
+          "margin": 27.62,
+          "growth": 0.50,
+          "wage": 100,
+          "union": null,
+          "status": null
+        },
+        {
+          "sector": "Energy",
+          "revenue": 96346,
+          "margin": 39.09,
+          "growth": 0.70,
+          "wage": 80,
+          "union": null,
+          "status": null
+        }
+      ],
+      "total_revenue": 1833639,
+      "avg_margin": 39.48,
+      "sector_count": 10
+    },
+    "Kentucky": {
+      "sectors": [
+        {
+          "sector": "Mining",
+          "revenue": 211762,
+          "margin": 38.37,
+          "growth": 1.48,
+          "wage": 80,
+          "union": null,
+          "status": null
+        },
+        {
+          "sector": "Defense",
+          "revenue": 71763,
+          "margin": 33.43,
+          "growth": 1.98,
+          "wage": 80,
+          "union": null,
+          "status": null
+        }
+      ],
+      "total_revenue": 283525,
+      "avg_margin": 35.9,
+      "sector_count": 2
+    },
+    "Oklahoma": {
+      "sectors": [
+        {
+          "sector": "Mining",
+          "revenue": 197122,
+          "margin": 43.87,
+          "growth": 1.97,
+          "wage": 80,
+          "union": null,
+          "status": null
+        }
+      ],
+      "total_revenue": 197122,
+      "avg_margin": 43.87,
+      "sector_count": 1
+    },
+    "Utah": {
+      "sectors": [
+        {
+          "sector": "Mining",
+          "revenue": 170664,
+          "margin": 43.94,
+          "growth": 1.98,
+          "wage": 80,
+          "union": null,
+          "status": null
+        },
+        {
+          "sector": "Defense",
+          "revenue": 151947,
+          "margin": 27.29,
+          "growth": 1.98,
+          "wage": 80,
+          "union": "UD",
+          "status": null
+        }
+      ],
+      "total_revenue": 322611,
+      "avg_margin": 35.62,
+      "sector_count": 2
+    },
+    "Mississippi": {
+      "sectors": [
+        {
+          "sector": "Mining",
+          "revenue": 116708,
+          "margin": 41.51,
+          "growth": 1.97,
+          "wage": 80,
+          "union": null,
+          "status": null
+        }
+      ],
+      "total_revenue": 116708,
+      "avg_margin": 41.51,
+      "sector_count": 1
+    },
+    "Idaho": {
+      "sectors": [
+        {
+          "sector": "Defense",
+          "revenue": 113973,
+          "margin": 30.09,
+          "growth": 1.86,
+          "wage": 80,
+          "union": null,
+          "status": null
+        },
+        {
+          "sector": "Mining",
+          "revenue": 74729,
+          "margin": 41.48,
+          "growth": 1.97,
+          "wage": 80,
+          "union": null,
+          "status": null
+        },
+        {
+          "sector": "Media",
+          "revenue": 21102,
+          "margin": 17.27,
+          "growth": 0.50,
+          "wage": 100,
+          "union": null,
+          "status": null
+        }
+      ],
+      "total_revenue": 209804,
+      "avg_margin": 29.61,
+      "sector_count": 3
+    },
+    "Arkansas": {
+      "sectors": [
+        {
+          "sector": "Mining",
+          "revenue": 99748,
+          "margin": 40.04,
+          "growth": 1.98,
+          "wage": 80,
+          "union": null,
+          "status": null
+        }
+      ],
+      "total_revenue": 99748,
+      "avg_margin": 40.04,
+      "sector_count": 1
+    },
+    "Montana": {
+      "sectors": [
+        {
+          "sector": "Mining",
+          "revenue": 89140,
+          "margin": 49.60,
+          "growth": 2.97,
+          "wage": 80,
+          "union": null,
+          "status": "State Oligopoly"
+        },
+        {
+          "sector": "Tech",
+          "revenue": 84101,
+          "margin": 33.50,
+          "growth": 1.97,
+          "wage": 80,
+          "union": null,
+          "status": null
+        },
+        {
+          "sector": "Agriculture",
+          "revenue": 82594,
+          "margin": 35.73,
+          "growth": 2.47,
+          "wage": 80,
+          "union": null,
+          "status": null
+        }
+      ],
+      "total_revenue": 255835,
+      "avg_margin": 39.61,
+      "sector_count": 3
+    },
+    "Alaska": {
+      "sectors": [
+        {
+          "sector": "Mining",
+          "revenue": 58113,
+          "margin": 32.43,
+          "growth": 0.50,
+          "wage": 100,
+          "union": null,
+          "status": "State Oligopoly"
+        }
+      ],
+      "total_revenue": 58113,
+      "avg_margin": 32.43,
+      "sector_count": 1
+    },
+    "Alabama": {
+      "sectors": [
+        {
+          "sector": "Energy",
+          "revenue": 48022,
+          "margin": 31.11,
+          "growth": 2.20,
+          "wage": 80,
+          "union": null,
+          "status": null
+        }
+      ],
+      "total_revenue": 48022,
+      "avg_margin": 31.11,
+      "sector_count": 1
+    }
+  },
+  "totals": {
+    "sector_count": 25,
+    "total_revenue": 3412627,
+    "avg_margin": 37.0,
+    "state_count": 11
+  },
+  "sector_breakdown": {
+    "Mining": 9,
+    "Defense": 4,
+    "Finance": 1,
+    "Tech": 2,
+    "Agriculture": 2,
+    "Real Estate": 1,
+    "Healthcare": 1,
+    "Energy": 2,
+    "Transportation": 1,
+    "Media": 2
+  },
+  "union_coverage": {
+    "UD": {
+      "sectors": ["Maine Defense", "Utah Defense"]
+    },
+    "AMU": {
+      "sectors": []
+    }
+  },
+  "priority_actions": [
+    "Optimize wages: Maine Healthcare (100% → 80%), Alaska Mining (100% → 80%), Idaho Media (100% → 80%)",
+    "Protect mining sectors with AMU",
+    "Review Idaho Media (17.27% margin) — consider divestment",
+    "Expand mining sectors in Montana, Oklahoma, Utah",
+    "Coordinate defense sectors with Youngkin via UD"
+  ]
+}
