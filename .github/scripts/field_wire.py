@@ -18,6 +18,7 @@ FEEDS = [
 ]
 MAX_ITEMS = 24
 OUT = "apocrypha/wire.html"
+INDEX = "apocrypha/index.html"
 NS = {"atom": "http://www.w3.org/2005/Atom", "dc": "http://purl.org/dc/elements/1.1/"}
 
 def fetch(url):
@@ -130,10 +131,38 @@ def main():
         )
     if not blocks:
         blocks = ['  <article class="item"><p>The wires are quiet. The machine will listen again on its next round.</p></article>']
+    import hashlib
+    fingerprint = hashlib.sha256("|".join(it["link"] for it in all_items).encode()).hexdigest()[:16]
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            if f"wire-fingerprint: {fingerprint}" in f.read():
+                print("wire unchanged — no commit needed")
+                return
+    except FileNotFoundError:
+        pass
     stamp = datetime.now(timezone.utc).strftime("%B %d, %Y, %H:%M UTC")
     with open(OUT, "w", encoding="utf-8") as f:
-        f.write(PAGE.format(stamp=stamp, items="\n".join(blocks)))
+        f.write(PAGE.format(stamp=stamp, items="\n".join(blocks)) + f"\n<!-- wire-fingerprint: {fingerprint} -->\n")
     print(f"wrote {OUT} with {len(blocks)} items")
+    # Refresh the "Latest from the Field" block on the Index, between its markers.
+    try:
+        with open(INDEX, encoding="utf-8") as f:
+            idx = f.read()
+        teaser = "\n".join(
+            f'          <li><span class="wsrc">{html.escape(it["source"])}</span><br><a href="{html.escape(it["link"], quote=True)}">{html.escape(it["title"])}</a></li>'
+            for it in all_items[:3]
+        )
+        new_idx, n = re.subn(
+            r'(<ul id="wire-items">).*?(</ul>)',
+            lambda m: m.group(1) + "\n" + teaser + "\n        " + m.group(2),
+            idx, flags=re.S,
+        )
+        if n:
+            with open(INDEX, "w", encoding="utf-8") as f:
+                f.write(new_idx)
+            print("index teaser refreshed")
+    except FileNotFoundError:
+        pass
 
 if __name__ == "__main__":
     main()
