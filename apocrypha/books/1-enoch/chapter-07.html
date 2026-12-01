@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1 Enoch — Chapter VII · Apocrypha Index</title>
+<style>
+  :root{ --ground:#0e0d0b; --parchment:#e8e0cf; --gold:#d8b36a; --panel:#17150f; --panel-edge:rgba(216,179,106,.22); --muted:#9a8f77; --serif:Georgia,'Times New Roman',serif; }
+  *{box-sizing:border-box}
+  body{ margin:0; background:var(--ground); color:var(--parchment); font-family:var(--serif); font-size:18px; line-height:1.9; -webkit-font-smoothing:antialiased; padding:0 0 env(safe-area-inset-bottom); }
+  .wrap{ max-width:38rem; margin:0 auto; padding:1.6rem 1.1rem 2.4rem; }
+  .page{ background:var(--panel); border:1px solid var(--panel-edge); border-radius:6px; box-shadow:0 1px 0 rgba(232,224,207,.04) inset, 0 18px 40px -18px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.6); padding:2rem 1.25rem 2.2rem; position:relative; }
+  .page::before{ content:""; position:absolute; inset:5px; border:1px solid rgba(216,179,106,.10); border-radius:3px; pointer-events:none; }
+  .chapter-head{ text-align:center; margin:0 0 1.6rem; }
+  .chapter-head .orn{ display:block; color:var(--gold); font-size:1.15rem; letter-spacing:.35em; margin-bottom:.45rem; opacity:.85; }
+  .chapter-head h1{ font-weight:400; font-size:.98rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin:0; }
+  .chapter-head .sub{ display:block; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:.45rem; }
+  .rule{ width:56px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:1.1rem auto 0; opacity:.6; }
+  .chapter-text{ text-align:justify; text-justify:inter-word; hyphens:auto; -webkit-hyphens:auto; margin:0; }
+  .chapter-text p{ margin:0 0 .9em }
+  .chapter-text p:last-child{ margin-bottom:0 }
+  .chapter-text a{ color:var(--gold); }
+  .vnum{ font-size:.62em; vertical-align:super; line-height:0; color:var(--gold); letter-spacing:.04em; margin-right:.12em; }
+  .gloss{ font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; cursor:pointer; text-decoration:underline dotted var(--gold); text-decoration-thickness:1px; text-underline-offset:.22em; -webkit-tap-highlight-color:transparent; border-radius:2px; }
+  .gloss:focus-visible{ outline:1px solid var(--gold); outline-offset:3px; }
+  .gloss:active{ color:var(--gold) }
+  .gloss-card{ position:fixed; left:0; right:0; bottom:0; z-index:50; margin:0 auto; max-width:38rem; background:#12100b; border-top:1px solid var(--panel-edge); box-shadow:0 -14px 34px rgba(0,0,0,.85); padding:1.15rem 1.25rem calc(1.2rem + env(safe-area-inset-bottom)); transform:translateY(110%); transition:transform .22s ease; visibility:hidden; }
+  .gloss-card.open{ transform:translateY(0); visibility:visible; }
+  .gloss-card .greek{ font-size:1.7rem; line-height:1.25; color:var(--gold); margin:0 0 .15rem; }
+  .gloss-card .translit{ font-size:.9rem; font-style:italic; letter-spacing:.06em; color:var(--muted); margin:0 0 .65rem; }
+  .gloss-card .meaning{ font-size:.95rem; line-height:1.65; color:var(--parchment); margin:0; padding-right:2rem; }
+  .gloss-card .close{ position:absolute; top:.55rem; right:.6rem; width:2.2rem; height:2.2rem; display:flex; align-items:center; justify-content:center; background:none; border:0; color:var(--muted); font-size:1.35rem; cursor:pointer; border-radius:50%; -webkit-tap-highlight-color:transparent; }
+  .chapter-nav{ display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin:2.1rem .2rem 0; font-size:.82rem; letter-spacing:.09em; text-transform:uppercase; }
+  .chapter-nav a, .chapter-nav span{ color:var(--gold); text-decoration:none; white-space:nowrap; }
+  .chapter-nav a:hover{ text-decoration:underline; text-underline-offset:.25em; }
+  .chapter-nav .dim{ color:var(--muted) }
+  .chapter-nav .sep{ color:var(--muted); opacity:.6 }
+  .contents-list{ list-style:none; margin:0; padding:0; }
+  .contents-list li{ border-bottom:1px solid rgba(216,179,106,.10); padding:.7rem .2rem; }
+  .contents-list a{ color:var(--parchment); text-decoration:none; }
+  .contents-list a:hover{ color:var(--gold); }
+  .contents-list .soon{ color:var(--muted); font-style:italic; }
+  .note{ font-size:.92rem; color:#cfc5ab; }
+  .atlas{ margin:2.6rem auto 0; max-width:38rem; padding:1.3rem 1.1rem 0; border-top:1px solid rgba(216,179,106,.14); text-align:center; }
+  .atlas .atlas-title{ font-size:.68rem; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); margin:0 0 .7rem; }
+  .atlas nav{ display:flex; flex-wrap:wrap; justify-content:center; gap:.35rem .9rem; font-size:.82rem; }
+  .atlas nav a{ color:var(--gold); text-decoration:none; }
+  .atlas .dot{ color:var(--muted); opacity:.55 }
+  @media (min-width:540px){ body{font-size:19px} .page{padding:2.6rem 2rem 2.8rem} }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <article class="page">
+    <header class="chapter-head">
+      <span class="orn" aria-hidden="true">❦</span>
+      <h1>1 Enoch</h1>
+      <span class="sub">Chapter VII</span>
+      <div class="rule" aria-hidden="true"></div>
+    </header>
+    <div class="chapter-text">
+      <p><span class="vnum">1</span>And all the others together with them took unto themselves wives, and each chose for himself one, and they began to go in unto them and to defile themselves with them, and they taught them charms and enchantments, and the cutting of roots, and made them acquainted with plants.</p><p><span class="vnum">2</span>And they became pregnant, and they bare great <button class="gloss" data-gr="γίγαντες" data-tr="gigantes" data-mn="“Giants” — in Greek story, the earth-born brood who stormed heaven. From gē, earth.">giants</button>, whose height was three thousand ells:</p><p><span class="vnum">3</span>Who consumed all the acquisitions of men.</p><p><span class="vnum">4</span>And when men could no longer sustain them, the giants turned against them and devoured mankind.</p><p><span class="vnum">5</span>And they began to sin against birds, and beasts, and reptiles, and fish, and to devour one another’s flesh, and drink the blood.</p><p><span class="vnum">6</span>Then the earth laid accusation against the lawless ones.</p>
+    </div>
+  </article>
+  <nav class="chapter-nav" aria-label="Chapter navigation">
+    <a href="chapter-06.html">← Previous Chapter</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="contents.html">Contents</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="chapter-08.html">Next Chapter →</a>
+  </nav>
+</main>
+
+<footer class="atlas">
+  <p class="atlas-title">Atlas</p>
+  <nav aria-label="Atlas">
+    <a href="https://kairos-coder.github.io/divination/">Digital Divination</a>
+    <span class="dot" aria-hidden="true">·</span>
+    <a href="https://kairos-coder.github.io/gaia/">Gaia</a>
+    <span class="dot" aria-hidden="true">·</span>
+    <a href="https://ealdforn.substack.com">The Ealdforn Sagas</a>
+    <span class="dot" aria-hidden="true">·</span>
+    <a href="https://kairos-coder.github.io/ealdforn/">Ealdforn</a>
+  </nav>
+</footer>
+
+<div class="gloss-card" id="glossCard" role="dialog" aria-live="polite" aria-label="Word gloss">
+  <button class="close" id="glossClose" type="button" aria-label="Close gloss">×</button>
+  <p class="greek" id="glossGreek"></p>
+  <p class="translit" id="glossTranslit"></p>
+  <p class="meaning" id="glossMeaning"></p>
+</div>
+
+<script>
+(function(){
+  var card = document.getElementById('glossCard');
+  var greekEl = document.getElementById('glossGreek');
+  var trEl = document.getElementById('glossTranslit');
+  var mnEl = document.getElementById('glossMeaning');
+  var closeBtn = document.getElementById('glossClose');
+  var active = null;
+  function close(){ card.classList.remove('open'); if (active) active.setAttribute('aria-expanded','false'); active = null; }
+  function open(btn){ greekEl.textContent = btn.getAttribute('data-gr') || ''; trEl.textContent = btn.getAttribute('data-tr') || ''; mnEl.textContent = btn.getAttribute('data-mn') || ''; card.classList.add('open'); if (active && active !== btn) active.setAttribute('aria-expanded','false'); active = btn; btn.setAttribute('aria-expanded','true'); }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.gloss') : null;
+    if (btn){ if (active === btn){ close(); } else { open(btn); } return; }
+    if (e.target === closeBtn || closeBtn.contains(e.target)){ close(); return; }
+    if (card.classList.contains('open') && !card.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && card.classList.contains('open')) close(); });
+})();
+</script>
+</body>
+</html>
