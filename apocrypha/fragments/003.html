@@ -5,16 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fragment 003 — Charon's Price — The Apocrypha Index</title>
 <style>
-  body { background:#0e0d0b; color:#e8e0cf; font-family: Georgia, 'Times New Roman', serif; margin:0; padding:2rem 1.2rem 4rem; line-height:1.65; }
-  main { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 1.4rem; letter-spacing:.03em; }
-  .no { color:#a89878; font-size:.85rem; letter-spacing:.1em; text-transform: uppercase; }
-  blockquote { border-left: 2px solid #d8b36a; margin: 1.4rem 0; padding: .2rem 0 .2rem 1rem; font-style: italic; color:#f0e8d5; }
-  h2 { font-size: 1rem; color:#d8b36a; margin-top: 2rem; letter-spacing:.05em; }
-  .voice { color:#a89878; font-size:.85rem; text-transform: uppercase; letter-spacing:.08em; }
-  a { color:#d8b36a; text-decoration:none; }
-  a:hover { text-decoration: underline; }
-  .src { margin-top:2.4rem; border-top:1px solid #33302a; padding-top:1rem; }
+  :root { --gold:#d8b36a; --gold-bright:#f0d49a; --gold-dim:#8a7038; --hair:rgba(216,179,106,.28); --ghost:rgba(216,179,106,.08); --dim:#b8b0a0; }
+  * { box-sizing:border-box; }
+  body { background: radial-gradient(ellipse 120% 80% at 50% -10%, rgba(216,179,106,.06) 0%, transparent 60%), radial-gradient(ellipse 80% 60% at 50% 110%, rgba(216,179,106,.03) 0%, transparent 50%), #0e0d0b; color:#e8e0cf; font-family: Georgia, 'Times New Roman', serif; margin:0; padding:2rem 1.2rem 4rem; line-height:1.75; font-size:17px; -webkit-font-smoothing:antialiased; }
+  ::selection { background:var(--gold); color:#0e0d0b; }
+  main { max-width:640px; margin:0 auto; }
+  .no { text-align:center; color:var(--gold-dim); font-size:.7rem; letter-spacing:.36em; text-indent:.36em; text-transform:uppercase; }
+  .no::after { content:''; display:block; width:30%; height:1px; margin:1.1rem auto 0; background:linear-gradient(90deg, transparent, var(--hair), transparent); }
+  h1 { text-align:center; font-size:clamp(1.55rem, 4.5vw, 2.1rem); font-weight:normal; letter-spacing:.06em; line-height:1.25; margin:1.6rem 0 .5rem; }
+  blockquote { border-left:2px solid var(--hair); background:linear-gradient(90deg, var(--ghost), transparent 60%); margin:2rem 0 1.4rem; padding:1.4rem 1.4rem 1.4rem 1.6rem; font-style:italic; color:#f0e8d5; font-size:1.05rem; line-height:1.9; }
+  blockquote::first-letter { font-size:2.6rem; line-height:.85; color:var(--gold); font-style:normal; font-weight:bold; }
+  h2 { display:flex; align-items:center; gap:1rem; font-size:.72rem; font-weight:normal; color:var(--gold); margin:2.8rem 0 1.2rem; letter-spacing:.32em; text-indent:.32em; text-transform:uppercase; text-align:center; }
+  h2::before, h2::after { content:''; flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--hair), transparent); }
+  .voice { color:var(--gold-dim); font-size:.78rem; text-transform:uppercase; letter-spacing:.14em; }
+  p { color:#ddd3bd; }
+  a { color:var(--gold); text-decoration:none; transition: color .25s ease, text-shadow .25s ease; }
+  a:hover { color:var(--gold-bright); text-shadow:0 0 18px rgba(216,179,106,.35); }
+  .src { margin-top:2.6rem; border-top:1px solid var(--ghost); padding-top:1.2rem; font-size:.9rem; color:var(--dim); }
+
+  .atlas-footer { margin-top:4rem; padding:2.5rem 0 1rem; text-align:center; }
+  .atlas-footer::before { content:''; display:block; width:40%; height:1px; margin:0 auto 1.6rem; background:linear-gradient(90deg, transparent, rgba(216,179,106,.28), transparent); }
+  .atlas-label { font-size:.62rem; letter-spacing:.4em; text-indent:.4em; text-transform:uppercase; color:#8a7038; margin-bottom:1rem; }
+  .atlas-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem 1.2rem; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; }
+  .atlas-nav a { color:#b8b0a0; white-space:nowrap; }
+  .atlas-nav a:hover { color:#f0d49a; text-shadow:0 0 18px rgba(216,179,106,.35); }
+  .atlas-nav .sep { color:#8a7038; opacity:.4; }
+  @keyframes ink-in { from { opacity:0; transform:translateY(12px);} to { opacity:1; transform:none;} }
+  main, .atlas-footer { animation: ink-in .8s ease-out both; }
 </style>
 </head>
 <body>
@@ -32,5 +49,15 @@
   <p class="src">In the source: <a href="https://kairos-coder.github.io/gaia">GAIA — The Primordial Cosmology</a> — the descent. Terms: <a href="../glossary.html">Charon · The Obol · The Descent</a></p>
   <p><a href="../index.html">&larr; Back to the Index</a></p>
 </main>
+
+<footer class="atlas-footer">
+  <p class="atlas-label">Atlas</p>
+  <nav class="atlas-nav">
+    <a href="https://kairos-coder.github.io/divination/">Digital Divination</a><span class="sep">·</span>
+    <a href="https://kairos-coder.github.io/gaia/">Gaia</a><span class="sep">·</span>
+    <a href="https://ealdforn.substack.com">The Ealdforn Sagas</a><span class="sep">·</span>
+    <a href="https://kairos-coder.github.io/ealdforn/">Ealdforn</a>
+  </nav>
+</footer>
 </body>
 </html>

@@ -5,52 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Apocrypha Index — Ealdforn</title>
 <style>
-  body { background:#0e0d0b; color:#e8e0cf; font-family: Georgia, 'Times New Roman', serif; margin:0; padding:2rem 1.2rem 4rem; line-height:1.6; }
-  main { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 1.7rem; letter-spacing: .04em; text-align:center; margin-bottom:.2rem; }
-  .sub { text-align:center; color:#a89878; font-style: italic; margin-bottom:2.2rem; }
-  table { width:100%; border-collapse: collapse; }
-  td, th { padding:.55rem .4rem; border-bottom: 1px solid #33302a; text-align:left; vertical-align: top; }
-  th { color:#a89878; font-weight: normal; font-size:.85rem; letter-spacing:.08em; text-transform: uppercase; }
-  a { color:#d8b36a; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .src { color:#a89878; font-size:.9rem; }
-  footer { margin-top:3rem; text-align:center; color:#6f6455; font-size:.85rem; }
+  :root { --ink:#0e0d0b; --parchment:#e8e0cf; --dim:#b8b0a0; --gold:#d8b36a; --gold-bright:#f0d49a; --gold-dim:#8a7038; --hair:rgba(216,179,106,.28); --ghost:rgba(216,179,106,.08); --measure:640px; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background: radial-gradient(ellipse 120% 80% at 50% -10%, rgba(216,179,106,.06) 0%, transparent 60%), radial-gradient(ellipse 80% 60% at 50% 110%, rgba(216,179,106,.03) 0%, transparent 50%), var(--ink); color:var(--parchment); font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:1.75; min-height:100vh; -webkit-font-smoothing:antialiased; }
+  ::selection { background:var(--gold); color:var(--ink); }
+  a { color:var(--gold); text-decoration:none; transition: color .25s ease, text-shadow .25s ease; }
+  a:hover { color:var(--gold-bright); text-shadow:0 0 18px rgba(216,179,106,.35); }
+  .sanctum { max-width:var(--measure); margin:0 auto; padding:0 1.25rem; }
+  .sigil-header { text-align:center; padding:3.5rem 0 2.5rem; }
+  .sigil-header::before, .sigil-header::after { content:''; display:block; width:60%; height:1px; margin:0 auto; background:linear-gradient(90deg, transparent, var(--hair), transparent); }
+  .sigil-header::before { margin-bottom:2rem; } .sigil-header::after { margin-top:2rem; }
+  .sigil-ornament { font-size:1.6rem; color:var(--gold); letter-spacing:.6em; text-indent:.6em; display:block; margin-bottom:.75rem; opacity:.85; text-shadow:0 0 30px rgba(216,179,106,.25); }
+  .sigil-header h1 { font-size:clamp(1.8rem, 5vw, 2.6rem); font-weight:normal; letter-spacing:.14em; text-indent:.14em; text-transform:uppercase; line-height:1.2; }
+  .sigil-header .description { max-width:480px; margin:1.6rem auto 0; font-size:.98rem; color:var(--dim); font-style:italic; line-height:1.8; }
+  .section-rule { display:flex; align-items:center; gap:1rem; margin:2.8rem 0 1.6rem; font-size:.72rem; letter-spacing:.36em; text-indent:.36em; text-transform:uppercase; color:var(--gold); }
+  .section-rule::before, .section-rule::after { content:''; flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--hair), transparent); }
+  .fragment-table { width:100%; border-collapse:collapse; }
+  .fragment-table tr { border-bottom:1px solid var(--ghost); transition:background .3s ease; }
+  .fragment-table tr:first-child { border-top:1px solid var(--ghost); }
+  .fragment-table tr:hover { background:var(--ghost); }
+  .fragment-table td { padding:1rem .5rem; vertical-align:baseline; }
+  .frag-num { font-size:.72rem; letter-spacing:.2em; color:var(--gold-dim); width:3rem; white-space:nowrap; }
+  .frag-title { font-size:1rem; }
+  .frag-title a { color:var(--parchment); display:block; }
+  tr:hover .frag-title a { color:var(--gold-bright); }
+  .frag-origin { font-size:.82rem; color:var(--dim); font-style:italic; text-align:right; white-space:nowrap; }
+  .glossary-line { margin-top:1.4rem; font-size:.95rem; color:var(--dim); font-style:italic; }
+  .doors-group-label { font-size:.68rem; letter-spacing:.3em; text-indent:.3em; text-transform:uppercase; color:var(--gold-dim); margin:2rem 0 .75rem; padding-left:.25rem; }
+  .door-list { list-style:none; }
+  .door-list li { border-bottom:1px solid var(--ghost); }
+  .door-list li:first-child { border-top:1px solid var(--ghost); }
+  .door-list a { display:flex; align-items:center; padding:.85rem .5rem; color:var(--parchment); font-size:.95rem; transition: color .25s ease, padding-left .3s ease, background .3s ease; }
+  .door-list a::before { content:'❧'; color:var(--gold-dim); font-size:.75rem; margin-right:.85rem; opacity:0; transform:translateX(-6px); transition: opacity .3s ease, transform .3s ease; }
+  .door-list a:hover { color:var(--gold-bright); padding-left:.85rem; background:var(--ghost); text-shadow:none; }
+  .door-list a:hover::before { opacity:1; transform:none; }
+  .door-flagship { color:var(--gold) !important; font-weight:bold; }
+  .door-flagship::after { content:' ✦'; color:var(--gold); font-size:.7em; margin-left:.35rem; }
+  .atlas-footer { margin-top:4rem; padding:2.5rem 0 3.5rem; text-align:center; }
+  .atlas-footer::before { content:''; display:block; width:40%; height:1px; margin:0 auto 1.6rem; background:linear-gradient(90deg, transparent, var(--hair), transparent); }
+  .atlas-label { font-size:.62rem; letter-spacing:.4em; text-indent:.4em; text-transform:uppercase; color:var(--gold-dim); margin-bottom:1rem; }
+  .atlas-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem 1.2rem; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; }
+  .atlas-nav a { color:var(--dim); white-space:nowrap; }
+  .atlas-nav a:hover { color:var(--gold-bright); }
+  .atlas-nav .sep { color:var(--gold-dim); opacity:.4; }
+  @media (max-width:480px) { .sigil-header { padding:2.5rem 0 1.8rem; } .fragment-table td { padding:.8rem .3rem; } .frag-origin { font-size:.72rem; } .atlas-nav { gap:.5rem .8rem; font-size:.7rem; } }
+  @keyframes ink-in { from { opacity:0; transform:translateY(12px);} to { opacity:1; transform:none;} }
+  .sigil-header, .fragment-table, .doors-section, .atlas-footer { animation: ink-in .9s ease-out both; }
+  .doors-section { animation-delay:.2s; } .atlas-footer { animation-delay:.35s; }
 </style>
 </head>
 <body>
-<main>
-  <h1>THE APOCRYPHA INDEX</h1>
-  <p class="sub">Suppressed, misfiled, and variant fragments from the works of Ealdforn — with the arguments they started.</p>
-  <table>
-    <tr><th>No.</th><th>Fragment</th><th>Source</th></tr>
-    <tr>
-      <td>001</td>
-      <td><a href="fragments/001.html">The Wolf's Arithmetic</a></td>
-      <td class="src">The Fyrsthara</td>
-    </tr>
-    <tr>
-      <td>002</td>
-      <td><a href="fragments/002.html">The Book That Is Quoted but Not Canon</a></td>
-      <td class="src">1 Enoch / Jude</td>
-    </tr>
-    <tr>
-      <td>003</td>
-      <td><a href="fragments/003.html">Charon's Price</a></td>
-      <td class="src">Gaia — The Descent</td>
-    </tr>
-    <tr>
-      <td>004</td>
-      <td><a href="fragments/004.html">The Astonishment of the Seeker</a></td>
-      <td class="src">Oxyrhynchus Papyrus 654</td>
-    </tr>
-    <!-- New fragments: add one row per fragment, in order. No fragment is added
-         until its key terms exist in glossary.html. The glossary is the gate. -->
-  </table>
-  <footer>
-    <p><a href="glossary.html">Glossary of the Index</a></p>
-    <p>An Ealdforn archive. Every fragment links to its source; every claim can be checked.</p>
+<div class="sanctum">
+  <header class="sigil-header">
+    <span class="sigil-ornament" aria-hidden="true">✦ ❦ ✦</span>
+    <h1>The Apocrypha Index</h1>
+    <p class="description">Suppressed, misfiled, and variant fragments from the works of Ealdforn — with the arguments they started.</p>
+  </header>
+  <main>
+    <nav class="section-rule"><span>The Fragments</span></nav>
+    <table class="fragment-table">
+      <tbody>
+        <tr><td class="frag-num">001</td><td class="frag-title"><a href="fragments/001.html">The Wolf's Arithmetic</a></td><td class="frag-origin">The Fyrsthara</td></tr>
+        <tr><td class="frag-num">002</td><td class="frag-title"><a href="fragments/002.html">The Book That Is Quoted but Not Canon</a></td><td class="frag-origin">1 Enoch / Jude</td></tr>
+        <tr><td class="frag-num">003</td><td class="frag-title"><a href="fragments/003.html">Charon's Price</a></td><td class="frag-origin">Gaia — The Descent</td></tr>
+        <tr><td class="frag-num">004</td><td class="frag-title"><a href="fragments/004.html">The Astonishment of the Seeker</a></td><td class="frag-origin">Oxyrhynchus Papyrus 654</td></tr>
+        <!-- New fragments are added as rows above this comment. Every term named in a fragment must exist in the glossary before the fragment is committed. -->
+      </tbody>
+    </table>
+    <p class="glossary-line">Every fragment is read against <a href="glossary.html">the Glossary</a> — the gate through which all terms must pass.</p>
+    <section class="doors-section" aria-label="Doors of Ealdforn">
+      <nav class="section-rule"><span>Doors of Ealdforn</span></nav>
+      <p class="doors-group-label">The Realm</p>
+      <ul class="door-list">
+        <li><a href="https://kairos-coder.github.io/divination/" class="door-flagship">Digital Divination</a></li>
+        <li><a href="https://kairos-coder.github.io/gaia/">GAIA — The Primordial Cosmology</a></li>
+        <li><a href="https://ealdforn.substack.com">The Ealdforn Sagas on Substack</a></li>
+      </ul>
+      <p class="doors-group-label">The Books</p>
+      <ul class="door-list">
+        <li><a href="https://www.amazon.com/dp/B0H52WJS5B">The Ealdforn Sagas</a></li>
+        <li><a href="https://www.amazon.com/dp/B0HH9VBNRK">The Ealdforn Fables</a></li>
+        <li><a href="https://www.amazon.com/dp/B0H1YZNGGN">Gaia</a></li>
+        <li><a href="https://www.amazon.com/dp/B0H538BXYW">The Major Arcana</a></li>
+        <li><a href="https://www.amazon.com/dp/B0H56CYD8T">The Chthonic Arcana</a></li>
+        <li><a href="https://www.amazon.com/dp/B0H5G6CFZ7">Fire Deck</a></li>
+      </ul>
+      <p class="doors-group-label">The Threshold</p>
+      <ul class="door-list">
+        <li><a href="https://kairos-coder.github.io/ealdforn/">Ealdforn Home</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="atlas-footer">
+    <p class="atlas-label">Atlas</p>
+    <nav class="atlas-nav">
+      <a href="https://kairos-coder.github.io/divination/">Digital Divination</a><span class="sep">·</span>
+      <a href="https://kairos-coder.github.io/gaia/">Gaia</a><span class="sep">·</span>
+      <a href="https://ealdforn.substack.com">The Ealdforn Sagas</a><span class="sep">·</span>
+      <a href="https://kairos-coder.github.io/ealdforn/">Ealdforn</a>
+    </nav>
   </footer>
-</main>
+</div>
 </body>
 </html>
