@@ -1,5 +1,5 @@
 # Deposit 001 — Threshold
 
-*Seating — First deposit, Gens Lucernia*
+*Founding — First deposit, Gens Lucernia. Text corrected to the house's dictated wording, 2026-11-30.*
 
-Never gild a threshold. Doors are labelled plainly and left to do their work. If a motion adds ornament to an entrance, I will ask what the door opens onto before I vote. Praise comes after the work exists, not before.
+Never gild a threshold. Doors are labeled plainly and left to do their work. Ornament on an entrance prompts the question of what the door opens onto. Praise follows the work, never precedes it.
