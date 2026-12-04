@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101713">
+<title>Digital Divination — Ba Lá Bài</title>
+<style>
+:root{--gold:#e5bd76;--ink:#e8e0cb;--muted:#a3a48f;--night:#101713}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.75;overflow-x:hidden}
+.glow{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 30%,#2a3a2e 0%,#101713 65%);animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.75}to{opacity:1}}
+.fog{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;background:radial-gradient(ellipse at 22% 70%,#b9c3ac55,transparent 55%),radial-gradient(ellipse at 80% 40%,#d2d3c055,transparent 50%);filter:blur(24px);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-6%,3%)}to{transform:translate(7%,-3%)}}
+main{width:min(100% - 34px,600px);margin:auto;padding:38px 0 46px;text-align:center}
+.kicker{font:.65rem Arial,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.cards{font-size:2.2rem;letter-spacing:.35em;margin:20px 0 4px;filter:drop-shadow(0 0 9px #ffd17b66)}
+h1{font-size:clamp(2rem,8.5vw,3.1rem);font-weight:normal;color:#f0dfbd;margin:10px 0 6px;line-height:1.15}
+.sub{font-style:italic;color:var(--muted);margin:0 0 8px}
+hr{border:0;border-top:1px solid #77816b55;margin:26px auto;width:72%}
+p{font-size:1.03rem;margin:0 0 16px}
+.doors{display:grid;gap:13px;margin:26px 0 8px;text-align:left}
+.door{display:block;text-decoration:none;color:var(--ink);padding:17px 18px;border:1px solid #65745b;background:#18231cd9;transition:.25s}
+.door:hover{border-color:var(--gold);background:#263329}
+.door b{display:block;font-weight:normal;color:#f0d7a5;font-size:1.12rem;margin-bottom:3px}
+.door small{color:#a9ad98;font-size:.88rem;line-height:1.55;display:block}
+.num{font:.62rem Arial,sans-serif;letter-spacing:.22em;color:var(--gold);display:block;margin-bottom:5px}
+.charon{font-style:italic;color:#c9c4a8;font-size:.95rem;margin-top:24px}
+footer{margin-top:30px;font:.66rem Arial,sans-serif;letter-spacing:.12em;color:#929887}
+footer a{color:#c0b895}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="fog"></div>
+<main>
+<div class="kicker">Digital Divination · Ealdforn</div>
+<div class="cards">🂡 🂱 🂩</div>
+<h1>Ba lá bài. Một câu hỏi.</h1>
+<p class="sub">Quá khứ · Hiện tại · Tương lai</p>
+<hr>
+<p>Có một bộ bài nhỏ được giữ ở một nơi yên tĩnh trên internet — không quảng cáo, không ồn ào. Bạn rút ba lá, và người giữ cửa sẽ đọc chúng cho bạn. Miễn phí.</p>
+<div class="doors">
+<a class="door" href="https://kairos-coder.github.io/divination/">
+<span class="num">CÁNH CỬA THỨ NHẤT</span>
+<b>Rút bài miễn phí</b>
+<small>Ba lá — Quá khứ, Hiện tại, Tương lai. Đặt câu hỏi của bạn; mọi câu hỏi đều được lắng nghe.</small>
+</a>
+<a class="door" href="https://buy.stripe.com/28E3cv5Na5zDgB28aY2Ji04">
+<span class="num">CÁNH CỬA THỨ HAI</span>
+<b>Lá Bài Cá Nhân — $29</b>
+<small>Một lá bài được làm riêng cho bạn: hình ảnh, lời giải viết riêng, và một trang điện thờ nhỏ chỉ của bạn. Được trao tận tay, không phải gửi hàng loạt.</small>
+</a>
+<a class="door" href="https://www.facebook.com/61574370248602">
+<span class="num">CÁNH CỬA THỨ BA</span>
+<b>Digital Divination trên Facebook</b>
+<small>Nơi những lá bài và những câu chuyện thần thoại được đăng mỗi ngày. Hãy theo dõi, nếu bạn muốn.</small>
+</a>
+</div>
+<p class="charon">Và nếu bạn đi đủ sâu vào bộ bài, bạn sẽ gặp Charon — một đồng xu nhỏ giá $1.61. Đưa nó cho người giữ cửa, và lá bài thật sẽ được trao tận tay bạn. Mọi con đường ở đây đều kết thúc ở đó.</p>
+<footer>DIGITAL DIVINATION · EALDFORN · EST. MMXXV</footer>
+</main>
+</body>
+</html>
