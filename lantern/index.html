@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Lantern — Portal</title>
+<style>
+  :root {
+    --night: #0d0f14;
+    --coal: #161a21;
+    --panel: #1c212b;
+    --brass: #c9a35c;
+    --amber: #e8b34b;
+    --flame: #f2c979;
+    --parchment: #e6dcc4;
+    --dim: #9a917c;
+    --fog: #6b7280;
+    --rule: #333a47;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--parchment);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.06rem;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.1rem 3rem;
+  }
+  header.masthead {
+    text-align: center;
+    padding: 2.2rem 0 1.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .lamp-mark {
+    font-size: 2rem;
+    color: var(--amber);
+    text-shadow: 0 0 18px rgba(232, 179, 75, 0.55);
+    line-height: 1;
+  }
+  h1 {
+    margin: 0.6rem 0 0.3rem;
+    font-size: 2.1rem;
+    letter-spacing: 0.14em;
+    font-variant: small-caps;
+    color: var(--flame);
+    font-weight: normal;
+  }
+  .tagline {
+    color: var(--dim);
+    font-style: italic;
+    margin: 0;
+  }
+  h2 {
+    font-size: 1.25rem;
+    font-variant: small-caps;
+    letter-spacing: 0.08em;
+    color: var(--brass);
+    font-weight: normal;
+    margin: 2.2rem 0 0.7rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.35rem;
+  }
+  p { margin: 0.8rem 0; }
+  .plaque {
+    background: var(--panel);
+    border: 1px solid var(--brass);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+    margin: 1.4rem 0;
+    box-shadow: 0 0 24px rgba(232, 179, 75, 0.08) inset;
+  }
+  .plaque .main { font-size: 1.12rem; color: var(--flame); margin: 0.2rem 0; }
+  .plaque .small { font-size: 0.85rem; color: var(--dim); margin: 0.2rem 0; }
+  .scoreboard {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+  .scoreboard th, .scoreboard td {
+    padding: 0.55rem 0.6rem;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .scoreboard th {
+    color: var(--dim);
+    font-weight: normal;
+    font-variant: small-caps;
+    letter-spacing: 0.06em;
+    font-size: 0.9rem;
+  }
+  .scoreboard .score {
+    text-align: right;
+    font-size: 1.35rem;
+    color: var(--amber);
+    white-space: nowrap;
+  }
+  .scoreboard .voice { color: var(--flame); }
+  .scoreboard .agenda {
+    color: var(--dim);
+    font-variant: small-caps;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .scenes { list-style: none; margin: 1rem 0; padding: 0; }
+  .scenes li {
+    background: var(--coal);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    margin: 0.6rem 0;
+    padding: 0.85rem 1rem;
+  }
+  .scenes a { color: var(--amber); text-decoration: none; }
+  .scenes a:hover, .scenes a:focus { text-decoration: underline; }
+  .scenes .num { color: var(--fog); font-variant: small-caps; letter-spacing: 0.06em; font-size: 0.85rem; display: block; }
+  .scenes .unbuilt { color: var(--fog); font-style: italic; }
+  .note {
+    background: var(--coal);
+    border-left: 3px solid var(--brass);
+    padding: 0.8rem 1rem;
+    margin: 1.6rem 0;
+    color: var(--parchment);
+  }
+  footer {
+    margin-top: 2.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--fog);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  @media (max-width: 30rem) {
+    h1 { font-size: 1.7rem; }
+    body { font-size: 1rem; }
+    .scoreboard .agenda { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="lamp-mark" aria-hidden="true">&#9679;</div>
+    <h1>The Last Lantern</h1>
+    <p class="tagline">Keep the light. Feed whoever knocks.</p>
+  </header>
+
+  <div class="plaque">
+    <p class="main">Keep the light. Feed whoever knocks. Ask no traveler their century.</p>
+    <p class="small">One silver a month. Fog included.</p>
+  </div>
+
+  <h2>The Premise</h2>
+  <p>Tam is the new keeper of the last lantern on the Eald coast &mdash; a light that burns, though nobody told the Admiralty, as the last light by which a certain island can be seen at all. On his first night, in thick fog, something wet knocks at the door holding a letter sealed in green wax.</p>
+  <p>Three voices live in and around the house, and each one wants the keeper for its own story: a rabbit abbot with a quest, the ghost of the keeper who came before, and a cat who would prefer everyone simply stayed home. A wizard named Meridian passes through every so often, unscored and unbothered. The story grows scene by scene, and the keeper chooses whose door to open.</p>
+
+  <h2>The Three Voices</h2>
+  <table class="scoreboard">
+    <tr><th>Voice</th><th>Narrative</th><th style="text-align:right">Score</th></tr>
+    <tr>
+      <td><span class="voice">Widow Senn</span><br>The previous keeper, died 1843. Still does the Tuesday rounds.</td>
+      <td class="agenda">The House</td>
+      <td class="score">6</td>
+    </tr>
+    <tr>
+      <td><span class="voice">Bishop</span><br>A cat. Asleep on the logbook. Cannot be moved.</td>
+      <td class="agenda">The Refusal</td>
+      <td class="score">5</td>
+    </tr>
+    <tr>
+      <td><span class="voice">Brother Anselm</span><br>A rabbit abbot, formerly Prior of St. Bartholomew&rsquo;s, presently displaced.</td>
+      <td class="agenda">The Quest</td>
+      <td class="score">4</td>
+    </tr>
+  </table>
+  <p>Meridian, an ancient wizard, enters every so often as a wild card. He is nobody&rsquo;s decision and cannot be scored.</p>
+
+  <h2>The Story So Far</h2>
+  <p>On night one, a wet rabbit abbot knocked with a green-sealed letter, and Tam waited. The house drew the keeper up the stairs &mdash; past the seventh step, which complains when someone is meant to hear it &mdash; to the gallery rail worn by the Widow Senn&rsquo;s grip, and to the letter she never opened, hidden eighty years behind the lamp-room reflector.</p>
+  <p>Anselm was brought in by the fire, as the plaque demands, and confessed the brothers had sent him away before the bells stopped. The green seal was broken: the island is forgetting itself, a room a night, and the lantern is the last light it can be seen by. <em>&ldquo;Send us a keeper. Not a soldier. Not a priest. Not a king. Someone who knows how to keep a light burning when nobody comes.&rdquo;</em> And bring the bell-clapper &mdash; the great bell&rsquo;s brass clapper, which bears the first keeper&rsquo;s name and is not on the island.</p>
+  <p>Senn&rsquo;s letter, when read, undid eighty years: her husband Edmund&rsquo;s ship, the <em>Amity</em>, had never sailed the night she trimmed the wick till dawn for it. At dawn the fog lifted, the <em>Amity</em> came in late as always, and Senn crossed her threshold at last and went down to meet it, leaving her charge: keep the house, move the kettle if it vexes you, leave the seventh step.</p>
+  <p>The sea withdrew in a perfectly straight line, and Tam crossed the seabed road with Anselm to the island in pieces &mdash; gaps where rooms had been forgotten, a crooked bell tower, three green bells, a rope kept clean for three hundred years, an empty loop, and a brass plate with a name deliberately scratched away. Tam listened, and the <em>Amity</em>&rsquo;s bell answered across the water. He rang the great bell once by hand, then twice more &mdash; three in all, as Bishop ordered, so a ship knows the light&rsquo;s still lit &mdash; and the island answered: knocks beneath the foundations, windows returning to the missing dormitory, Brother Oswin asking about tea.</p>
+  <p>Home again ahead of the tide, two keepers gave two hiding places for the clapper. Senn, from beyond the point, named the cupboard under the stairs. Bishop named the lamp room, behind the reflector, where she always kept things. The cat was right: the clapper lay behind the reflector, its name worn smooth, and it hangs now in the lantern house, ready for the next low tide. The cupboard held spare wicks, a tin that will not be discussed, and a wizard.</p>
+  <p>Still open: the first keeper&rsquo;s name, written on the logbook&rsquo;s first page, read so far only by the cat asleep on it; the name scratched off the tower&rsquo;s brass plate; the crossing at the next low tide to hang the clapper in the great bell. And beyond all of it, the road the cat and the rabbit are now bound to walk &mdash; to Ealdforn Abbey, where the Morning Office has been kept, unbroken, for three hundred years.</p>
+
+  <h2>Scenes</h2>
+  <ul class="scenes">
+    <li>
+      <span class="num">Scene One</span>
+      <a href="scene-01.html">Night One</a> &mdash; fog, a cat on a logbook, and a knock at the door.
+    </li>
+    <li>
+      <span class="num">Scene Two</span>
+      <span class="unbuilt">The next scene &mdash; not yet built.</span>
+    </li>
+  </ul>
+
+  <div class="note">
+    <p style="margin:0">This story is built one scene at a time. The next scene will be built by the next AI the keeper chooses &mdash; each new page picks up the story where this one sets it down.</p>
+  </div>
+
+  <footer>
+    <p>The Last Lantern &mdash; a story in scenes. Pay: one silver a month, and fog.</p>
+  </footer>
+
+</div>
+</body>
+</html>
