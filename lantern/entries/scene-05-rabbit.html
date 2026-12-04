@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101713">
+<title>The Last Lantern — Scene Five: The Falling Tide</title>
+<style>
+:root{--gold:#e5bd76;--ink:#e0d8c3;--muted:#999987;--green:#879b78;--night:#101713}
+*{box-sizing:border-box}
+body{margin:0;background:#101713;color:var(--ink);font-family:Georgia,serif;line-height:1.75;overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:-3;background:linear-gradient(to bottom,#10191d 0%,#263b3c 55%,#806d55 100%);animation:dawn 40s ease-in-out infinite alternate}
+@keyframes dawn{0%{filter:brightness(.48) saturate(.65)}100%{filter:brightness(1.2) saturate(.9)}}
+.light{position:fixed;z-index:-1;top:-30%;left:-70%;width:160vw;height:160vh;background:conic-gradient(from 245deg at 50% 50%,transparent 0deg,transparent 20deg,#e9c27b10 34deg,#f6dba52a 40deg,#e9c27b08 46deg,transparent 65deg);transform-origin:50% 50%;animation:sweep 17s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sweep{from{transform:rotate(-17deg)}to{transform:rotate(20deg)}}
+.fog{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.28;background:radial-gradient(ellipse at 20% 75%,#b9c3ac55,transparent 55%),radial-gradient(ellipse at 80% 45%,#d2d3c055,transparent 50%);filter:blur(24px);animation:drift 24s ease-in-out infinite alternate}
+.fog.two{opacity:.15;filter:blur(35px);animation:drift2 32s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-8%,4%) scale(1.1)}to{transform:translate(9%,-3%) scale(1.3)}}
+@keyframes drift2{from{transform:translate(10%,0)}to{transform:translate(-12%,5%)}}
+main{width:min(100% - 34px,620px);margin:auto;padding:25px 0 40px}
+header{text-align:center;padding:13px 0 24px}
+.kicker,.eyebrow{font:.65rem Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(2.3rem,9vw,3.5rem);line-height:1.05;font-weight:normal;color:#f0dfbd;margin:13px 0}
+.subtitle{font-style:italic;color:#b6b7a6}
+.lamp{font-size:2.6rem;display:inline-block;filter:drop-shadow(0 0 8px #ffd17b);animation:flicker 3s infinite alternate}
+@keyframes flicker{0%,100%{filter:drop-shadow(0 0 8px #ffd17b)}45%{filter:drop-shadow(0 0 19px #ffd17b)}53%{filter:drop-shadow(0 0 5px #ffd17b)}}
+hr{border:0;border-top:1px solid #77816b55;margin:27px 0}
+p{font-size:1.04rem;margin:0 0 19px}
+.dialogue{border-left:2px solid var(--green);padding:5px 0 5px 17px;margin:23px 0;color:#e5d7b9;font-style:italic}
+.landscape{position:relative;height:190px;margin:25px 0;overflow:hidden;border:1px solid #75816a55;background:linear-gradient(#344b4b,#637466 65%,#252a29);border-radius:3px}
+.sun{position:absolute;width:68px;height:68px;border-radius:50%;background:#f3d39b;box-shadow:0 0 35px 15px #f5d9a955;top:23px;right:22%;animation:rise 40s ease-in-out infinite alternate}
+@keyframes rise{from{transform:translateY(24px);opacity:.35}to{transform:translateY(-15px);opacity:1}}
+.island{position:absolute;bottom:37px;left:20%;width:65%;height:80px;background:#202b26;clip-path:polygon(0 85%,12% 65%,22% 70%,40% 30%,55% 46%,69% 12%,83% 43%,100% 78%,100% 100%,0 100%)}
+.tower{position:absolute;bottom:75px;left:57%;width:19px;height:74px;background:#30392f;clip-path:polygon(0 15%,50% 0,100% 15%,90% 100%,10% 100%)}
+.bell{position:absolute;top:-4px;left:5px;width:9px;height:12px;border-radius:50% 50% 35% 35%;background:#899476;animation:ring 5s ease-in-out infinite;transform-origin:top}
+.bell:nth-child(2){left:22px;animation-delay:1s}
+.bell:nth-child(3){left:39px;animation-delay:2s}
+@keyframes ring{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(12deg)}96%{transform:rotate(-12deg)}}
+.seabed{position:absolute;bottom:0;height:42px;width:100%;background:linear-gradient(#64746b,#27352e)}
+.road{position:absolute;bottom:0;left:0;width:100%;height:3px;background:#d5c18c;box-shadow:0 0 13px #d5c18c;animation:road 3s infinite alternate}
+@keyframes road{from{opacity:.35}to{opacity:1}}
+.wave{position:absolute;bottom:34px;width:200%;height:22px;border-top:2px solid #a8bbb2aa;border-radius:50%;animation:wave 9s linear infinite}
+@keyframes wave{from{transform:translateX(-30%)}to{transform:translateX(0)}}
+.caption{text-align:center;color:#aeb19d;font-style:italic;font-size:.78rem;margin-top:9px}
+.scene{position:relative}
+.clapper{display:block;text-align:center;font-size:2.6rem;margin:20px auto;filter:drop-shadow(0 0 8px #d5ad60);animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.marker{font:.65rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--green);margin:27px 0 12px}
+.choices{display:grid;gap:12px;margin:22px 0}
+.choice{display:block;text-decoration:none;color:var(--ink);padding:16px;border:1px solid #65745b;background:#18231cdd;transition:.25s;position:relative;overflow:hidden}
+.choice:before{content:"";position:absolute;top:0;bottom:0;left:-100%;width:50%;background:linear-gradient(90deg,transparent,#e8c88713,transparent);transform:skewX(-20deg);transition:left .7s}
+.choice:hover:before,.choice:focus:before{left:150%}
+.choice:hover{border-color:var(--gold);background:#263329}
+.choice small{display:block;color:#a9ad98;margin-top:5px;font-size:.85rem}
+.choice b{font-weight:normal;color:#f0d7a5;font-size:1.1rem}
+.number{font:.63rem Arial,sans-serif;letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:5px}
+footer{text-align:center;font:.68rem Arial,sans-serif;letter-spacing:.1em;color:#929887}
+footer a{color:#c0b895;text-decoration:none}
+@media(prefers-reduced-motion:reduce)
+{*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky"></div><div class="light"></div><div class="fog"></div><div class="fog two"></div>
+<main>
+<header>
+<div class="kicker">The Last Lantern · The Eald</div>
+<div class="lamp">🏮</div>
+<h1>The Falling Tide</h1>
+<div class="subtitle">Scene Five · The Crossing</div>
+</header>
+<hr>
+<article class="scene">
+<p>At dawn, Tam had said yes.</p>
+<p>"I will cross, when the tide turns. The Abbey, and whatever lies past it. I will bring the clapper."</p>
+<p>Brother Anselm had bowed his head. He had not said thank you. Some promises were too old for thanking.</p>
+<p>Now the tide was turning.</p>
+<p>The first water withdrew from the stones. Then the second. Then the whole sea seemed to draw one long breath and hold it.</p>
+<p>Between the lantern-house and the island, the seabed emerged.</p>
+<div class="landscape">
+<div class="sun"></div><div class="island"></div><div class="tower"><i class="bell"></i><i class="bell"></i><i class="bell"></i></div><div class="seabed"></div><div class="road"></div><div class="wave"></div>
+</div>
+<div class="caption">The island, waiting beyond the water.</div>
+<p>Tam carried the clapper wrapped in sailcloth. It was heavier than brass ought to be. Every few steps it shifted against his side, as if remembering the shape of the hand that had last held it.</p>
+<p>Anselm walked beside him.</p>
+<p>The rabbit abbot had put on his oldest habit. Its hem was salt-stained. One ear bent forward; the other listened behind them.</p>
+<div class="dialogue">"Do you hear it?" Anselm asked.</div>
+<p>"The sea?"</p>
+<p>"No. The silence where the sea should be."</p>
+<p>Tam listened.</p>
+<p>There was no surf. No gulls. No wind. Only their footsteps and the small, irregular knock of the clapper against its wrapping.</p>
+<p>"It will return," Tam said.</p>
+<p>"Everything returns," said Anselm. "The question is whether it returns to the same place."</p>
+<hr>
+<div class="marker">The island remembers</div>
+<p>They were halfway across when the first window appeared.</p>
+<p>It opened in a wall that had been blank a moment before. A little square of yellow light, high above the shore. Someone had lit a candle behind it.</p>
+<p>Anselm stopped walking.</p>
+<p>"The scriptorium."</p>
+<p>"Wasn't it gone?"</p>
+<p>"Yesterday."</p>
+<p>A path emerged next. It wound through the grass towards the monastery, though no path had crossed that ground when they last saw it. Stones settled into the earth with a sound like old teeth finding their sockets.</p>
+<p>Then came a door.</p>
+<p>It stood alone beside the path, oak and iron, with a brass handle polished by generations of hands. There was no wall around it. No building. Just a door, upright and patient.</p>
+<p>Anselm approached it but did not touch the handle.</p>
+<div class="dialogue">"I remember this door," he whispered. "I used to knock three times."</div>
+<p>"Who answered?"</p>
+<p>"I cannot remember."</p>
+<p>He stepped away.</p>
+<p>The door remained.</p>
+<p>Behind them, the distant lantern-house grew smaller. Its window was still lit. Senn had given the house back. <em>A light is only ever lent, dear.</em></p>
+<p>Her thumbprint had faded from the rail. Tam wondered whether the wood remembered it.</p>
+<p>In the good chair, a wizard named Meridian was sleeping. Tam had left him there with a blanket and instructions not to experiment with the kettle.</p>
+<p>He hoped the wizard was obeying.</p>
+<hr>
+<div class="marker">Three green bells</div>
+<p>The island shore received them without a wave.</p>
+<p>Above the monastery, the crooked bell tower leaned into the morning. Three green bells hung beneath its roof.</p>
+<p>They did not ring.</p>
+<p>But as Anselm approached, the nearest bell moved slightly. Then the second. Then the third.</p>
+<p>Not swinging. Turning.</p>
+<p>All three mouths faced the rabbit.</p>
+<p>Anselm's ears lowered.</p>
+<p>"They know me."</p>
+<p>"Is that good?"</p>
+<p>"I have not decided."</p>
+<p>They crossed the courtyard. A window opened in the east wall. A path appeared beneath their feet. Somewhere inside the Abbey, a chair scraped across a floor.</p>
+<p>Then silence.</p>
+<p>At the foot of the tower stood a small stone chamber. Tam recognized it. The brass plate was still fixed to its wall, the name scratched away so thoroughly that even the shape of the letters had been lost.</p>
+<p>Above it, the empty hook waited.</p>
+<p>The great clapper was still wrapped in sailcloth.</p>
+<span class="clapper">🔔</span>
+<p>Anselm stood before the tower door.</p>
+<p>He did not open it.</p>
+<div class="dialogue">"This is where I left," he said.</div>
+<p>"And where you return."</p>
+<p>"No, Tam. This is where I must discover whether I am returning."</p>
+<p>He looked at the three green bells.</p>
+<p>"A monastery is not its stones. Nor its bells. It is what its people remember to do for one another. And ours has forgotten."</p>
+<p>Something moved behind the tower door.</p>
+<p>Three slow knocks came from the other side.</p>
+<p>Anselm looked down at the clapper.</p>
+<p>Then he looked at Tam.</p>
+<p>"The tide will not wait forever, my friend."</p>
+<hr>
+<div class="marker">Decision Five · Three roads</div>
+<p>There are three ways forward. The tower door waits. The sea waits. And somewhere behind them, a cat is making up his mind.</p>
+<div class="choices">
+<a class="choice" href="scene-06.html?pick=rabbit">
+<span class="number">I · THE RABBIT'S ROAD</span>
+<b>Hang the clapper and ring the great bell.</b>
+<small>Give the Abbey its voice. Discover what answers when the silence ends.</small>
+</a>
+<a class="choice" href="scene-06.html?pick=house">
+<span class="number">II · THE WIDOW'S ROAD</span>
+<b>Call back across the water to the lantern-house.</b>
+<small>There are promises behind you, too. Senn's light may have one more thing to teach.</small>
+</a>
+<a class="choice" href="scene-06.html?pick=cat">
+<span class="number">III · THE CAT'S ROAD</span>
+<b>Look for Bishop.</b>
+<small>The cat has followed after all, at his own pace. And he is carrying something he has not yet agreed to surrender.</small>
+</a>
+</div>
+</article>
+<hr>
+<footer>
+<p>KEEP THE LIGHT. FEED WHOEVER KNOCKS.<br>ASK NO TRAVELER THEIR CENTURY.</p>
+<p><a href="../index.html">← LANTERN PORTAL</a> · <a href="scene-04.html">← PREVIOUS SCENE</a></p>
+<p>THE LAST LANTERN · EALDFORN</p>
+</footer>
+</main>
+</body>
+</html>
