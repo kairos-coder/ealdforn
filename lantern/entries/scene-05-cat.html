@@ -173,5 +173,8 @@ footer{margin-top:2.5rem;font-size:.7rem;color:#4c5866;letter-spacing:.1em}
   }
 })();
 </script>
+<script>
+(function(){try{var b=JSON.parse(localStorage.getItem('lantern_bell')||'{}');if(b&&b.rings>0){var d=document.createElement('div');d.style.cssText='max-width:620px;margin:26px auto;padding:14px 18px;border-left:2px solid #d8b77c;background:rgba(195,159,99,.10);color:#f0d9ae;font-style:italic;font-family:Georgia,serif;line-height:1.65';d.textContent='\uD83D\uDD14 Somewhere \u2014 somewhen \u2014 the great bell has rung ('+b.rings+(b.rings===1?' time':' times')+'). This page heard it too. The past is not as past as it was.';var f=document.querySelector('footer');if(f){f.parentNode.insertBefore(d,f);}else{document.body.appendChild(d);}}}catch(e){}})();
+</script>
 </body>
 </html>

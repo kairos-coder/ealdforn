@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10151b">
+<title>The Last Lantern — Scene Six: The Bell Hung</title>
+<style>
+:root{--night:#10151b;--gold:#e9bd70;--pale:#f2dfb9;--ink:#e8e0d0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.7;overflow-x:hidden}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+.sky{position:fixed;inset:0;z-index:-5;overflow:hidden;background:linear-gradient(180deg,#172638 0%,#34434b 37%,#9b7658 75%,#d3a36c 100%);background-size:100% 300%;animation:dawn 40s ease-in-out infinite alternate}
+@keyframes dawn{0%{background-position:0 0}100%{background-position:0 100%}}
+.sky:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,22,.35),transparent 48%,rgba(10,17,20,.65))}
+.sun{position:absolute;width:clamp(100px,23vw,190px);aspect-ratio:1;border-radius:50%;left:68%;bottom:15%;transform:translateX(-50%);background:radial-gradient(circle,#fff0c5 0%,#f3c982 38%,rgba(231,169,100,.25) 72%,transparent 74%);filter:blur(1px);animation:sunrise 40s ease-in-out infinite alternate}
+@keyframes sunrise{from{bottom:4%;opacity:.35}to{bottom:36%;opacity:1}}
+.light-sweep{position:fixed;inset:-40%;z-index:2;pointer-events:none;background:conic-gradient(from 225deg at 50% 50%,transparent 0deg,rgba(255,218,158,.07) 12deg,rgba(255,225,178,.19) 17deg,transparent 30deg,transparent 360deg);animation:sweep 24s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.fog{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.6}
+.fog:before,.fog:after{content:"";position:absolute;left:-30%;width:160%;height:24%;background:radial-gradient(ellipse,rgba(221,227,215,.19),rgba(200,213,208,.08) 30%,transparent 72%);filter:blur(18px)}
+.fog:before{top:48%;animation:fogone 37s ease-in-out infinite alternate}
+.fog:after{top:69%;opacity:.6;animation:fogtwo 51s ease-in-out infinite alternate-reverse}
+@keyframes fogone{from{transform:translateX(-12%) translateY(8px)}to{transform:translateX(14%) translateY(-14px)}}
+@keyframes fogtwo{from{transform:translateX(13%) translateY(-8px)}to{transform:translateX(-16%) translateY(12px)}}
+.vignette{position:fixed;inset:0;z-index:8;pointer-events:none;box-shadow:inset 0 0 18vw 5vw rgba(0,0,0,.72);animation:breathe 8s ease-in-out infinite alternate}
+@keyframes breathe{from{box-shadow:inset 0 0 14vw 4vw rgba(0,0,0,.58)}to{box-shadow:inset 0 0 22vw 7vw rgba(0,0,0,.78)}}
+header{max-width:850px;margin:auto;padding:28px 22px 8px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#d9c9a9}
+header a{color:inherit;text-decoration:none;border-bottom:1px solid #bda67b;padding-bottom:3px}
+main{max-width:760px;margin:auto;padding:12px 22px 100px}
+.kicker{text-align:center;text-transform:uppercase;letter-spacing:.25em;font-size:.72rem;color:#e6bd80;margin:28px 0 10px}
+h1{text-align:center;font-weight:normal;font-size:clamp(2.3rem,9vw,4.6rem);line-height:1.04;margin:0;color:#f4e4c4;text-shadow:0 3px 25px #1b1711}
+.subtitle{text-align:center;color:#d9c7a5;font-style:italic;margin:12px 0 36px}
+.scene-art{position:relative;height:clamp(220px,52vw,370px);margin:0 -12px 32px;overflow:hidden;border-bottom:1px solid rgba(232,197,137,.35);background:linear-gradient(180deg,rgba(15,27,37,.05),rgba(13,22,27,.35))}
+.island{position:absolute;left:0;right:0;bottom:0;height:43%;background:linear-gradient(180deg,#35433f,#19282b 68%);clip-path:polygon(0 58%,8% 49%,16% 55%,23% 32%,31% 40%,40% 25%,48% 37%,57% 19%,65% 34%,73% 28%,82% 48%,90% 38%,100% 51%,100% 100%,0 100%);filter:drop-shadow(0 -8px 16px rgba(0,0,0,.3))}
+.road{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(180deg,rgba(231,202,148,.18),rgba(219,188,137,.02));transform:skewY(-2deg);animation:roadglow 5s ease-in-out infinite alternate}
+@keyframes roadglow{from{opacity:.35}to{opacity:.9}}
+.tower{position:absolute;bottom:30%;left:50%;transform:translateX(-50%);width:100px;height:145px;background:linear-gradient(90deg,#253236,#53605b 48%,#29373a);clip-path:polygon(14% 18%,50% 0,86% 18%,82% 100%,18% 100%);filter:drop-shadow(0 0 12px rgba(0,0,0,.45))}
+.tower:before{content:"";position:absolute;top:10%;left:28%;width:44%;height:23%;background:#182328;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tower:after{content:"";position:absolute;bottom:0;left:39%;width:22%;height:35%;background:#111a1d;border-radius:45% 45% 0 0}
+.bell-frame{position:absolute;left:50%;bottom:70%;transform:translateX(-50%);width:104px;height:85px}
+.bell{position:absolute;bottom:0;width:25px;height:31px;border-radius:48% 48% 20% 20%;background:linear-gradient(90deg,#465b4d,#a2a66b,#3b5644);border:1px solid #a9a177;transform-origin:50% 0;box-shadow:0 0 12px rgba(184,197,132,.2)}
+.bell:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#b4a879;bottom:-5px;left:8px}
+.bell:nth-child(1){left:5px;animation:sway 4.2s ease-in-out infinite}
+.bell:nth-child(2){left:39px;animation:sway 5.1s ease-in-out infinite reverse}
+.bell:nth-child(3){left:73px;animation:sway 4.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.window{position:absolute;width:9px;height:13px;background:#172327;border-radius:50% 50% 0 0;box-shadow:0 0 0 transparent;transition:background 1.2s,box-shadow 1.2s}
+.window.lit{background:#ffe0a0;box-shadow:0 0 12px 5px rgba(255,209,128,.65)}
+.w1{left:36%;bottom:48%}.w2{left:61%;bottom:52%}.w3{left:26%;bottom:37%}.w4{left:71%;bottom:38%}.w5{left:45%;bottom:31%}.w6{left:56%;bottom:40%}
+.lamp{position:fixed;right:18px;top:80px;z-index:3;width:42px;height:60px;border:1px solid rgba(226,188,116,.45);border-radius:45% 45% 25% 25%;background:radial-gradient(ellipse,rgba(255,221,151,.65),rgba(219,157,78,.1) 65%,transparent 70%);filter:drop-shadow(0 0 16px rgba(255,191,95,.4));animation:lamp 3.2s ease-in-out infinite alternate}
+.lamp:after{content:"";position:absolute;bottom:-8px;left:16px;width:8px;height:8px;background:#b98a4f;border-radius:50%}
+@keyframes lamp{from{opacity:.65;filter:drop-shadow(0 0 9px rgba(255,191,95,.25))}to{opacity:1;filter:drop-shadow(0 0 25px rgba(255,191,95,.8))}}
+.water{position:absolute;bottom:4%;left:0;right:0;height:18%;background:linear-gradient(180deg,rgba(115,153,155,.04),rgba(129,165,162,.19),rgba(18,33,39,.1));overflow:hidden}
+.reflection{position:absolute;left:64%;top:0;width:10%;height:100%;background:linear-gradient(180deg,rgba(255,222,160,.45),transparent);filter:blur(7px);animation:waterlight 2.8s ease-in-out infinite alternate}
+@keyframes waterlight{from{transform:translateX(-8px) scaleX(.5);opacity:.3}to{transform:translateX(9px) scaleX(1.5);opacity:.85}}
+.prose{max-width:620px;margin:0 auto}
+p{margin:0 0 1.25em}
+p.first:first-letter{float:left;font-size:3.5em;line-height:.8;padding:.08em .12em 0 0;color:var(--gold)}
+hr{border:0;border-top:1px solid rgba(222,190,137,.25);margin:34px 0}
+.smallcap{font-size:.75rem;text-transform:uppercase;letter-spacing:.19em;color:#d7b77d}
+.interaction{margin:30px 0;padding:23px 20px;border:1px solid rgba(219,185,126,.35);background:linear-gradient(145deg,rgba(30,42,44,.88),rgba(15,24,28,.92));box-shadow:0 15px 45px rgba(0,0,0,.22)}
+.interaction h2{font-weight:normal;font-size:1.45rem;color:#f0d5a2;margin:0 0 8px}
+.interaction p{color:#cfc6b3;font-size:.95rem}
+.hold{display:block;width:100%;padding:17px 14px;margin-top:14px;color:#f5e5c7;background:linear-gradient(180deg,#6a593b,#3e3c30);border:1px solid #b98b68;letter-spacing:.08em;cursor:pointer;touch-action:none;user-select:none;transition:filter .2s,transform .2s}
+.hold:active,.hold.holding{filter:brightness(1.4);transform:scale(.99)}
+.progress{height:4px;background:#263237;margin-top:13px;overflow:hidden}
+.progress span{display:block;width:0;height:100%;background:#e9bd70;transition:width .08s linear}
+.status{min-height:1.6em;margin:12px 0 0!important;color:#e8c08f!important;font-style:italic}
+.door-reveal{display:none;margin-top:18px;padding:10px 18px;border-left:2px solid var(--gold);color:#f0dfbf;background:rgba(10,17,20,.55)}
+.door-reveal.show{display:block;animation:appear 1.3s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.bell-controls{text-align:center}
+.bell-controls button{width:94px;height:94px;border-radius:50%;border:1px solid #d2b174;color:#f4dfb4;background:radial-gradient(circle at 40% 30%,#7c7954,#333f37 65%,#172328);font-size:1rem;cursor:pointer;box-shadow:0 0 8px rgba(217,188,131,.06),0 0 30px rgba(238,199,121,.12);transition:transform .15s,box-shadow .3s}
+.bell-controls button:active{transform:scale(.94);box-shadow:0 0 18px rgba(217,188,131,.12),0 0 45px rgba(238,199,121,.35)}
+.bell-controls button:disabled{opacity:.6;cursor:default}
+.ripple-stage{height:55px;position:relative;overflow:hidden;margin:14px auto 0;max-width:250px}
+.ring{position:absolute;left:50%;top:50%;width:8px;height:8px;border:1px solid rgba(242,213,157,.8);border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0}
+.ring.go{animation:ripple 2.8s ease-out forwards}
+.ring:nth-child(2){animation-delay:.35s}.ring:nth-child(3){animation-delay:.7s}
+@keyframes ripple{0%{opacity:.9;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(12)}}
+.room-line{min-height:2.2em;color:#e8d4a9;font-style:italic;text-align:center;margin:14px 0 0!important}
+.echo{display:none;margin:30px 0;padding:20px 22px;border-left:2px solid #d8b77c;background:linear-gradient(90deg,rgba(195,159,99,.12),transparent);color:#f0d9ae;font-style:italic}
+.echo.show{display:block;animation:appear 2.4s ease both}
+.echo small{display:block;margin-top:9px;font-style:normal;text-transform:uppercase;letter-spacing:.15em;font-size:.68rem;color:#c3a776}
+.decision{margin-top:50px}
+.choice{display:block;text-decoration:none;color:#eee0c4;padding:17px 18px;margin:12px 0;border:1px solid rgba(217,184,125,.3);background:rgba(17,27,31,.82);transition:background .25s,border-color .25s,transform .25s}
+.choice:hover,.choice:focus{background:rgba(81,77,55,.6);border-color:#d5b477;transform:translateX(4px)}
+.choice span{display:block;color:#c5a56f;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+footer{text-align:center;color:#b7aa91;font-size:.8rem;margin-top:55px}
+footer a{color:#d9bd88;text-decoration:none}
+#page-note{font-size:.75rem;color:#b7aa91;text-align:center;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="sky"><div class="sun"></div></div>
+<div class="light-sweep"></div><div class="fog"></div><div class="vignette"></div>
+<div class="lamp" aria-hidden="true"></div>
+<header>
+<a href="../index.html">← The Abbey</a>
+<span>The Last Lantern · VI</span>
+<a href="scene-05-rabbit.html">Previous scene</a>
+</header>
+<main>
+<div class="kicker">The Abbey remembers</div>
+<h1>The Bell Hung</h1>
+<div class="subtitle">Scene Six · The hour the island woke</div>
+<div class="scene-art" aria-label="The Abbey tower at dawn, its bells turning above the island">
+<div class="island"></div>
+<div class="tower">
+<i class="window w1"></i><i class="window w2"></i><i class="window w3"></i>
+<i class="window w4"></i><i class="window w5"></i><i class="window w6"></i>
+</div>
+<div class="bell-frame"><i class="bell"></i><i class="bell"></i><i class="bell"></i></div>
+<div class="road"></div>
+<div class="water"><div class="reflection"></div></div>
+</div>
+<section class="prose">
+<p class="first">Three knocks came from the other side of the tower door.</p>
+<p>Not loud. Not hurried. Three patient little knocks, as if whoever stood within had been waiting a very long time and had no intention of making a fuss about it now.</p>
+<p>Anselm looked at Tam. The clapper lay between them, wrapped in its old sailcloth. Behind them, the island waited in the grey-gold morning. Above them, the three green bells turned slowly on their beams, facing the rabbit.</p>
+<p>“I did not knock,” said Anselm.</p>
+<p>“Nor I,” said Tam.</p>
+<p>“Then I suppose,” said the rabbit, “we must be polite.”</p>
+<p>He put one paw to the latch.</p>
+<p>The door opened inward.</p>
+<p>There stood a small, stooped figure in a brown working habit, with brass dust in the creases of his paws. He was neither old nor young. His ears were notched, his face was unfamiliar, and he held a wooden mallet as though he had only just put it down to answer the door.</p>
+<p>“Brother Tallow,” Anselm whispered.</p>
+<p>The stranger smiled. “You remember me, then.”</p>
+<p>“No,” said Anselm. “I remember that I ought to.”</p>
+<p>Brother Tallow glanced past him at the wrapped clapper. “You have brought the voice home.”</p>
+<p>“The Abbey has forgotten you,” said Tam.</p>
+<p>“The Abbey has forgotten a great many things.” Tallow’s eyes moved to the empty hook above the tower stair. “But it has not forgotten how to listen.”</p>
+<p>He stepped aside. The stair behind him was narrow, worn smooth by feet that no longer appeared in the records. At its top, the great bell waited in the dark.</p>
+<p>Anselm turned to Tam. “I can carry it. I can even hang it. But the bell must be rung by a living hand that has come here freely.”</p>
+<p>He laid the wrapped clapper before Tam.</p>
+<p>“That hand is yours.”</p>
+</section>
+<section class="interaction" id="raising">
+<div class="smallcap">The first work · The empty hook</div>
+<h2>Raise the clapper</h2>
+<p>The sailcloth is damp with the old sea. The hook waits above you. Press and hold until the clapper rises into its place. Do not let go too soon.</p>
+<button class="hold" id="raiseButton" type="button">Press and hold to raise</button>
+<div class="progress"><span id="raiseProgress"></span></div>
+<p class="status" id="raiseStatus" aria-live="polite">The clapper rests in its wrapping.</p>
+</section>
+<section class="prose">
+<p>It was heavier than it looked. The brass had gathered the weight of all the silences it had kept.</p>
+<p>Tam lifted. Anselm steadied the rope. Brother Tallow stood beside the stair and watched with the grave attention of a craftsman seeing a thing returned to its proper use.</p>
+<p>The clapper reached the hook. There was a small, satisfying click.</p>
+<p>For a moment, nothing happened.</p>
+<p>Then, somewhere below, a window opened.</p>
+</section>
+<section class="interaction bell-controls" id="strikePanel">
+<div class="smallcap">The second work · The first note</div>
+<h2>Ring the great bell</h2>
+<p>It has been silent for three hundred years. The Abbey will not ring itself. When you are ready, strike the bell.</p>
+<button id="strikeButton" type="button" disabled aria-label="Strike the great bell">STRIKE</button>
+<div class="ripple-stage" aria-hidden="true"><i class="ring"></i><i class="ring"></i><i class="ring"></i></div>
+<p class="room-line" id="roomLine" aria-live="polite">The bell is waiting for your hand.</p>
+<p class="status" id="strikeStatus">Hang the clapper first.</p>
+</section>
+<section class="prose">
+<p>The first note went through the tower, through the stone beneath Tam’s feet, through the road under the water. It passed into the island like warmth into cold hands.</p>
+<p>And the Abbey began to remember.</p>
+<p>One window lit. Then another. The light did not flare or blaze. It appeared quietly, room by room, as if someone had come home and was lighting the lamps in the ordinary order of things.</p>
+<p>In the old kitchen, the hearth remembered its fire.</p>
+<p>In the scriptorium, a quill rolled from the edge of a desk and stopped beside an unfinished word.</p>
+<p>In the dormitory, blankets settled over beds that had been empty for a hundred winters.</p>
+<p>In the refectory, a long table remembered the sound of bowls being set down.</p>
+<p>In the infirmary, a little lamp burned beside a bed, and a cup of water stood ready.</p>
+<p>In the library, books leaned against one another, glad of the company.</p>
+<p>The island did not rise from the sea. It did not need to. It had been here all along. It had only been unable to remember what it was.</p>
+<p>Across the courtyard, a cat appeared.</p>
+<p>Bishop came at his own pace, as though the whole business of lost monasteries and returned bells were of secondary importance to the proper inspection of a courtyard. In his mouth he carried the logbook. He set it down at Tam’s feet, then sat upon it.</p>
+<p>“He has brought the book,” said Anselm.</p>
+<p>“I can see that,” said Tam.</p>
+<p>“And he is sitting on it.”</p>
+<p>“I can see that too.”</p>
+<p>Bishop blinked. His tail curled around his paws.</p>
+<p>Brother Tallow stood in the tower doorway. For the first time, the morning light reached his face. He looked less like a stranger now. Not because Tam knew him, but because the Abbey did.</p>
+<p>“It will ask,” Tallow said.</p>
+<p>Anselm’s ears lowered. “The first page?”</p>
+<p>“The first page.”</p>
+<p>Bishop rose from the logbook. He placed one paw upon its cover and looked towards the Abbey’s great door.</p>
+<p>Somewhere inside, a latch lifted.</p>
+</section>
+<div class="echo" id="timeEcho" aria-live="polite">
+“The bell is heard.”
+<small id="timeEchoCaption">A sound has crossed the years.</small>
+</div>
+<section class="interaction" id="doorPanel">
+<div class="smallcap">The third work · A room returned</div>
+<h2>What the tower door kept</h2>
+<p>The door stands open. Brother Tallow waits beyond it. Press and hold to look more closely at the room the Abbey forgot.</p>
+<button class="hold" id="doorButton" type="button">Press and hold to see</button>
+<div class="progress"><span id="doorProgress"></span></div>
+<div class="door-reveal" id="doorReveal">
+<p>It is a little workshop. A bench. A brazier. A row of tools hung in their proper places. On the wall is a slate bearing a list of names, each carefully written in the same hand.</p>
+<p>At the bottom, in fresh chalk, someone has written:</p>
+<p style="text-align:center;color:#f0cd8c;font-size:1.2rem">BROTHER TALLOW — BELL-FOUNDER</p>
+<p>He looks over his shoulder at you.</p>
+<p>“There,” he says. “Now the Abbey knows where to find me.”</p>
+</div>
+</section>
+<section class="decision">
+<div class="kicker">Decision Six</div>
+<h2 style="text-align:center;font-weight:normal;color:#f0d6a5">The Abbey is about to ask.</h2>
+<p style="text-align:center;color:#cfc4ad">Bishop has brought the logbook. The first page is waiting. What will you do?</p>
+<a class="choice" data-pick="rabbit" href="scene-07.html?pick=rabbit"><span>Take the tower stair</span>Open the tower door’s inner room — meet who knocked</a>
+<a class="choice" data-pick="house" href="scene-07.html?pick=house"><span>Remain in the courtyard</span>Stay in the courtyard and let the bell’s echo finish its work</a>
+<a class="choice" data-pick="cat" href="scene-07.html?pick=cat"><span>Attend to the keeper of the book</span>Take the logbook from Bishop before the Abbey asks</a>
+<p id="page-note" aria-live="polite">Your chosen road will be kept.</p>
+</section>
+<footer>
+<p>THE LAST LANTERN</p>
+<p><a href="../index.html">Return to the Abbey portal</a></p>
+<p>Keep the light. Feed whoever knocks. Ask no traveler their century.</p>
+</footer>
+</main>
+<script>
+(() => {
+"use strict";
+const params = new URLSearchParams(location.search);
+const branch = params.get("pick");
+const openings = {
+rabbit:"You came to the tower door first. The stair remembers your footsteps, and Brother Tallow has left the workshop lamp burning.",
+house:"You have followed the road of the house. The bell's echo travels out over the water, towards the lantern-house and the one who once kept it.",
+cat:"You have followed the cat's road. Bishop has the logbook, and the Abbey has begun to remember the weight of its first page."
+};
+if (openings[branch]) {
+const p = document.createElement("p");
+p.className = "first";
+p.textContent = openings[branch];
+document.querySelector(".prose").prepend(p);
+}
+const stateKey = "lastLantern.scene06";
+const tallyKey = "lastLantern.choices";
+const bellKey = "lantern_bell";
+const read = key => {
+try { return JSON.parse(localStorage.getItem(key) || "{}"); }
+catch (_) { return {}; }
+};
+const write = (key, value) => {
+try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+catch (_) { return false; }
+};
+let state = read(stateKey);
+let hung = state.hung === true;
+let struck = state.struck === true;
+const raiseButton = document.getElementById("raiseButton");
+const raiseProgress = document.getElementById("raiseProgress");
+const raiseStatus = document.getElementById("raiseStatus");
+const strikeButton = document.getElementById("strikeButton");
+const strikeStatus = document.getElementById("strikeStatus");
+const roomLine = document.getElementById("roomLine");
+const doorButton = document.getElementById("doorButton");
+const doorProgress = document.getElementById("doorProgress");
+const doorReveal = document.getElementById("doorReveal");
+const timeEcho = document.getElementById("timeEcho");
+const timeEchoCaption = document.getElementById("timeEchoCaption");
+function getBellRecord() {
+const record = read(bellKey);
+return {
+rings: Math.max(0, Number(record.rings) || 0),
+last: typeof record.last === "string" ? record.last : null
+};
+}
+function showTimeEcho(record) {
+if (!record.rings) return;
+timeEcho.classList.add("show");
+timeEcho.innerHTML = "The bell has rung " + record.rings +
+(record.rings === 1 ? " time. Its note has not ended here." : " times. Its notes have not ended here.") +
+'<small id="timeEchoCaption"></small>';
+const caption = timeEcho.querySelector("small");
+caption.textContent = "Last heard: " + (record.last ? new Date(record.last).toLocaleString() : "beyond the page");
+}
+showTimeEcho(getBellRecord());
+if (hung) {
+raiseProgress.style.width = "100%";
+raiseButton.textContent = "The clapper is hung";
+raiseButton.disabled = true;
+raiseStatus.textContent = "The hook holds. The bell is ready.";
+strikeButton.disabled = false;
+}
+if (struck) {
+strikeButton.disabled = true;
+strikeButton.textContent = "RUNG";
+strikeStatus.textContent = "The great bell has sounded.";
+roomLine.textContent = "The Abbey remembers. Every window is lit.";
+document.querySelectorAll(".window").forEach(w => w.classList.add("lit"));
+}
+function holdToComplete(button, bar, duration, complete, cancelText) {
+let start = 0, frame = 0, active = false;
+const update = now => {
+if (!active) return;
+const elapsed = now - start;
+bar.style.width = Math.min(100, elapsed / duration * 100) + "%";
+if (elapsed >= duration) {
+active = false;
+cancelAnimationFrame(frame);
+button.classList.remove("holding");
+complete();
+return;
+}
+frame = requestAnimationFrame(update);
+};
+const begin = event => {
+if (event.type === "keydown" && event.repeat) return;
+if (button.disabled || active) return;
+event.preventDefault();
+active = true;
+start = performance.now();
+button.classList.add("holding");
+frame = requestAnimationFrame(update);
+};
+const end = () => {
+if (!active) return;
+active = false;
+cancelAnimationFrame(frame);
+button.classList.remove("holding");
+bar.style.width = "0%";
+if (cancelText) cancelText();
+};
+button.addEventListener("pointerdown", begin);
+button.addEventListener("pointerup", end);
+button.addEventListener("pointerleave", end);
+button.addEventListener("pointercancel", end);
+button.addEventListener("keydown", e => {
+if (e.code === "Space" || e.code === "Enter") begin(e);
+});
+button.addEventListener("keyup", e => {
+if (e.code === "Space" || e.code === "Enter") end();
+});
+button.addEventListener("contextmenu", e => e.preventDefault());
+}
+holdToComplete(raiseButton, raiseProgress, 1500, () => {
+hung = true;
+raiseProgress.style.width = "100%";
+raiseButton.textContent = "The clapper is hung";
+raiseButton.disabled = true;
+raiseStatus.textContent = "Click. The hook takes the weight. The bell is ready.";
+strikeButton.disabled = false;
+strikeStatus.textContent = "The clapper hangs. The next movement is yours.";
+write(stateKey, {hung:true, struck:false});
+document.getElementById("strikePanel").scrollIntoView({behavior:"smooth",block:"center"});
+}, () => { raiseStatus.textContent = "The clapper slips back. Keep holding."; });
+holdToComplete(doorButton, doorProgress, 1250, () => {
+doorReveal.classList.add("show");
+doorButton.textContent = "The room has been seen";
+doorButton.disabled = true;
+doorProgress.style.width = "100%";
+}, () => {});
+let audioContext;
+function chime() {
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+if (!AudioCtx) {
+strikeStatus.textContent = "The bell has sounded in the story. This browser cannot play the chime.";
+return;
+}
+try {
+audioContext = audioContext || new AudioCtx();
+if (audioContext.state === "suspended") audioContext.resume();
+const now = audioContext.currentTime;
+const master = audioContext.createGain();
+master.gain.setValueAtTime(.0001, now);
+master.gain.exponentialRampToValueAtTime(.34, now + .025);
+master.gain.exponentialRampToValueAtTime(.0001, now + 5.2);
+master.connect(audioContext.destination);
+[196,293.66,392,587.33].forEach((frequency,i) => {
+const osc = audioContext.createOscillator();
+const gain = audioContext.createGain();
+osc.type = i === 0 ? "sine" : "triangle";
+osc.frequency.setValueAtTime(frequency,now);
+osc.detune.setValueAtTime(i*2-3,now);
+gain.gain.setValueAtTime(.0001,now);
+gain.gain.exponentialRampToValueAtTime(.22/(i+1),now+.04);
+gain.gain.exponentialRampToValueAtTime(.0001,now+4.8-i*.35);
+osc.connect(gain);
+gain.connect(master);
+osc.start(now);
+osc.stop(now+5.1);
+});
+const buffer = audioContext.createBuffer(1,audioContext.sampleRate*1.1,audioContext.sampleRate);
+const data = buffer.getChannelData(0);
+for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*.2;
+const noise = audioContext.createBufferSource();
+const filter = audioContext.createBiquadFilter();
+const noiseGain = audioContext.createGain();
+filter.type = "lowpass";
+filter.frequency.value = 650;
+noiseGain.gain.setValueAtTime(.0001,now);
+noiseGain.gain.exponentialRampToValueAtTime(.055,now+.015);
+noiseGain.gain.exponentialRampToValueAtTime(.0001,now+1.1);
+noise.buffer = buffer;
+noise.connect(filter);
+filter.connect(noiseGain);
+noiseGain.connect(master);
+noise.start(now);
+} catch (_) {
+strikeStatus.textContent = "The bell has sounded in the story, though this browser could not play the chime.";
+}
+}
+const roomLines = [
+"The kitchen window glows. The hearth remembers its fire.",
+"The scriptorium lights. A quill rolls beside an unfinished word.",
+"The dormitory wakes. Blankets settle over beds long empty.",
+"The refectory returns. Somewhere, bowls are set upon a table.",
+"The infirmary glows. A lamp burns beside a cup of water.",
+"The library opens its eyes. The books lean together again."
+];
+let roomIndex = 0;
+function lightNextRoom() {
+const windows = [...document.querySelectorAll(".window")];
+if (roomIndex < windows.length) windows[roomIndex].classList.add("lit");
+roomLine.textContent = roomLines[roomIndex] || "The Abbey stands whole beneath the morning.";
+roomIndex++;
+if (roomIndex < roomLines.length) setTimeout(lightNextRoom,1450);
+else setTimeout(() => { roomLine.textContent = "All the windows are lit. The Abbey remembers."; },1700);
+}
+function recordBellStrike() {
+const previous = getBellRecord();
+const next = {
+rings: previous.rings + 1,
+last: new Date().toISOString()
+};
+// This is the shared echo mark. Earlier and later scenes read this same key.
+write(bellKey, next);
+showTimeEcho(next);
+return next;
+}
+strikeButton.addEventListener("click", () => {
+if (!hung || struck) return;
+// The persistent cross-scene mark is written at the instant of the strike.
+const bellRecord = recordBellStrike();
+struck = true;
+strikeButton.disabled = true;
+strikeButton.textContent = "RUNG";
+strikeStatus.textContent = "The note travels through stone, water, and memory.";
+chime();
+document.querySelectorAll(".ring").forEach(r => {
+r.classList.remove("go");
+void r.offsetWidth;
+r.classList.add("go");
+});
+write(stateKey,{hung:true,struck:true,bellRings:bellRecord.rings});
+lightNextRoom();
+// The note is not confined to this island.
+setTimeout(() => {
+timeEcho.classList.add("show");
+timeEcho.innerHTML =
+"Far beyond this morning, the bell is heard. In 1843, Senn pauses with her hand upon the lantern-house rail. The flame leans, though no wind has entered. " +
+'<small>The bell has crossed into another year.</small>';
+},2200);
+setTimeout(() => {
+const distant = document.createElement("p");
+distant.className = "echo show";
+distant.textContent = "And at the first keeper's dawn, before the Abbey had forgotten its rooms, someone turns towards the sound. The light on the water trembles. A keeper hears a bell that has not yet been rung.";
+document.querySelector(".prose").appendChild(distant);
+},5200);
+});
+document.querySelectorAll(".choice").forEach(link => {
+link.addEventListener("click", () => {
+const pick = link.dataset.pick;
+const tallies = read(tallyKey);
+tallies[pick] = (Number(tallies[pick]) || 0) + 1;
+tallies.lastChoice = pick;
+tallies.lastScene = 6;
+tallies.lastChosenAt = new Date().toISOString();
+write(tallyKey, tallies);
+write(stateKey,{hung,struck,choice:pick});
+document.getElementById("page-note").textContent =
+"Road recorded: " + pick + ". The Abbey will remember which way you went.";
+});
+});
+if (!hung) raiseStatus.textContent = "The clapper rests in its wrapping. The hook is waiting.";
+})();
+</script>
+</body>
+</html>
