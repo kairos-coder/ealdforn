@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Lantern - Scene Two</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d12;color:#d9cfb8;font:17px/1.65 Georgia,serif;overflow-x:hidden}
+.z{position:fixed;inset:0;pointer-events:none}
+#v{background:radial-gradient(ellipse at 50% 40%,#0000 30%,#05060a 95%);animation:br 9s ease-in-out infinite}
+#b{background:linear-gradient(100deg,#0000 35%,#f0b84f40 50%,#0000 65%);width:200%;left:-50%;animation:s 8s ease-in-out infinite}
+#g{background:radial-gradient(ellipse at 50% -5%,#f0b84f44,transparent 60%);animation:h 8s ease-in-out infinite}
+#f,#h{background:repeating-linear-gradient(100deg,#a9b4c013 0 46px,#0000 46px 120px);animation:d 34s linear infinite}
+#h{background:repeating-linear-gradient(80deg,#a9b4c00d 0 70px,#0000 70px 190px);animation-duration:55s;animation-direction:reverse}
+@keyframes s{0%,100%{transform:translateX(-18%)}50%{transform:translateX(18%)}}
+@keyframes h{50%{opacity:.4}}
+@keyframes br{50%{transform:scale(1.06);opacity:.8}}
+@keyframes d{to{background-position:900px 0}}
+@media(prefers-reduced-motion:reduce){.z{animation:none!important}}
+main{position:relative;max-width:30em;margin:auto;padding:22px 18px 70px}
+nav{display:flex;justify-content:space-between;font-size:14px}
+a{color:#e8b24a}
+h1{font-weight:normal;letter-spacing:.2em;font-size:20px;text-align:center;color:#f0c870;margin:24px 0 4px}
+.sub{text-align:center;font-size:13px;color:#8d8670;margin-bottom:20px;font-style:italic}
+.hid{display:none}
+.br{border-left:2px solid #7a6a3a;padding-left:12px}
+.sn{color:#e8b24a;font-style:italic}
+.r{color:#b9d4a4}
+.fog{color:#aeb9c4}
+.ltr{background:#1b1a12;border:1px solid #5a6a3a;padding:12px 14px;border-radius:3px;font-style:italic;color:#e6dcc0}
+.ltr b{color:#b9d4a4;font-style:normal;font-weight:normal;display:block;margin-bottom:6px}
+.c{display:block;margin:10px 0;padding:14px;background:#171410;color:#f0dfb8;border:1px solid #7a6a3a;border-radius:6px;text-decoration:none}
+.c:active{background:#2c2415}
+.c small{display:block;color:#8d8670;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+</style></head><body>
+<div class="z" id="v"></div><div class="z" id="g"></div><div class="z" id="b"></div><div class="z" id="f"></div><div class="z" id="h"></div>
+<main>
+<nav><a href="../index.html">&larr; portal</a><a href="claude.html">scene one</a><a href="scene-03.html">next &rarr;</a></nav>
+<h1>THE LAST LANTERN</h1>
+<div class="sub">Scene Two: The Letter and the Stairs</div>
+<div id="rabbit" class="br hid"><p>You take the letter. It is warm from his paws and heavier than paper should be. He does not ask you for anything, which is somehow the most persuasive thing he could do.</p></div>
+<div id="house" class="br hid"><p>You leave him dripping on the step and set a foot on the stairs. The seventh step complains.</p><p class="sn">&ldquo;Wipe his feet, dear, and bring him in. I will not have a guest on the step while the keeper goes sightseeing in my stairwell.&rdquo;</p></div>
+<div id="cat" class="br hid"><p>You shut the door. Bishop approves. Three more knocks come, patient as a tide. Then, under the door, slowly, a green-sealed letter.</p></div>
+<p class="fog">The fog leans against the window like something that has come a long way to hear the end of a story.</p>
+<p class="r">So he is brought in by the fire, as the plaque demands. He wipes his feet. Twice. He steams. Bishop looks at the habit, then at you, and shifts to the far side of the logbook in a small act of surrender.</p>
+<p>The rabbit lays the letter on the hearthstone. &ldquo;I am Anselm, of Ealdforn Abbey. I was told only that someone would still be keeping this light.&rdquo; The seal is green wax, pressed with a bell. It breaks cleanly under your thumb. You read it aloud, as it seems to ask.</p>
+<div class="ltr"><b>To the keeper of the last light:</b>We are forgetting ourselves. A room goes out of memory each night, and the abbey with it, and we cannot find the door that was there yesterday. The causeway shows twice a day. Your lantern is the last light we can be seen by.<br><br>Send us a keeper. And bring the bell-clapper.</div>
+<p>The hearth ticks. Anselm watches your face.</p>
+<p>Overhead, a floorboard gives its two-note creak. The kettle is moved exactly one inch. And from the gallery, faint, comes the small dry sound of a thumb along old brass, where a mark was left in 1843.</p>
+<p class="sn">&ldquo;Do read it twice, dear. Letters improve with company. And when you have finished being brave in front of the rabbit, there is a rail upstairs I should like you to see.&rdquo;</p>
+<p><b>What does Tam do?</b></p>
+<a class="c" href="scene-03.html?pick=rabbit"><small>The rabbit's road</small>Cross to the island at first light, when the tide road opens.</a>
+<a class="c" href="scene-03.html?pick=house"><small>The widow's house</small>Climb to the gallery rail, and the letter behind the reflector.</a>
+<a class="c" href="scene-03.html?pick=cat"><small>The cat's refusal</small>Stay by the fire, feed it, and let the night keep its secrets.</a>
+</main>
+<script>
+var p=new URLSearchParams(location.search).get("pick"),e=document.getElementById(p)||document.getElementById("rabbit");
+e.className="br"
+</script>
+</body></html>
