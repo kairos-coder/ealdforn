@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Lantern — Scene V: The Widow's House</title>
+<style>
+:root{--bg:#06080c;--ink:#d8d1c2;--dim:#7d8590;--gold:#f3b54a;--ember:#b86b28;--sea:#0c141d;--fog:rgba(155,175,195,.07)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.68 Georgia,"Times New Roman",serif;min-height:100vh;overflow-x:hidden;position:relative}
+.sky{position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 50% 18%,#141d29 0%,var(--bg) 72%)}
+.beam{position:fixed;top:-20%;left:50%;width:140vmax;height:140vmax;transform-origin:0 0;background:conic-gradient(from 0deg,transparent 0deg,rgba(243,181,74,.055) 14deg,transparent 32deg);animation:sweep 26s linear infinite;pointer-events:none;z-index:-2}
+.fog{position:fixed;inset:0;background:radial-gradient(ellipse at 20% 70%,var(--fog),transparent 55%),radial-gradient(ellipse at 80% 45%,var(--fog),transparent 50%);animation:drift 18s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
+.ripple{position:fixed;top:24%;left:50%;width:14px;height:14px;border:1px solid var(--gold);border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;z-index:2}
+.ripple.go{animation:wave 3.4s cubic-bezier(.16,.84,.44,1) forwards}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes drift{0%{transform:translate(-3%,1%) scale(1)}100%{transform:translate(3%,-2%) scale(1.06)}}
+@keyframes wave{0%{opacity:.85;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(36)}}
+@keyframes hum{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}
+main{max-width:34rem;margin:0 auto;padding:1.25rem 1.2rem 3.5rem}
+nav{display:flex;justify-content:space-between;font:12px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.5rem}
+nav a{color:var(--dim);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{color:var(--gold);border-color:var(--gold)}
+.horizon{position:relative;height:8.5rem;border-radius:10px;background:linear-gradient(180deg,#090d14 0%,#0f1823 64%,#070b10 65%,#05080c 100%);border:1px solid #1b2430;overflow:hidden;margin-bottom:1.5rem;box-shadow:inset 0 -20px 30px rgba(0,0,0,.7)}
+.island{position:absolute;bottom:35%;right:14%;width:6.8rem;height:3.4rem;background:#070a0f;clip-path:polygon(0% 100%,8% 68%,24% 62%,32% 28%,40% 28%,44% 12%,48% 28%,56% 30%,65% 58%,86% 64%,100% 100%)}
+.win{position:absolute;width:4px;height:6px;background:#1a222d;border-radius:1px;transition:background .9s ease,box-shadow .9s ease}
+.win.lit{background:var(--gold);box-shadow:0 0 8px var(--gold),0 0 18px var(--ember)}
+.waterline{position:absolute;top:65%;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,rgba(243,181,74,.25),transparent)}
+.reflect{position:absolute;top:66%;right:14%;width:6.8rem;height:2.6rem;opacity:0;transition:opacity 1.2s ease;background:radial-gradient(ellipse at 50% 0%,rgba(243,181,74,.24),transparent 72%);filter:blur(2px)}
+.reflect.on{opacity:1}
+header{margin-bottom:1.2rem}
+.kicker{font:11px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+h1{font-size:1.45rem;font-weight:normal;letter-spacing:.02em;color:#f2eadb}
+.plaque{margin:1.1rem 0;padding:.75rem .95rem;border-left:2px solid var(--ember);background:rgba(243,181,74,.04);font-style:italic;color:#e6dec8}
+p{margin-bottom:1.05rem}
+.bell-box{margin:1.5rem 0;text-align:center}
+button#ring{background:radial-gradient(circle at 50% 35%,#2b2113,#12100d);color:var(--gold);border:1px solid #69491c;border-radius:999px;padding:.8rem 1.5rem;font:14px/1 Georgia,serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 22px rgba(243,181,74,.14);transition:transform .15s,box-shadow .3s,border-color .3s}
+button#ring:hover{border-color:var(--gold);box-shadow:0 0 28px rgba(243,181,74,.3)}
+button#ring:active{transform:scale(.97)}
+.shaking{animation:hum .35s ease}
+.status{display:block;margin-top:.55rem;font:12px/1.4 system-ui,sans-serif;color:var(--dim);min-height:1.2em}
+.log{border-top:1px solid #1c242e;margin-top:1.3rem;padding-top:1.1rem;opacity:.35;transition:opacity 1s ease}
+.log.awake{opacity:1}
+.choices{display:grid;gap:.65rem;margin-top:1rem}
+.choices a{display:block;padding:.85rem 1rem;border:1px solid #263140;border-radius:8px;background:rgba(15,21,30,.78);color:var(--ink);text-decoration:none;transition:border-color .25s,background .25s,transform .2s}
+.choices a:hover{border-color:var(--gold);background:rgba(243,181,74,.08);color:#fff;transform:translateX(3px)}
+.choices span{display:block;font:11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+</style>
+</head>
+<body>
+<div class="sky"></div><div class="beam"></div><div class="fog"></div>
+<div class="ripple" id="r1"></div><div class="ripple" id="r2"></div>
+<main id="stage">
+<nav><a href="../index.html">← Portal</a><a href="scene-04.html">← Scene IV</a></nav>
+<div class="horizon" aria-hidden="true">
+<div class="island">
+<div class="win" style="left:43%;top:32%"></div>
+<div class="win" style="left:36%;top:48%"></div>
+<div class="win" style="left:50%;top:48%"></div>
+<div class="win" style="left:26%;top:68%"></div>
+<div class="win" style="left:43%;top:68%"></div>
+<div class="win" style="left:60%;top:68%"></div>
+</div>
+<div class="waterline"></div>
+<div class="reflect" id="ref"></div>
+</div>
+<header>
+<div class="kicker">Scene Five · The Widow's House</div>
+<h1>The Bronze Fog-Bell on the Gallery</h1>
+</header>
+<div class="plaque">“Ring the great bell once, now the clapper is home.”</div>
+<p>The great bell itself still hangs across the strait in Ealdforn’s sea-tower, too heavy for any skiff to ferry back—yet its recovered brass clapper sits warm in Tam’s coat pocket, and the house remembers how metal speaks to metal across slack water.</p>
+<p>Widow Senn’s voice lingers in the salt-pitted floorboards like dry lavender: <em>A house on a headland is only half a bell, Tam. Strike the bronze fog-bell by the gallery rail with the abbey’s own tongue. What belongs together answers at its own pitch.</em></p>
+<div class="bell-box">
+<button id="ring" type="button">Strike the Fog-Bell with the Brass Clapper</button>
+<span class="status" id="stat">The strait lies dark; six abbey windows wait unlit.</span>
+</div>
+<section class="log" id="after">
+<p>A single low bronze note rolls off the gallery iron, skims the turning tide, and climbs the island cliff. Across the strait, the great tower bell hums in sympathy—and one by one, warm amber windows kindle in the dark as forgotten rooms remember their doors, their hearths, their names.</p>
+<p>Beside the open logbook, Bishop sets one heavy paw squarely across the braided bell-rope, emerald eyes fixed on Tam.</p>
+<div class="kicker" style="margin-top:1.2rem">Decision Five</div>
+<div class="choices">
+<a href="scene-06.html?pick=rabbit"><span>Follow Brother Anselm</span>Cross now, while the sound still holds the road open</a>
+<a href="scene-06.html?pick=house"><span>Keep the Vigil</span>Stay and keep ringing until the island is whole</a>
+<a href="scene-06.html?pick=cat"><span>Heed Bishop</span>Stop — Bishop is sitting on the rope, and will not move</a>
+</div>
+</section>
+</main>
+<script>
+const btn=document.getElementById('ring'),wins=[...document.querySelectorAll('.win')],stat=document.getElementById('stat'),after=document.getElementById('after'),ref=document.getElementById('ref'),stage=document.getElementById('stage');
+const rooms=['The scriptorium lantern kindles.','The refectory hearth remembers its smoke.','The cloister well reflects starlight.','The infirmary shutters open.','The chapter house table reappears.','Ealdforn Abbey stands whole across the water.'];
+let n=0,ctx;
+function chime(){
+try{
+ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();
+const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+o.type='sine';o.frequency.setValueAtTime(196,t);o.frequency.exponentialRampToValueAtTime(98,t+2.2);
+g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.0008,t+2.4);
+o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+2.4);
+}catch(e){}
+}
+btn.onclick=()=>{
+chime();
+stage.classList.remove('shaking');void stage.offsetWidth;stage.classList.add('shaking');
+['r1','r2'].forEach((id,i)=>{const el=document.getElementById(id);el.classList.remove('go');void el.offsetWidth;setTimeout(()=>el.classList.add('go'),i*320)});
+if(n<wins.length){
+wins[n].classList.add('lit');
+stat.textContent=rooms[n];
+n++;
+if(n===1){ref.classList.add('on');after.classList.add('awake');btn.textContent='Strike Again (1 of 6 Rooms Returned)'}
+else if(n<wins.length){btn.textContent='Strike Again ('+n+' of 6 Rooms Returned)'}
+else{btn.textContent='The Abbey Rings Back in Full'}
+}else{
+stat.textContent='Every window burns gold; the strait hums like a taut string.';
+}
+};
+</script>
+</body>
+</html>
