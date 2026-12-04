@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Lantern - Scene One</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d12;color:#d9cfb8;font:17px/1.65 Georgia,serif;overflow-x:hidden}
+#b{position:fixed;inset:0;background:radial-gradient(ellipse at 50% -5%,#f0b84f66,transparent 62%);animation:s 7s ease-in-out infinite;pointer-events:none}
+#f{position:fixed;inset:0;background:repeating-linear-gradient(100deg,#a9b4c014 0 46px,#0000 46px 110px);animation:d 30s linear infinite;pointer-events:none}
+@keyframes s{50%{transform:translateX(22%);opacity:.35}}
+@keyframes d{to{background-position:900px 0}}
+main{position:relative;max-width:30em;margin:auto;padding:22px 18px 70px}
+nav{display:flex;justify-content:space-between;font-size:14px}
+a{color:#e8b24a}
+h1{font-weight:normal;letter-spacing:.2em;font-size:21px;text-align:center;color:#f0c870;margin:26px 0 4px}
+.sub{text-align:center;font-size:13px;color:#8d8670;margin-bottom:22px;font-style:italic}
+.plaque{border:2px solid #7a6a3a;background:#1a1810;padding:12px;text-align:center;margin:18px 0;border-radius:3px}
+.plaque b{display:block;color:#c8a64f;letter-spacing:.12em;font-weight:normal}
+.plaque i{display:block;font-size:14px;color:#a8a080}
+.plaque u{display:block;font-size:13px;color:#d8c898;text-decoration:none;margin-top:6px;font-family:cursive}
+.log{background:#21190f;border:1px solid #4a3a20;padding:10px 14px;border-radius:4px}
+.sw{color:#e8b24a}
+.fog{color:#aeb9c4}
+.hid{display:none}
+button,.c{display:block;width:100%;margin:10px 0;padding:14px;background:#171410;color:#f0dfb8;border:1px solid #7a6a3a;border-radius:6px;font:inherit;text-align:left;text-decoration:none}
+button:active,.c:active{background:#2c2415}
+.c small{display:block;color:#8d8670;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.r{color:#b9d4a4}
+</style></head><body>
+<div id="b"></div><div id="f"></div>
+<main>
+<nav><a href="../index.html">&larr; portal</a><a href="scene-02.html">next scene &rarr;</a></nav>
+<h1>THE LAST LANTERN</h1>
+<div class="sub">Scene One: Night One</div>
+<p class="fog">Night. The fog has come in off the Eald coast all at once, as though it had been invited.</p>
+<div class="plaque"><b>THE EALD POINT LIGHT</b><i>Kept without interruption since 1791.</i><u>Keepers are asked to wipe their feet.</u></div>
+<p>One room below, a great many stairs above. The hearth is low but lit. The kettle sits on the hob. Overhead the lamp turns, and <span class="sw">every few seconds its light slides down the stairwell and leaves again.</span></p>
+<div class="log">&#128008; <b>Bishop</b> sits on the open logbook, on the one page that matters, with the look of a creature who has read it and found it adequate.</div>
+<p>You are the last keeper on this coast. Nobody else is coming.</p>
+<p>Upstairs, a floorboard gives a two-note creak. You live alone. You decide to have no opinion yet.</p>
+<button id="k" onclick="o()"><small>Knock</small>Three knocks, polite and wet, low on the door. Bishop does not move. Open it.</button>
+<div id="d" class="hid">
+<p class="r">Fog, and the light sweeping the step. On the step, a rabbit in a sodden habit, ears flat with rain, a green-sealed letter held in both paws like something he has carried a long way and does not mean to drop.</p>
+<p>&ldquo;Forgive the hour,&rdquo; says the rabbit. &ldquo;I am told this is the last light.&rdquo;</p>
+<p><i>Above you, a kettle is moved exactly one inch. Bishop's tail ticks once.</i></p>
+<p><b>What does Tam do?</b></p>
+<a class="c" href="scene-02.html?pick=rabbit"><small>The rabbit's road</small>Take the letter, and ask where it is going.</a>
+<a class="c" href="scene-02.html?pick=house"><small>The widow's house</small>Leave him dripping on the step and climb toward the creak.</a>
+<a class="c" href="scene-02.html?pick=cat"><small>The cat's refusal</small>Say nothing. Shut the door. Bishop approves.</a>
+</div>
+</main>
+<script>function o(){k.className="hid";d.className="";d.scrollIntoView({behavior:"smooth"})}</script>
+</body></html>

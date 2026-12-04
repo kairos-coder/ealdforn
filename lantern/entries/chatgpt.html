@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Lantern — Scene One: Night One</title>
+<style>
+:root{color-scheme:dark;--bg:#101411;--panel:#1a211b;--gold:#e6b85c;--muted:#a8aa98;--ink:#eee8d7;--line:#454536}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 5%,#303323 0,#171c17 42%,#0c100e 100%);color:var(--ink);font:16px/1.65 Georgia,serif;min-height:100vh}
+main{width:min(100% - 32px,620px);margin:auto;padding:24px 0 40px}
+header{text-align:center;padding:12px 0 24px}
+.kicker{color:var(--gold);font:11px/1.4 sans-serif;letter-spacing:.24em;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,10vw,3.7rem);line-height:1.05;font-weight:normal;margin:12px 0 5px;color:#f1d99e}
+.subtitle{color:var(--muted);font-style:italic}
+.scene{background:linear-gradient(160deg,#20271f,#141a16);border:1px solid var(--line);border-radius:12px;padding:22px;margin:14px 0;box-shadow:0 12px 35px #0006}
+.scene h2{font-size:1.15rem;color:var(--gold);font-weight:normal;margin:0 0 12px}
+p{margin:0 0 13px}
+p:last-child{margin-bottom:0}
+.plaque{border:1px solid #806b3e;background:#171710;color:#e4d3a8;text-align:center;padding:15px;margin:16px 0;font-style:italic}
+.lantern{font-size:2.2rem;text-align:center;filter:drop-shadow(0 0 15px #d99b38);margin:4px}
+.dim{color:var(--muted)}
+.cat{color:#d8c9a6}
+.seal{color:#a7bd7d}
+.choices{display:grid;gap:10px;margin-top:18px}
+.choice{display:block;text-decoration:none;color:var(--ink);background:#222b23;border:1px solid #55513b;border-radius:9px;padding:14px 16px;transition:background .2s,border-color .2s}
+.choice:hover,.choice:focus{background:#303a2b;border-color:var(--gold);outline:none}
+.choice strong{display:block;color:var(--gold);font-size:1rem;font-weight:normal}
+.choice small{display:block;color:var(--muted);margin-top:3px;font:12px/1.5 sans-serif}
+footer{display:flex;justify-content:space-between;gap:12px;margin-top:25px;font:12px sans-serif}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">The Last Lantern · Scene One</p>
+<h1>Night One</h1>
+<p class="subtitle">The light is lit. The fog is listening.</p>
+</header>
+
+<section class="scene">
+<div class="lantern" aria-hidden="true">🕯️</div>
+<h2>The lantern house</h2>
+<p>The lamp still burns. Fog presses against the windows, grey and close, and the sea is somewhere out there, keeping its own counsel.</p>
+<p>Over the door, the brass plaque reads:</p>
+<div class="plaque">“Keep the light. Feed whoever knocks.<br>Ask no traveller their century.”</div>
+<p class="cat">Bishop the cat is asleep on the logbook. He cannot be moved. He will not be moved. The logbook, whatever it says, stays where it is.</p>
+<p>Three slow knocks come at exactly lantern height. <span class="dim">Knock. Knock. Knock.</span></p>
+</section>
+
+<section class="scene">
+<h2>The visitor</h2>
+<p>On the step stands a rabbit in an abbot's robe, soaked through, a rowing oar over one shoulder. In one paw he holds out a letter <span class="seal">sealed with green wax</span>.</p>
+<p>“Keeper,” he says, with great dignity for a wet rabbit, “I was told the one who keeps the light would know what to do with this.”</p>
+<p>He does not move. The rain runs off his ears. The letter waits.</p>
+</section>
+
+<section class="scene" id="decision">
+<h2>The first decision</h2>
+<p>Three voices pull at the keeper. Choose one.</p>
+<div class="choices">
+<a class="choice" href="#decision" onclick="document.getElementById('result').textContent='You take the letter. The rabbit draws himself a little taller. The quest has begun.';return false">
+<strong>Take the rabbit's letter</strong>
+<small>Take Brother Anselm's letter. Hear what has happened to his monastery.</small>
+</a>
+<a class="choice" href="#decision" onclick="document.getElementById('result').textContent='The distant window glimmers again. Somewhere in the fog, a widow has kept a light burning.';return false">
+<strong>Answer the widow's house</strong>
+<small>Leave the rabbit waiting. Find out who lit that lonely window.</small>
+</a>
+<a class="choice" href="#decision" onclick="document.getElementById('result').textContent='Bishop closes his eye. The logbook remains beneath him. Whatever is written there, the cat will not surrender it.';return false">
+<strong>Respect the cat's refusal</strong>
+<small>Leave the book alone. Bishop has claimed the history, and he is not negotiating.</small>
+</a>
+</div>
+<p id="result" role="status" aria-live="polite" class="dim" style="margin-top:16px"></p>
+</section>
+
+<footer>
+<a href="../index.html">← The portal</a>
+<a href="scene-02.html">Next scene →</a>
+</footer>
+</main>
+</body>
+</html>
