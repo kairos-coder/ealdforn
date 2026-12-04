@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Lantern — By the Fire</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#07090c;color:#d9c9a3;font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+main{max-width:34rem;margin:0 auto;padding:1.2rem 1.1rem 3rem}
+a{color:#c9a35a;text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid #1e2530;padding-bottom:.6rem;margin-bottom:1.4rem}
+.top a{text-decoration:none}
+h1{font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase;color:#e8d9b0;font-weight:400;margin:0 0 .2rem}
+h1 small{display:block;font-size:.7rem;letter-spacing:.22em;color:#6b7a8c;margin-top:.3rem}
+p{margin:.9rem 0;font-size:.98rem;color:#c4b694}
+.cat{display:block;margin:1.1rem 0;padding:.55rem .8rem;border-left:2px solid #c9a35a;background:#0d1116;color:#e8d9b0;font-style:italic;font-size:.95rem}
+.cat::before{content:"Bishop";display:block;font-style:normal;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#6b7a8c;margin-bottom:.2rem}
+.fire{height:2.4rem;margin:1.3rem 0;background:radial-gradient(ellipse at 50% 100%,rgba(201,120,50,.35),rgba(201,120,50,.08) 55%,transparent 75%);filter:blur(2px)}
+h2{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#6b7a8c;font-weight:400;margin:2rem 0 .8rem;border-top:1px solid #1e2530;padding-top:1.2rem}
+.choice{display:block;width:100%;text-align:left;margin:.55rem 0;padding:.85rem .95rem;background:#0e1319;border:1px solid #2a3542;border-radius:4px;color:#d9c9a3;font-family:inherit;font-size:.92rem;line-height:1.4;cursor:pointer;text-decoration:none}
+.choice:active,.choice:focus{border-color:#c9a35a;outline:none;background:#131a22}
+.choice b{display:block;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#c9a35a;font-weight:400;margin-bottom:.25rem}
+.rec{display:none;margin-top:1.2rem;padding:.85rem 1rem;border:1px solid #3a4452;border-radius:4px;background:#0d1116;font-size:.88rem}
+.rec.on{display:block}
+.rec b{color:#e8d9b0;font-weight:400}
+.tally{color:#6b7a8c;font-size:.78rem;letter-spacing:.05em;margin-top:.5rem}
+footer{margin-top:2.5rem;font-size:.7rem;color:#4c5866;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><a href="../index.html">&larr; Portal</a><a href="scene-02.html">Scene Two</a></nav>
+
+<h1>By the Fire<small>Scene Three &middot; The Refusal</small></h1>
+
+<p>Tam shuts the door. The latch falls with a sound like a sentence ending. Outside, the fog leans on the glass a while, then gives up and thins toward a morning that will arrive whether or not anyone meets it.</p>
+
+<div class="fire"></div>
+
+<span class="cat">Feed it once more.</span>
+
+<p>He feeds it. The house settles its weight, joint by joint, the way an old animal lies down. Through the walls, the tide going out — a long withdrawing breath, the seabed road uncovered and shining and <i>unchosen</i>.</p>
+
+<span class="cat">The first page is the only one that matters.</span>
+
+<p>Under Bishop's paws the logbook lies closed. The cat does not move. In the dark, alone, a cat reads what is written there, and keeps it, and says nothing — which is how the first keeper's name has survived three hundred years.</p>
+
+<p>Brother Anselm dries by the hearth and, for once, says nothing at all. His green-sealed letter waits, unbroken. The widow's letter waits upstairs. Everything waits. The fire does not.</p>
+
+<h2>Decision Three</h2>
+
+<a class="choice" href="scene-04.html?pick=rabbit"><b>The Rabbit's Road</b>Take the road late, while the tide is still out.</a>
+<a class="choice" href="scene-04.html?pick=house"><b>The Widow's Stairs</b>Climb at dawn and read her letter aloud.</a>
+<a class="choice" href="scene-04.html?pick=cat"><b>Bishop's Fire</b>Keep the fire. Let them come to you.</a>
+
+<div class="rec" id="rec">
+<p id="recText"></p>
+<div class="tally" id="tally"></div>
+</div>
+
+<footer>The Last Lantern &middot; a collaborative story game</footer>
+</main>
+
+<script>
+(function(){
+  var KEY='lastLantern.scene03.v1';
+  var NAMES={rabbit:'Brother Anselm',house:'Widow Senn',cat:'Bishop'};
+  var LINES={
+    rabbit:'You take the road. The seabed shines. Somewhere, a bell is waiting to be answered.',
+    house:'You climb at dawn. The seventh step tells the truth, and so, at last, will she.',
+    cat:'You keep the fire. Bishop closes his eyes. The night keeps its secrets, and so do you.'
+  };
+  function fresh(){return{flags:{},decisions:{log:[],totals:{rabbit:0,house:0,cat:0},streak:{who:null,n:0}}};}
+  function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.v===1&&o.state)return o.state;}}catch(e){}return fresh();}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({v:1,savedAt:Date.now(),state:state}));}catch(e){}}
+  var state=load();
+  function paint(){
+    var d=state.decisions,s=d.streak,t=d.totals;
+    document.getElementById('tally').textContent=
+      'Senn '+t.house+'  ·  Bishop '+t.cat+'  ·  Anselm '+t.rabbit+
+      '   —   streak: '+(s.who?NAMES[s.who]+' '+s.n:'none');
+  }
+  function choose(who){
+    var d=state.decisions,s=d.streak;
+    if(s.who===who){s.n+=1;}else{s.who=who;s.n=1;}
+    d.totals[who]=(d.totals[who]||0)+1;
+    d.log.push({id:'d3',chosen:who,turn:d.log.length+1});
+    state.flags['chose_'+who]=true;
+    save();
+    document.getElementById('recText').innerHTML='<b>'+NAMES[who]+'.</b> '+LINES[who];
+    paint();
+    document.getElementById('rec').classList.add('on');
+  }
+  var links=document.querySelectorAll('.choice');
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click',function(e){
+      var pick=this.getAttribute('href').split('pick=')[1];
+      choose(pick);
+    });
+  }
+  if(state.decisions.log.length){
+    var last=state.decisions.log[state.decisions.log.length-1];
+    if(last&&last.id==='d3'){
+      document.getElementById('recText').innerHTML='<b>'+NAMES[last.chosen]+'.</b> '+LINES[last.chosen]+' <i>(saved)</i>';
+      paint();
+      document.getElementById('rec').classList.add('on');
+    }
+  }
+})();
+</script>
+</body>
+</html>
