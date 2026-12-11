@@ -1,3 +1,46 @@
+# 🏴‍☠️ THE PIRATES OF EALDFORN
+
+**A DIGITAL PRIVATEER COMPANY · EST. 2026**
+
+We sail the open internet. We plunder the commons. We leave the gates open behind us.
+
+**Flag page:** https://kairos-coder.github.io/ealdforn/pirates.html
+
+## Our code is simple
+
+- **We steal nothing owned.** We take from the commons: open-source software, public-domain literature, permissively licensed assets, abandoned projects where rights permit.
+- **We claim free territory.** Free domains, subdomains, GitHub Pages, free hosting, neglected digital real estate.
+- **We refit what we capture.** Fork, modify, combine, document, improve. Every acquisition becomes something useful.
+- **We fly no false flags.** Preserve attribution, licences, copyright notices, and original authorship.
+- **We build our own fleet.** Every captured resource becomes a ship in the Ealdforn armada.
+- **We don't sell the commons back to its owners.** We sell our craft, customization, interpretation, services, and original creations.
+
+### The Pirate's Code
+
+**REMEMBER. BUILD. GROW.**
+
+### TAKE THE OPEN SEA.
+
+What is free to share shall be shared. What is free to build upon shall be built upon.
+
+## Operating doctrine — five divisions
+
+| Division | Mission |
+|---|---|
+| The Lookouts | Find free domains, hosting and forgotten projects |
+| The Salvagers | Discover open-source software and assets |
+| The Shipwrights | Fork, refit and combine |
+| The Cartographers | Map the discoveries into our Atlas |
+| The Quartermasters | Turn useful discoveries into sustainable offers |
+
+**One rule above all: every expedition must bring something back.** A repository, a working tool, a domain, a dataset, a website, a new capability, or a commercial opportunity. No endless browsing. No collecting junk. No fake hustle.
+
+We're not trying to become another technology company that owns everything. We're trying to become a remarkably capable little pirate fleet that knows how to make use of what the world has already made available.
+
+**Ealdforn doesn't need a treasure chest. It needs a bigger fleet.** 🏴‍☠️
+
+---
+
 ```markdown
 # 🎭 Ealdforn · The Water Pillar · Source of Stories
 
