@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ealdforn Bay Castle — TowerSim</title>
+<meta name="description" content="Raise the castle of Ealdforn Bay floor by floor. A SimTower-inspired tower builder, refit as the keep above the bay.">
+<link rel="canonical" href="https://kairos-coder.github.io/ealdforn/castle.html">
+<meta property="og:title" content="Ealdforn Bay Castle">
+<meta property="og:description" content="Raise the castle of Ealdforn Bay floor by floor. Guild halls, dwellings, guest chambers, feast halls — and the lift shaft that binds them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kairos-coder.github.io/ealdforn/castle.html">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#07121f;color:#f5eee5;font-family:Georgia,serif;min-height:100dvh;display:flex;flex-direction:column}
+  header{padding:14px 16px 10px;text-align:center;background:linear-gradient(180deg,#0a1c30,#07121f);border-bottom:1px solid #2a4a66}
+  h1{font-size:clamp(20px,5vw,30px);letter-spacing:.12em;text-transform:uppercase;font-weight:normal}
+  h1 .bay{color:#7fb8d9}
+  .sub{font-family:monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9db8c9;margin-top:6px}
+  .doors{margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .doors a{color:#f5eee5;font-family:monospace;font-size:12px;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border:1px solid #cb1414;padding:8px 14px}
+  .doors a.alt{border-color:#2a4a66}
+  main{flex:1;display:flex;flex-direction:column}
+  iframe{flex:1;width:100%;border:0;min-height:70dvh;background:#0a1628}
+  section{padding:18px 16px 26px;max-width:720px;margin:0 auto;width:100%}
+  h2{font-size:16px;letter-spacing:.2em;text-transform:uppercase;font-weight:normal;color:#7fb8d9;margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  td{padding:7px 8px;border-bottom:1px solid #1c3448;vertical-align:top}
+  td:first-child{white-space:nowrap;color:#f5eee5}
+  td:last-child{color:#c9d6df}
+  p{line-height:1.55;color:#c9d6df;margin-top:12px;font-size:15px}
+  footer{padding:16px;text-align:center;font-family:monospace;font-size:11px;letter-spacing:.12em;color:#7d97a8;border-top:1px solid #1c3448;line-height:1.8}
+  footer a{color:#9db8c9}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏰 Ealdforn <span class="bay">Bay</span> Castle</h1>
+  <div class="sub">Raise the keep above the bay · floor by floor</div>
+  <div class="doors">
+    <a href="https://kairos-coder.github.io/TowerSim-Mobile/">▶ Play full screen</a>
+    <a class="alt" href="index.html">Ealdforn</a>
+    <a class="alt" href="pirates.html">🏴‍☠️ Pirates</a>
+  </div>
+</header>
+<main>
+  <iframe src="https://kairos-coder.github.io/TowerSim-Mobile/" title="Ealdforn Bay Castle — TowerSim game" loading="lazy"></iframe>
+  <section>
+    <h2>The castle, read aright</h2>
+    <table>
+      <tr><td>🏢 Office</td><td>Guild hall — scribes and merchants pay daily rent</td></tr>
+      <tr><td>🏠 Condo</td><td>Dwelling — sold once, household stays for good</td></tr>
+      <tr><td>🛏️ Hotel</td><td>Guest chambers — travellers off the bay road, nightly coin</td></tr>
+      <tr><td>🍔 Restaurant</td><td>Feast hall — the midday crowd</td></tr>
+      <tr><td>🛗 Elevator</td><td>Lift shaft — tap floors above and below to extend it; the castle lives or dies by it</td></tr>
+      <tr><td>🪜 Stairs</td><td>Stone stair — short climbs, three floors at most</td></tr>
+      <tr><td>⭐ Stars</td><td>Renown — grow the household to five stars</td></tr>
+    </table>
+    <p>You begin with the great lobby and $50,000. Drag to pan the keep, tap an empty slot to build. Progress saves in your browser (pause menu → Save). If the frame above stays dark, use <a href="https://kairos-coder.github.io/TowerSim-Mobile/" style="color:#7fb8d9">Play full screen</a>.</p>
+  </section>
+</main>
+<footer>
+  Engine: TowerSim Mobile by <a href="https://github.com/CufeHaco/TowerSim-Mobile">CufeHaco</a>,
+  forked at <a href="https://github.com/kairos-coder/TowerSim-Mobile">kairos-coder/TowerSim-Mobile</a> — attribution preserved, no licence claimed.<br>
+  Ealdforn Bay refit begins at this door; deeper castle customisation follows.
+</footer>
+</body>
+</html>
