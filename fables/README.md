@@ -22,3 +22,6 @@ This is a parallel first slice. Do not delete or overwrite:
 3. Audit old scripts and sagas, then port one as a compatibility test.
 4. Map existing image assets to scenes by relative path; avoid duplicating binaries.
 5. Add chronicle/state features only for stories that actually need persistent worlds.
+
+## v0.2.0 — scene pictures
+Nine public-domain plates (3 per tale: shelf/hero + two scene breaks), in `images/`, credited in place; provenance in `CREDITS.md` and `catalog.json`.

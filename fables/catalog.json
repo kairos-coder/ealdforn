@@ -1,6 +1,6 @@
 {
   "title": "The Fable Library",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "modes": [
     "linear",
     "branching"
@@ -14,17 +14,86 @@
     {
       "id": "fox-and-grapes",
       "title": "The Fox and the Grapes",
-      "type": "fable"
+      "type": "fable",
+      "scenePictures": [
+        {
+          "file": "images/fox-winter.jpg",
+          "artist": "Milo Winter",
+          "date": "1919",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Fox_and_the_Grapes.jpg"
+        },
+        {
+          "file": "images/fox-chauveau.jpg",
+          "artist": "Fran\u00e7ois Chauveau",
+          "date": "Century XVII",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Chauveau_-_Fables_de_La_Fontaine_-_03-11.png"
+        },
+        {
+          "file": "images/fox-vine-rackham.jpg",
+          "artist": "Arthur Rackham",
+          "date": "",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Aesops_Fables-Rackham-039-1.jpg"
+        }
+      ]
     },
     {
       "id": "bell-under-the-well",
       "title": "The Bell Under the Well",
-      "type": "folktale"
+      "type": "folktale",
+      "scenePictures": [
+        {
+          "file": "images/bell-well-rackham.jpg",
+          "artist": "Arthur Rackham",
+          "date": "1906",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:106_She_ran_to_St._Gover%27s_Well_and_Hid.jpg"
+        },
+        {
+          "file": "images/bell-leaning.jpg",
+          "artist": "John D. Batten",
+          "date": "1892",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Page_234_illustration_in_English_Fairy_Tales.png"
+        },
+        {
+          "file": "images/bell-reflection-bauer.jpg",
+          "artist": "John Bauer",
+          "date": "1913",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:John_Bauer_-_Princess_Tuvstarr_gazing_down_into_the_dark_waters_of_the_forest_tarn._-_Google_Art_Project.jpg"
+        }
+      ]
     },
     {
       "id": "the-last-lantern",
       "title": "The Last Lantern",
-      "type": "branching"
+      "type": "branching",
+      "scenePictures": [
+        {
+          "file": "images/lantern-dulac.jpg",
+          "artist": "Edmund Dulac",
+          "date": "1911",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Nightingale_2.jpg"
+        },
+        {
+          "file": "images/lantern-storm-nielsen.jpg",
+          "artist": "Kay Rasmus Nielsen",
+          "date": "1914",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Kay_Nielsen_-_East_of_the_sun_and_west_of_the_moon_-_The_north_wind_goes_over_the_sea.jpg"
+        },
+        {
+          "file": "images/lantern-hill-rackham.jpg",
+          "artist": "Arthur Rackham",
+          "date": "1909",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Arthur_Rackham_1909_Undine_(9_of_15).jpg"
+        }
+      ]
     }
   ]
 }
