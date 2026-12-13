@@ -49,10 +49,56 @@ section.doors{padding-bottom:54px}
 .brand .rune{color:var(--gold)}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:30px;padding-top:40px}.grid{grid-template-columns:1fr 1fr}.door.lead{grid-column:span 2}.estate{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.wrap{padding-left:20px;padding-right:20px}.grid,.estate{grid-template-columns:1fr}.door.lead{grid-column:span 1}.hero h1{font-size:56px}}
+/* 3D Saxon planetarium hero */
+.sky3d{padding-top:26px}
+.skybox{position:relative;height:clamp(340px,52vw,520px);border:1px solid #8c7956;overflow:hidden;cursor:grab;touch-action:pan-y;background:radial-gradient(ellipse at 50% 42%,#1d2738 0%,#0b0e14 68%);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 0 80px rgba(0,0,0,.55)}
+.skybox:active{cursor:grabbing}
+.skybox canvas{display:block;width:100%;height:100%}
+.skybox:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 68% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 42% 58%,#e6d3a2,transparent),radial-gradient(1px 1px at 86% 74%,#fff,transparent),radial-gradient(1px 1px at 24% 86%,#fff,transparent);background-size:340px 280px}
+.skyoverlay{position:absolute;left:20px;right:20px;top:18px;pointer-events:none;text-shadow:0 2px 14px #000}
+.skyoverlay .eyebrow{color:var(--gold)}
+.skyoverlay h2{font:clamp(28px,4.5vw,44px)/1.05 var(--serif);font-weight:400;margin:8px 0 6px;color:#f3ead2}
+.skyoverlay p{font:italic 15px/1.55 var(--serif);color:#cfc7ae;margin:0;max-width:430px}
+.skyfoot{position:absolute;left:20px;right:20px;bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;pointer-events:none}
+.skyfoot .names{font:11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#d8c9a0;text-shadow:0 2px 10px #000}
+.skyctl{display:flex;gap:10px;pointer-events:auto}
+.skyctl button,.skyctl a{background:rgba(11,14,20,.72);border:1px solid #8c7956;color:#f0e4c4;padding:9px 15px;cursor:pointer;font:11px var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.skyctl button:hover,.skyctl a:hover{border-color:var(--gold);color:#fff3d6}
+.sky-label{position:absolute;transform:translate(-50%,-170%);font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#f0e4c4;text-shadow:0 1px 8px #000,0 0 4px #000;pointer-events:none;white-space:nowrap;z-index:2}.sky-label.moon{font-size:8px;opacity:.85}
+.skyfallback{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;font:italic 17px/1.7 var(--serif);color:#cfc7ae}
+.skyfallback a{color:var(--gold)}
+/* Parchment-and-gold door cards, brightened */
+.door{background:linear-gradient(155deg,#f6ecd2 0%,#eedcb4 55%,#e3cb96 100%);border:1px solid #b89b5e;color:#2a2113;box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,250,230,.55)}
+.door:hover{border-color:#d9b96f;box-shadow:0 16px 36px rgba(0,0,0,.42),0 0 22px rgba(217,185,111,.35)}
+.door img{border-bottom:1px solid #b89b5e;filter:sepia(.08) saturate(1.02)}
+.door .kind{color:#8a6a24}
+.door .kind .rune{color:#9a741f;opacity:1}
+.door h3{color:#241a0c}
+.door p{color:#5c4f35}
+.door footer{color:#7a6a45}
+.door .arrow{color:#9a741f}
+@media(max-width:520px){.skyoverlay h2{font-size:24px}.skyoverlay p{display:none}.skyfoot .names{display:none}.skybox{height:360px}}
+/* Mosaic of the tale plates behind the whole index */
+#mosaic{position:fixed;inset:-8%;z-index:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:150px;gap:6px;transform:rotate(-2deg) scale(1.1);opacity:.68;filter:sepia(.35) saturate(.92);pointer-events:none;animation:mosaicdrift 90s ease-in-out infinite alternate}
+#mosaic img{width:100%;height:100%;object-fit:cover;object-position:top}
+@keyframes mosaicdrift{from{transform:rotate(-2deg) scale(1.1) translateY(0)}to{transform:rotate(-2deg) scale(1.1) translateY(-46px)}}
+#mosaicveil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(18,19,15,.72),rgba(18,19,15,.83) 55%,rgba(18,19,15,.90))}
+header.top,main,footer.foot{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){#mosaic{animation:none}}
 </style></head><body>
+<div id="mosaic" aria-hidden="true"></div><div id="mosaicveil" aria-hidden="true"></div>
 <header class="top wrap"><div class="brand"><span class="rune">ᛟ</span> EALDFORN<small>Stories for the long road</small></div>
 <nav><a href="fables/">📚 Fables</a><a href="sagas/">🐇 Sagas</a><a href="apocrypha/">📜 Apocrypha</a><a href="ealdenmot/">🏛️ Ealdenmot</a><a href="planetarium.html">🪐 Planetarium</a><a href="pirates.html">🏴‍☠️ Pirates</a></nav></header>
 <main>
+<section class="sky3d wrap" aria-label="The Saxon Planetarium in 3D">
+<div class="skybox" id="skybox">
+<div class="skyfallback" id="skyfallback"><div>The wandering stars are gathering…<br><a href="planetarium.html">Enter the Saxon Planetarium 🪐</a></div></div>
+<div class="skyoverlay"><div class="eyebrow">ᛋ The Saxon Planetarium · In 3D ᛗ</div>
+<h2>Wōden, Frige, Tīw, Þunor…</h2>
+<p>The planets under their old Saxon names, turning over the front door. Drag to turn the sky; tap a wanderer to meet it.</p></div>
+<div class="skyfoot"><span class="names">☀️ Sunne · 🪶 Wōden · 🌸 Frige · 🌍 Eorþe · ⚔️ Tīw · ⚡ Þunor · 🪐 Sætere</span>
+<span class="skyctl"><button id="skyPlay" type="button">⏸ Hold the sky</button><a href="planetarium.html">Enter 🪐 ↗</a></span></div>
+</div></section>
 <section class="hero wrap"><div>
 <div class="eyebrow">The house of Matthew Hogan · Est. 2026</div>
 <h1>Ealdforn</h1>
@@ -144,4 +190,157 @@ section.doors{padding-bottom:54px}
 </main>
 <footer class="foot wrap"><span>ᛟ Ealdforn · ᚱ Remember. ᛒ Build. ᚷ Grow.</span>
 <span><a href="index-legacy-stage.html">The old stage door</a> · Scene pictures public domain, credited in place</span></footer>
+<script>
+(function(){
+var box=document.getElementById('skybox'),fallback=document.getElementById('skyfallback'),playBtn=document.getElementById('skyPlay');
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var playing=!reduced;
+function setBtn(){playBtn.textContent=playing?'⏸ Hold the sky':'▶ Let it turn';}
+setBtn();
+playBtn.addEventListener('click',function(e){e.stopPropagation();playing=!playing;setBtn();});
+var s=document.createElement('script');s.src='js/three.min.js';s.async=true;
+s.onerror=function(){fallback.style.display='grid';};
+s.onload=init;document.head.appendChild(s);
+setTimeout(function(){if(!window.THREE)fallback.style.display='grid';},6000);
+function init(){
+ if(!window.THREE){fallback.style.display='grid';return;}
+ var BODIES=[
+  {id:'mercury',name:'Wōden',rune:'ᚹ',color:0xb8a88f,radius:.72,orbit:7,period:88,epochLon:252.25,bands:['#c9bda6','#a08b6d','#b8a88f','#8f7c62']},
+  {id:'venus',name:'Frige',rune:'ᚠ',color:0xe3c07f,radius:1.06,orbit:10,period:224.7,epochLon:181.98,bands:['#f0d9a0','#e3c07f','#d9ad68','#eed3a2']},
+  {id:'earth',name:'Eorþe',rune:'ᛖ',color:0x6fa8c9,radius:1.12,orbit:13.6,period:365.25,epochLon:100.46,bands:['#4a7fb5','#6fa8c9','#5d8f6a','#7fb2d9','#4a7fb5']},
+  {id:'mars',name:'Tīw',rune:'ᛏ',color:0xc96a4a,radius:.92,orbit:17.2,period:687,epochLon:355.45,bands:['#d98a63','#c96a4a','#a94f33','#e0a37c']},
+  {id:'jupiter',name:'Þunor',rune:'ᚦ',color:0xd8b48a,radius:2.45,orbit:22.4,period:4332.6,epochLon:34.4,bands:['#e8d3ae','#c9a06b','#f0e2c4','#b98a5e','#e3c9a0','#c96a4a','#e8d3ae']},
+  {id:'saturn',name:'Sætere',rune:'ᛋ',color:0xd9c9a3,radius:2.05,orbit:27.6,period:10759,epochLon:49.95,rings:true,bands:['#eadfc0','#d9c9a3','#cbb98d','#f0e6c8']},
+  {id:'uranus',name:'Heofon',rune:'ᚻ',color:0x9fd3d6,radius:1.42,orbit:32,period:30687,epochLon:313.23,bands:['#b5e2e4','#9fd3d6','#86bfc6','#a9dadd']},
+  {id:'neptune',name:'Sǣcyning',rune:'ᛚ',color:0x5f7fd6,radius:1.38,orbit:35.8,period:60190,epochLon:304.88,bands:['#7d9be8','#5f7fd6','#4663b8','#8fabee']}
+ ];
+ var renderer;
+ try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}
+ catch(e){fallback.style.display='grid';return;}
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ box.insertBefore(renderer.domElement,box.firstChild);
+ var scene=new THREE.Scene();
+ var camera=new THREE.PerspectiveCamera(46,1,.1,600);
+ scene.add(new THREE.AmbientLight(0x8899bb,.55));
+ var sunLight=new THREE.PointLight(0xffe2b0,2.4,0,0);scene.add(sunLight);
+ function bandTexture(colors){
+  var c=document.createElement('canvas');c.width=256;c.height=128;var g=c.getContext('2d');
+  var y=0;colors.forEach(function(col,i){var h=128/colors.length;g.fillStyle=col;g.fillRect(0,Math.floor(y),256,Math.ceil(h)+1);y+=h;});
+  for(var i=0;i<260;i++){g.fillStyle='rgba(255,255,255,'+(Math.random()*.07)+')';g.beginPath();g.ellipse(Math.random()*256,Math.random()*128,8+Math.random()*30,2+Math.random()*5,0,0,7);g.fill();}
+  var t=new THREE.CanvasTexture(c);return t;
+ }
+ function glowTexture(){
+  var c=document.createElement('canvas');c.width=c.height=256;var g=c.getContext('2d');
+  var gr=g.createRadialGradient(128,128,0,128,128,128);
+  gr.addColorStop(0,'rgba(255,236,180,.95)');gr.addColorStop(.25,'rgba(248,196,92,.55)');gr.addColorStop(.6,'rgba(232,169,61,.16)');gr.addColorStop(1,'rgba(232,169,61,0)');
+  g.fillStyle=gr;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(c);
+ }
+ function makeLabel(text,cls){var d=document.createElement('div');d.className='sky-label'+(cls?' '+cls:'');d.textContent=text;box.appendChild(d);return d;}
+ // Sunne
+ var sun=new THREE.Mesh(new THREE.SphereGeometry(3.6,40,28),
+  new THREE.MeshBasicMaterial({map:bandTexture(['#ffe9b0','#f6c453','#e8a93d','#f9d976','#e09a2e'])}));
+ sun.userData.id='sun';scene.add(sun);
+ var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+ glow.scale.set(24,24,1);scene.add(glow);
+ var sunLabel=makeLabel('ᛋ Sunne');
+ // Starfield
+ var starGeo=new THREE.BufferGeometry(),pos=[];
+ for(var i=0;i<1100;i++){var th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),rr=150+Math.random()*160;
+  pos.push(rr*Math.sin(ph)*Math.cos(th),rr*Math.cos(ph)*.7,rr*Math.sin(ph)*Math.sin(th));}
+ starGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xe9e3d3,size:1.15,sizeAttenuation:true,transparent:true,opacity:.85})));
+ var pickables=[sun],planets=[];
+ BODIES.forEach(function(b){
+  var pts=[];for(var i=0;i<=128;i++){var a=i/128*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*b.orbit,0,Math.sin(a)*b.orbit));}
+  var ring=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+   new THREE.LineBasicMaterial({color:b.id==='earth'?0xd9b96f:0xc5a66b,transparent:true,opacity:b.id==='earth'?.5:.26}));
+  scene.add(ring);
+  var grp=new THREE.Group();scene.add(grp);
+  var mesh=new THREE.Mesh(new THREE.SphereGeometry(b.radius,36,24),
+   new THREE.MeshStandardMaterial({map:bandTexture(b.bands),roughness:.85,metalness:0,emissive:b.color,emissiveIntensity:.07}));
+  mesh.userData.id=b.id;grp.add(mesh);pickables.push(mesh);
+  if(b.rings){
+   var rg=new THREE.Mesh(new THREE.RingGeometry(b.radius*1.45,b.radius*2.35,72),
+    new THREE.MeshBasicMaterial({color:0xd9c9a3,side:THREE.DoubleSide,transparent:true,opacity:.55}));
+   rg.rotation.x=Math.PI/2.35;grp.add(rg);
+  }
+  if(b.id==='earth'){
+   var moon=new THREE.Mesh(new THREE.SphereGeometry(.27,20,14),
+    new THREE.MeshStandardMaterial({color:0xd8d4c8,roughness:.95,emissive:0x888888,emissiveIntensity:.12}));
+   moon.userData.id='earth';grp.add(moon);b.moon=moon;pickables.push(moon);
+   b.moonLabel=makeLabel('ᛗ Mōna','moon');
+  }
+  b.labelEl=makeLabel(b.rune+' '+b.name);
+  b.grp=grp;b.mesh=mesh;planets.push(b);
+ });
+ var J2000=Date.UTC(2000,0,1,12)/86400000;
+ var simDays=Date.now()/86400000-J2000;
+ var azimuth=.6,elevation=.62,dist=70,visible=true,last=performance.now();
+ function resize(){
+  var w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;
+  renderer.setSize(w,h);camera.aspect=w/h;
+  var t=Math.tan(camera.fov*Math.PI/360);
+  dist=Math.max(25/t,39/(t*camera.aspect))*.97;
+  camera.updateProjectionMatrix();
+ }
+ resize();window.addEventListener('resize',resize);
+ if('IntersectionObserver' in window)new IntersectionObserver(function(en){visible=en[0].isIntersecting;},{threshold:.02}).observe(box);
+ // Drag to turn the sky; tap a wanderer to enter its page
+ var drag=null,moved=0;
+ box.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY};moved=0;});
+ box.addEventListener('pointermove',function(e){
+  if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  moved+=Math.abs(dx)+Math.abs(dy);
+  azimuth-=dx*.005;elevation=Math.max(.16,Math.min(1.3,elevation+dy*.004));
+  drag={x:e.clientX,y:e.clientY};
+ });
+ function endDrag(e){
+  if(drag&&moved<7&&e.type==='pointerup'){
+   var r=box.getBoundingClientRect();
+   var mouse=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+   var rc=new THREE.Raycaster();rc.setFromCamera(mouse,camera);
+   var hit=rc.intersectObjects(pickables,false)[0];
+   if(hit)location.href='planetarium.html#'+hit.object.userData.id;
+  }
+  drag=null;
+ }
+ box.addEventListener('pointerup',endDrag);
+ box.addEventListener('pointercancel',function(){drag=null;});
+ function frame(now){
+  requestAnimationFrame(frame);
+  var dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!visible)return;
+  if(playing&&!drag){simDays+=dt*2.6;azimuth+=dt*.022;}
+  sun.rotation.y+=dt*.02;
+  planets.forEach(function(b){
+   var lon=(b.epochLon+360*simDays/b.period)*Math.PI/180;
+   b.grp.position.set(Math.cos(lon)*b.orbit,0,-Math.sin(lon)*b.orbit);
+   b.mesh.rotation.y+=dt*(b.id==='venus'?-.25:.5);
+   if(b.moon){var ma=simDays/27.3*Math.PI*2;
+    b.moon.position.set(Math.cos(ma)*1.9,.32,Math.sin(ma)*1.9);
+}
+  });
+  camera.position.set(dist*Math.cos(elevation)*Math.sin(azimuth),dist*Math.sin(elevation),dist*Math.cos(elevation)*Math.cos(azimuth));
+  camera.lookAt(0,0,0);
+  var W=box.clientWidth,H=box.clientHeight,v=new THREE.Vector3();
+  function placeLabel(el,x,y,z){v.set(x,y,z).project(camera);
+   el.style.left=Math.max(46,Math.min(W-46,(v.x*.5+.5)*W))+'px';el.style.top=((-v.y*.5+.5)*H)+'px';
+   el.style.display=v.z<1?'block':'none';}
+  placeLabel(sunLabel,0,3.6,0);
+  planets.forEach(function(b){placeLabel(b.labelEl,b.grp.position.x,b.radius,b.grp.position.z);
+   if(b.moonLabel)placeLabel(b.moonLabel,b.grp.position.x+b.moon.position.x,.6,b.grp.position.z+b.moon.position.z);});
+  renderer.render(scene,camera);
+ }
+ requestAnimationFrame(frame);
+}
+})();
+</script>
+<script>
+(function(){var plates=["ants-grasshopper-winter", "bell-leaning", "bell-reflection-bauer", "bell-well-rackham", "country-mouse-winter", "fox-chauveau", "fox-crow-chauveau", "fox-vine-rackham", "fox-winter", "hare-tortoise-winter", "lantern-dulac", "lantern-hill-rackham", "lantern-storm-nielsen", "lion-mouse-winter", "north-sun-winter", "north-wind-winter", "town-mouse-winter"];
+var seed=42;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+for(var i=plates.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=plates[i];plates[i]=plates[j];plates[j]=t;}
+var m=document.getElementById('mosaic'),frag=document.createDocumentFragment();
+for(var n=0;n<72;n++){var img=document.createElement('img');img.src='fables/images/'+plates[n%plates.length]+'.jpg';img.alt='';img.loading='lazy';img.decoding='async';frag.appendChild(img);}
+m.appendChild(frag);})();
+</script>
 </body></html>

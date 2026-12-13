@@ -138,5 +138,6 @@ playBtn.onclick=()=>{playing=!playing;playBtn.textContent=playing?'⏸ Hold the 
 document.getElementById('speed').oninput=e=>speed=+e.target.value;
 document.getElementById('todayBtn').onclick=()=>{simDays=Date.now()/86400000-J2000;place();};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false;playBtn.textContent='▶ Let it turn';playBtn.classList.remove('on');}
-select('earth');place();requestAnimationFrame(tick);
+function fromHash(){var id=(location.hash||'').slice(1);select(BODIES.some(function(b){return b.id===id;})?id:'earth');}
+window.addEventListener('hashchange',fromHash);fromHash();place();requestAnimationFrame(tick);
 </script></body></html>
