@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia Ealdforniana — The Ealdforn Academy</title>
+<meta name="description" content="A self-paced humanities academy: Latin, Koine Greek, Scripture, ancient history, philosophy and theology. Five schools, four terms, one connected education.">
+<link rel="canonical" href="https://kairos-coder.github.io/ealdforn/academy/">
+<meta property="og:title" content="Academia Ealdforniana — The Ealdforn Academy">
+<meta property="og:description" content="Remember. Understand. Discover. Latin, Greek, Scripture, history and philosophy — attempt before answer, primary sources first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kairos-coder.github.io/ealdforn/academy/">
+<meta property="og:image" content="https://kairos-coder.github.io/ealdforn/fables/images/lantern-dulac.jpg">
+<meta name="theme-color" content="#171a13">
+<link rel="icon" href="../fables/images/lantern-dulac.jpg">
+<link rel="stylesheet" href="academy.css">
+</head>
+<body>
+<div id="mosaic" aria-hidden="true"></div><div id="veil" aria-hidden="true"></div>
+<div class="wrap">
+<header class="top">
+  <div class="brand">ᛟ ACADEMIA EALDFORNIANA<small>The Grand Library of Learning</small></div>
+  <nav class="main" aria-label="Academy">
+    <button data-view="hall" class="active">🏛️ Great Hall</button>
+    <button data-view="curriculum">🗺️ Curriculum</button>
+    <button data-view="library">📚 Library</button>
+    <button data-view="desk">🕯️ My Study Desk</button>
+    <button data-view="charter">📜 Charter</button>
+    <a href="../">ᛟ Ealdforn</a>
+  </nav>
+</header>
+
+<main>
+<section class="view active" id="view-hall" aria-label="The Great Hall">
+  <div class="hero">
+    <div class="eyebrow">Five schools · Four terms · One connected education</div>
+    <h1>The Ealdforn Academy</h1>
+    <div class="sub">A humanities education, entered through language.</div>
+    <p class="motto">Latin and Koine Greek as instruments; Scripture, history and philosophy as the country they open.
+    Self-paced, attempt before answer, primary sources wherever practical — and honest about what we don't know.
+    <b>Remember. Understand. Discover.</b></p>
+    <p class="progressline" id="progressLine" role="status"></p>
+  </div>
+  <div class="sechead"><h2>The Five Doors</h2><span>Each opens a founding lesson</span></div>
+  <div class="grid" id="schools"><div class="panel"><p>Opening the hall…</p></div></div>
+  <div class="sechead"><h2>The Faculty</h2><span>Seven duties, one rule: we may say “we don't know”</span></div>
+  <div class="grid" id="facultyList"></div>
+  <div class="panel" style="margin-top:22px">
+    <h3>How a lesson runs</h3>
+    <p>The Invitation → First Encounter → The Lecture → The Workshop → The Examination → The Connection → The Archive.
+    You attempt before you are told. Hints are free; explanations follow an attempt. Your notes, vocabulary and progress
+    are kept only on your own device — Scholar Mode and Public Mode share the same curriculum, never the same records.</p>
+    <p>Biblical Hebrew is deliberately deferred to the second year. The first year establishes foundations; it does not
+    pretend to produce a classical scholar in twelve months. The capstone is <i>Logos: Word, Reason and Divine Expression</i>.</p>
+  </div>
+</section>
+
+<section class="view" id="view-curriculum" aria-label="Curriculum navigator">
+  <div class="hero"><div class="eyebrow">First-Year Foundation</div><h1 style="font-size:clamp(1.8rem,6vw,3rem)">The Curriculum</h1>
+  <div class="sub">Twelve modules. Percentages are suggested effort, never attendance.</div></div>
+  <div class="toolbar"><input type="search" id="search" placeholder="Search the year — try “Logos”, “Septuagint”, “Bronze”…" aria-label="Search the curriculum"></div>
+  <div class="toolbar" id="termChips" aria-label="Filter by term"></div>
+  <div class="toolbar" id="schoolChips" aria-label="Filter by school"></div>
+  <div id="modules"></div>
+</section>
+
+<section class="view" id="view-library" aria-label="The Academy library">
+  <div class="hero"><div class="eyebrow">A curated shelf, not the whole internet</div><h1 style="font-size:clamp(1.8rem,6vw,3rem)">The Reading Library</h1>
+  <div class="sub">Rights named on every shelf.</div></div>
+  <div id="libraryShelves"></div>
+</section>
+
+<section class="view" id="view-desk" aria-label="My study desk">
+  <div class="hero"><div class="eyebrow">Scholar Mode · on this device only</div><h1 style="font-size:clamp(1.8rem,6vw,3rem)">My Study Desk</h1></div>
+  <section class="panel"><h3>My Studies</h3><div id="deskStats"></div><div id="deskNext"></div></section>
+  <section class="panel"><h3>Vocabulary</h3><div id="deskVocab"></div></section>
+  <section class="panel"><h3>Backup &amp; Restoration</h3>
+    <p>Your record never leaves this device unless you carry it. Export a JSON backup, or restore one from another device.</p>
+    <button class="btn" id="exportBtn">Export my record (JSON)</button>
+    <label class="btn ghost" for="importFile" style="display:inline-block">Restore a record…</label>
+    <input type="file" id="importFile" accept="application/json" hidden>
+    <button class="btn ghost" id="resetBtn">Erase my record</button>
+    <p id="deskMsg" role="status"></p>
+  </section>
+  <section class="panel"><h3>Grammar Desk &amp; Reading Room</h3>
+    <p>Declension and conjugation tables arrive with the language foundations release. Until then, the
+    <a href="../mosaic/">Ealdforn Mosaic</a> is the reading room where these texts become geography, and the
+    <a href="https://kairos-coder.github.io/gaia/grand-library/">Gaia Grand Library</a> holds the wider twelve faculties.</p>
+  </section>
+</section>
+
+<section class="view" id="view-charter" aria-label="The Academy charter">
+  <div class="hero"><div class="eyebrow">Academic Charter · Version 1.0 · December 2026</div><h1 style="font-size:clamp(1.8rem,6vw,3rem)">Academia Ealdforniana</h1>
+  <div class="sub">Remember. Understand. Discover.</div></div>
+  <section class="panel">
+    <ul>
+      <li>Knowledge is pursued for its own sake and for the good it can accomplish.</li>
+      <li>Primary sources are preferred wherever practical.</li>
+      <li>Students must attempt before receiving answers.</li>
+      <li>Historical evidence and theological interpretation must be distinguished, even when they inform one another.</li>
+      <li>Uncertainty is acknowledged rather than concealed.</li>
+      <li>Intellectual disagreement is welcomed.</li>
+      <li>No student is penalized for learning at a different pace.</li>
+      <li>AI assists learning; it does not replace intellectual effort.</li>
+      <li>The public curriculum remains accessible.</li>
+      <li>The Grand Library preserves and connects what has been learned.</li>
+    </ul>
+    <p><i>Let the student become a reader, the reader a scholar, and the scholar a teacher.</i></p>
+    <p>The Academy educates its founder and, in time, strangers — without requiring either to follow the same timetable.
+    Scholar Mode and Public Mode use the same material; personal learning data stays separate from the public curriculum.
+    Lesson status is declared (draft · reviewed · published · revised): an AI-generated lesson never silently becomes
+    authoritative Academy content. The full charter lives in <code>ACADEMY_CHARTER.md</code> beside this page.</p>
+  </section>
+</section>
+
+<section class="view" id="view-lesson" aria-label="Lesson">
+  <div id="lessonMount"></div>
+</section>
+</main>
+</div>
+<footer class="foot">Academia Ealdforniana · a room of <a href="../">Ealdforn</a> · ᚱ Remember. ᛒ Build. ᚷ Grow.<br>
+Mosaic of public-domain tale plates, credited in the <a href="../fables/">Fable Library</a>.</footer>
+<script src="engines/progress-engine.js"></script>
+<script src="engines/lesson-engine.js"></script>
+<script src="academy.js"></script>
+</body>
+</html>
