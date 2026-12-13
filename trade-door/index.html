@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Trade Door — One-Page Websites for Maine Solo Trades | Ealdforn</title>
-<meta name="description" content="A one-page website for Maine solo trades: tap-to-call, services, towns served, photos and reviews. $399 flat, once. No monthly subscription. You own it outright.">
+<meta name="description" content="One-page websites for Maine solo trades: tap-to-call, services, towns served, photos and reviews. Starter Door $199, Trade Door $399, Door Plus $699 — flat, once, no monthly subscription. You own it outright.">
 <link rel="canonical" href="https://kairos-coder.github.io/ealdforn/trade-door/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Trade Door — Your trade. One page. Customers can actually find you.">
-<meta property="og:description" content="One-page websites for Maine solo trades. $399 flat, once. No monthly subscription. You own it outright.">
+<meta property="og:description" content="One-page websites for Maine solo trades. Doors from $199 flat, once. No monthly subscription. You own it outright.">
 <meta property="og:url" content="https://kairos-coder.github.io/ealdforn/trade-door/">
 <meta name="theme-color" content="#17352a">
 <style>
@@ -64,6 +64,14 @@ h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 10px;color:var(--pine)}
 .price-box h2{color:var(--cream)}
 .price-big{font-family:Verdana,sans-serif;font-size:clamp(2.4rem,7vw,3.6rem);font-weight:700;color:var(--brass2);line-height:1;margin:10px 0 4px}
 .price-box ul{margin:16px 0;padding-left:20px;color:#efe6cd}.price-box li{margin:6px 0}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0}
+.tier{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:22px}
+.tier.hot{border:3px solid var(--brass)}
+.tier h3{margin:0;color:var(--pine);font-size:1.05rem}
+.tier .amt{font-family:Verdana,sans-serif;font-size:2.2rem;font-weight:700;color:var(--pine);line-height:1.1;margin:8px 0 2px}
+.tier .once{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+.tier ul{margin:0;padding-left:18px;color:#3c4741}.tier li{margin:6px 0}
+.tier .tag{display:inline-block;background:var(--brass);color:#241a05;font-family:Verdana,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:10px}
 .proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .proof a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;text-decoration:none;color:var(--ink)}
 .proof a:hover{border-color:var(--brass)}
@@ -90,7 +98,7 @@ footer a{color:var(--brass2)}
 <p class="kicker">For Maine solo trades</p>
 <h1>Your trade. One page. Customers can actually find you.</h1>
 <p class="lede">Electricians, plumbers, carpenters, handymen, roofers, landscapers — if your whole web presence is a Facebook page and a phone number somebody wrote on a napkin, this is your door: one fast page with your name, your work, your towns, and a button that calls you.</p>
-<div><span class="price-chip">$399 flat <small>· once · no monthly subscription</small></span></div>
+<div><span class="price-chip">Doors from $199 <small>· flat · once · no monthly subscription</small></span></div>
 <div class="cta-row">
 <a class="btn btn-gold" href="mailto:ealdforn@gmail.com?subject=Trade%20Door%20—%20I%20want%20my%20page&amp;body=Name%20%2F%20business%3A%0ATrade%3A%0ATowns%20served%3A%0APhone%3A%0A">Claim your door</a>
 <a class="btn btn-ghost" href="#example">See an example</a>
@@ -160,17 +168,55 @@ footer a{color:var(--brass2)}
 
 <section id="price" style="padding-top:0"><div class="wrap">
 <div class="price-box">
-<h2>The price, plain</h2>
-<div class="price-big">$399</div>
-<p style="margin:0;color:#efe6cd">Flat. Once. Half down, half on delivery.</p>
+<h2>The price, plain — pick your door</h2>
+<p style="margin:0;color:#efe6cd">Every door is flat, once, half down and half on delivery. No monthly subscription on any of them. You own your files outright.</p>
+<div class="tiers">
+<div class="tier">
+<h3>Starter Door</h3>
+<div class="amt">$199</div>
+<p class="once">Flat, once · $99.50 down</p>
 <ul>
-<li>One complete page: call/text buttons, services, towns, photos, reviews, quote request</li>
-<li>Phone-first build, search-ready titles, share preview for Facebook and texts</li>
-<li>Your files, owned outright — no monthly subscription, no platform rent</li>
-<li>One round of changes before delivery included; later tune-ups $25 flat</li>
-<li>Already have a domain? We'll point it at your door. Don't? Start free, add one anytime.</li>
+<li>One page: your name, trade, and towns served</li>
+<li>Tap-to-call &amp; tap-to-text buttons</li>
+<li>Services in plain words</li>
+<li>Contact / quote-request link</li>
+<li>Phone-first, search-ready titles</li>
+<li>Owned outright — no monthly</li>
 </ul>
-<a class="btn btn-gold" href="mailto:ealdforn@gmail.com?subject=Trade%20Door%20—%20I%20want%20my%20page&amp;body=Name%20%2F%20business%3A%0ATrade%3A%0ATowns%20served%3A%0APhone%3A%0A">Start with an email</a>
+</div>
+<div class="tier hot">
+<span class="tag">Most trades pick this</span>
+<h3>Trade Door</h3>
+<div class="amt">$399</div>
+<p class="once">Flat, once · $199.50 down</p>
+<ul>
+<li>Everything in Starter Door</li>
+<li>Photos of your real work</li>
+<li>Reviews &amp; license line up front</li>
+<li>FAQ section in your own words</li>
+<li>QR one-pager / card file to print</li>
+<li>Email quote-intake set up for you</li>
+</ul>
+</div>
+<div class="tier">
+<h3>Door Plus</h3>
+<div class="amt">$699</div>
+<p class="once">Flat, once · $349.50 down</p>
+<ul>
+<li>Everything in Trade Door</li>
+<li>Copy help drawn from your reviews &amp; Facebook posts</li>
+<li>Google Business Profile link &amp; checklist help</li>
+<li>3 social / door graphics or reel-ready assets</li>
+<li>Priority build — front of the line</li>
+</ul>
+</div>
+</div>
+<ul>
+<li>One round of changes before delivery included on every door; later tune-ups $25 flat</li>
+<li>Already have a domain? We'll point it at your door. Don't? Start free, add one anytime.</li>
+<li>Not sure which fits? Start with Starter — upgrading later is quoted plainly, no penalty.</li>
+</ul>
+<a class="btn btn-gold" href="mailto:ealdforn@gmail.com?subject=Trade%20Door%20—%20I%20want%20my%20page&amp;body=Name%20%2F%20business%3A%0ATrade%3A%0ATowns%20served%3A%0APhone%3A%0ADoor%20(Starter%20%24199%20%2F%20Trade%20%24399%20%2F%20Plus%20%24699)%3A%0A">Start with an email</a>
 </div>
 </div></section>
 
