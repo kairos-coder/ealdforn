@@ -1,5 +1,5 @@
 /* Academia Ealdforniana — offline cache. Founding lessons open without a road. */
-var CACHE = "ealdforn-academy-v4";
+var CACHE = "ealdforn-academy-v5";
 var ASSETS = [
   "./", "index.html", "academy.css", "academy.js",
   "engines/lesson-engine.js", "engines/progress-engine.js",

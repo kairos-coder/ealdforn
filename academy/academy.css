@@ -77,8 +77,23 @@ footer.foot a{color:var(--gold2)}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.panel{padding:17px}header.top{justify-content:center;text-align:center}nav.main{justify-content:center}}
 
-/* Plate strip — pictures in the hall (2026-12-13) */
-.platestrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
-.platestrip figure{margin:0}
-.platestrip img{width:100%;height:190px;object-fit:cover;object-position:top;border:1px solid #8a6d2f;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.platestrip figcaption{color:#b6ad93;font-size:.8rem;font-style:italic;margin-top:5px;text-align:center}
+/* Plate strip — pictures in the hall, formatted for the phone (2026-12-13):
+   parchment mats, 4/5 focal frames, 2x2 on mobile, tap to view whole. */
+.platestrip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.platestrip figure{margin:0;background:linear-gradient(170deg,var(--parch),var(--parch2));border:1px solid var(--line);border-radius:7px;padding:6px 6px 8px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.platestrip img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:var(--pos,50% 35%);border:1px solid #8a6d2f;border-radius:5px;cursor:zoom-in}
+.platestrip figcaption{color:#57452c;font-size:.8rem;font-style:italic;line-height:1.4;margin-top:7px;text-align:center}
+@media(max-width:640px){
+  .platestrip{grid-template-columns:repeat(2,1fr);gap:10px}
+  .platestrip figcaption{min-height:2.2em}
+  #mosaic{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-auto-rows:104px}
+  .wrap{padding:0 12px 80px}
+  .hero{padding:24px 2px 6px}
+}
+
+/* Tap-to-view-whole-plate lightbox (2026-12-13 mobile plates) */
+#platelight{position:fixed;inset:0;z-index:90;background:rgba(8,10,7,.96);display:none;align-items:center;justify-content:center;padding:14px}
+#platelight.on{display:flex}
+#platelight img{max-width:100%;max-height:88vh;width:auto;height:auto;object-fit:contain;border:1px solid #c9a85c;border-radius:6px}
+#platelight .x{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;background:#f6ecd2;color:#2a2113;border:1px solid #8a6d2f;border-radius:999px;width:48px;height:48px;font-size:1.2rem;cursor:pointer}
+#platelight .cap{position:absolute;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));color:#e9dcba;font-style:italic;font-size:.85rem;text-align:center}

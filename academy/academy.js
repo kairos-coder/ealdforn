@@ -180,3 +180,30 @@
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
+
+/* Plates: tap to view the whole plate, uncropped (mobile formatting, 2026-12-13). */
+(function(){
+  var imgs=document.querySelectorAll('.plate img,.platestrip img');
+  if(!imgs.length)return;
+  var box=document.createElement('div');box.id='platelight';box.setAttribute('role','dialog');box.setAttribute('aria-label','Whole plate');
+  box.innerHTML='<button class="x" aria-label="Close">✕</button><img alt=""><div class="cap"></div>';
+  document.body.appendChild(box);
+  var big=box.querySelector('img'),cap=box.querySelector('.cap');
+  function close(){box.classList.remove('on');document.body.style.overflow='';}
+  box.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  imgs.forEach(function(img){
+    img.title='Tap to view the whole plate';
+    var fig=img.closest('figure');
+    if(fig&&fig.classList.contains('plate')){
+      var fc=fig.querySelector('figcaption');
+      if(fc&&!fc.querySelector('.tap')){var t=document.createElement('span');t.className='tap';t.textContent='⤢ Tap plate to view it whole';fc.appendChild(t);}
+    }
+    img.addEventListener('click',function(){
+      big.src=img.currentSrc||img.src;big.alt=img.alt;
+      var f=img.closest('figure'),c=f?f.querySelector('figcaption'):null;
+      cap.textContent=c?c.textContent.replace('⤢ Tap plate to view it whole','').trim():img.alt;
+      box.classList.add('on');document.body.style.overflow='hidden';
+    });
+  });
+})();

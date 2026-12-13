@@ -50,11 +50,21 @@ iframe.reader{width:100%;height:520px;border:1px solid #8a6d2f;border-radius:8px
 .rule{border:1px solid #6d5a2c;border-radius:8px;padding:16px 18px;line-height:1.65;color:#d8cba6;margin-top:26px}
 footer{color:#8f8468;font-size:.85rem;text-align:center;padding:30px 0}
 @media(max-width:560px){.chamber{padding:16px}iframe.reader{height:440px}}
+/* Mobile plates (2026-12-13): hero and manuscript plates in phone frames */
+.plate img{object-position:center 32%}
+@media(max-width:640px){
+  .wrap{padding:0 12px 60px}
+  .hero img{height:min(46vh,400px);object-position:center 40%}
+  .hero .cap{padding:36px 16px 14px}
+  .ms{grid-template-columns:1fr}
+  .plate img{height:auto;aspect-ratio:4/3}
+  .plate img.zoom{aspect-ratio:auto;max-height:82vh}
+}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand">ᛟ ACADEMIA EALDFORNIANA<small>The Library at Alexandria</small></div>
 <nav><a href="./">🏛️ Great Hall</a><a href="../mosaic/">🧩 Mosaic</a><a href="../fables/">🦊 Fables</a><a href="../">ᛟ Ealdforn</a></nav></header>
 
-<section class="hero"><img src="images/alexandria-voncorven.jpg" alt="Nineteenth-century rendering of the Great Library of Alexandria">
+<section class="hero"><img Nonesrc="images/alexandria-voncorven.jpg" srcset="images/alexandria-voncorven-480.jpg 480w, images/alexandria-voncorven.jpg 960w" sizes="(max-width:640px) 94vw, 1020px" width="960" height="976" decoding="async" alt="Nineteenth-century rendering of the Great Library of Alexandria">
 <div class="cap"><div class="eyebrow">The first signature room</div><h1>The Library at Alexandria</h1>
 <div class="sub">You have not enrolled in a course. You have been admitted to an ancient scholarly society.</div>
 <div class="credit">Plate: O. von Corven, 19th-century rendering of the Great Library — an imagining, labelled as such; no contemporary image survives. Public domain, via Wikimedia Commons.</div></div></section>
@@ -74,13 +84,13 @@ sources on these shelves; their tempers are their own. Choose one and sit down.<
 <p class="lede">Actual pages, not approximations. Each digitization carries its own reuse terms — a public-domain
 text does not make every image of it unrestricted, so rights are named on every plate. Tap a plate to read it closer.</p>
 <div class="ms">
- <article class="plate"><img id="sinaiticus" src="images/codex-sinaiticus-matthew.jpg" alt="Codex Sinaiticus, fourth-century Greek uncial page, Matthew 5:22–6:4">
+ <article class="plate"><img id="sinaiticus" src="images/codex-sinaiticus-matthew.jpg" srcset="images/codex-sinaiticus-matthew-480.jpg 480w, images/codex-sinaiticus-matthew.jpg 587w" sizes="(max-width:640px) 94vw, 1020px" width="587" height="650" decoding="async" alt="Codex Sinaiticus, fourth-century Greek uncial page, Matthew 5:22–6:4">
  <div class="body"><div class="tag">The manuscript · 4th century</div><h3>Codex Sinaiticus</h3>
  <p>A real page of one of the oldest near-complete Bibles: Matthew 5:22–6:4 in Greek uncials, four columns to the
  leaf, no spaces between words. This is what Brother Cassian means by <i>read it once for its words</i>.</p>
  <p class="credit">Unknown scribe, 4th c. Faithful reproduction of a public-domain work, via Wikimedia Commons.
  Explore the whole codex at <a href="https://www.codexsinaiticus.org/en/">codexsinaiticus.org</a>.</p></div></article>
- <article class="plate"><img src="images/alexandria-voncorven.jpg" alt="Von Corven rendering of the Library of Alexandria">
+ <article class="plate"><img Nonesrc="images/alexandria-voncorven.jpg" srcset="images/alexandria-voncorven-480.jpg 480w, images/alexandria-voncorven.jpg 960w" sizes="(max-width:640px) 94vw, 1020px" width="960" height="976" decoding="async" alt="Von Corven rendering of the Library of Alexandria">
  <div class="body"><div class="tag">The room itself · imagined</div><h3>The Great Library</h3>
  <p>Von Corven's 19th-century imagining, based on the archaeology of his day. We hang it as a painting, not as
  evidence — the distinction is the first lesson of the house.</p>

@@ -37,3 +37,8 @@ receives page-lessons in printed sequence. Nothing is silently skipped.
 - Page-lessons now chunk into 9 manageable parts, one at a time (thumb bar, jump menu, See-all toggle, place remembered on-device).
 - 8 new public-domain/CC0 plates (Leighton Perseus, Cellini Perseus CC0, Graecia Antiqua map, Zeus columns 1839, Jerome/Vulgate, Rylands 458, Homer, Greek ligatures) credited in place; plate strips on Great Hall + Curriculum; hero plate on each class door.
 - Service worker v4 caches new plates offline.
+
+## 2026-12-13 — Mobile plate formatting
+- Plates reformatted for the phone: full-width parchment mats; art plates in 4/5 focal frames (wide plates 4/3), document plates (map, ligatures, Sinaiticus, Rylands, Jerome miniature) shown whole and uncropped on the mat; tap any plate for the entire plate in a lightbox.
+- Plate strips 2x2 on mobile with focal crops; Alexandria hero/manuscript plates in phone frames; mosaic tiles smaller on mobile.
+- Mobile derivatives (`images/*-480.jpg`) served via srcset/sizes with width/height + decoding=async; service worker v5.
