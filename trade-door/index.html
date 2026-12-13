@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Trade Door — One-Page Websites for Maine Solo Trades | Ealdforn</title>
+<meta name="description" content="A one-page website for Maine solo trades: tap-to-call, services, towns served, photos and reviews. $399 flat, once. No monthly subscription. You own it outright.">
+<link rel="canonical" href="https://kairos-coder.github.io/ealdforn/trade-door/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Trade Door — Your trade. One page. Customers can actually find you.">
+<meta property="og:description" content="One-page websites for Maine solo trades. $399 flat, once. No monthly subscription. You own it outright.">
+<meta property="og:url" content="https://kairos-coder.github.io/ealdforn/trade-door/">
+<meta name="theme-color" content="#17352a">
+<style>
+:root{--pine:#17352a;--pine2:#1f4a39;--cream:#f7f0dd;--paper:#fffaf0;--brass:#c49a3f;--brass2:#e3c476;--ink:#1d2420;--muted:#5a665f;--line:#ddd0ae;--red:#a83a2a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+h1,h2,h3,.sans{font-family:Verdana,Geneva,'Segoe UI',sans-serif}
+a{color:var(--pine2)}.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{background:var(--pine);color:var(--cream);padding:14px 0;border-bottom:4px solid var(--brass)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:Verdana,sans-serif;font-weight:700;letter-spacing:.14em;font-size:.85rem;text-transform:uppercase}
+.brand span{color:var(--brass2)}
+header nav a{color:var(--cream);text-decoration:none;font-family:Verdana,sans-serif;font-size:.8rem;letter-spacing:.06em;margin-left:16px;text-transform:uppercase}
+header nav a:hover{color:var(--brass2)}
+.hero{background:linear-gradient(160deg,var(--pine) 0%,var(--pine2) 70%,#2a5d47 100%);color:var(--cream);padding:56px 0 48px;border-bottom:4px solid var(--brass)}
+.kicker{font-family:Verdana,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-size:.75rem;color:var(--brass2);margin:0 0 14px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:0 0 16px;max-width:15ch}
+.hero p.lede{font-size:clamp(1.05rem,2.6vw,1.3rem);max-width:56ch;margin:0 0 26px;color:#efe6cd}
+.price-chip{display:inline-block;background:var(--brass);color:#241a05;font-family:Verdana,sans-serif;font-weight:700;padding:10px 18px;border-radius:999px;font-size:1rem;margin:0 10px 14px 0}
+.price-chip small{font-weight:400}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;font-family:Verdana,sans-serif;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:8px;font-size:1rem}
+.btn-gold{background:var(--brass);color:#241a05}.btn-gold:hover{background:var(--brass2)}
+.btn-ghost{border:2px solid var(--cream);color:var(--cream)}.btn-ghost:hover{border-color:var(--brass2);color:var(--brass2)}
+section{padding:44px 0}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 10px;color:var(--pine)}
+.sub{color:var(--muted);max-width:62ch;margin:0 0 26px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--brass);border-radius:10px;padding:20px}
+.card h3{margin:0 0 8px;font-size:1.05rem;color:var(--pine)}.card p{margin:0;color:#3c4741}
+.checks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px}
+.checks li{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 44px;position:relative}
+.checks li::before{content:"✓";position:absolute;left:14px;top:12px;color:var(--pine2);font-family:Verdana,sans-serif;font-weight:700;font-size:1.1rem}
+.checks b{font-family:Verdana,sans-serif;font-size:.95rem;color:var(--pine)}
+.example{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+@media(min-width:760px){.example{grid-template-columns:340px 1fr}}
+.phone{background:#111;border-radius:36px;padding:12px;max-width:340px;margin:0 auto;box-shadow:0 18px 40px rgba(23,53,42,.35)}
+.screen{background:var(--paper);border-radius:26px;overflow:hidden}
+.screen .bar{background:var(--pine);color:var(--cream);padding:18px 18px 14px}
+.screen .bar .t{font-family:Verdana,sans-serif;font-weight:700;font-size:1.15rem;line-height:1.2}
+.screen .bar .s{color:var(--brass2);font-size:.9rem;margin-top:4px}
+.screen .body{padding:16px 18px 20px;font-size:.95rem}
+.screen ul{margin:8px 0 14px;padding-left:18px}
+.call{display:block;text-align:center;background:var(--red);color:#fff;font-family:Verdana,sans-serif;font-weight:700;text-decoration:none;padding:13px;border-radius:8px;margin:12px 0 8px}
+.text-btn{display:block;text-align:center;border:2px solid var(--pine);color:var(--pine);font-family:Verdana,sans-serif;font-weight:700;text-decoration:none;padding:11px;border-radius:8px}
+.stars{color:var(--brass);letter-spacing:.1em}
+.sample-tag{display:inline-block;background:#efe3c2;color:#6b5518;font-family:Verdana,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px}
+.step::before{counter-increment:step;content:counter(step);display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--pine);color:var(--brass2);font-family:Verdana,sans-serif;font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+.step h3{margin:0 0 8px;color:var(--pine);font-size:1.05rem}.step p{margin:0;color:#3c4741}
+.price-box{background:var(--pine);color:var(--cream);border-radius:14px;padding:32px 26px;border:2px solid var(--brass)}
+.price-box h2{color:var(--cream)}
+.price-big{font-family:Verdana,sans-serif;font-size:clamp(2.4rem,7vw,3.6rem);font-weight:700;color:var(--brass2);line-height:1;margin:10px 0 4px}
+.price-box ul{margin:16px 0;padding-left:20px;color:#efe6cd}.price-box li{margin:6px 0}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.proof a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;text-decoration:none;color:var(--ink)}
+.proof a:hover{border-color:var(--brass)}
+.proof b{font-family:Verdana,sans-serif;color:var(--pine);display:block;margin-bottom:6px}
+.proof span{color:var(--muted);font-size:.95rem}
+details{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 10px}
+summary{font-family:Verdana,sans-serif;font-weight:700;color:var(--pine);cursor:pointer}
+details p{margin:10px 0 4px;color:#3c4741}
+.final{background:var(--pine);color:var(--cream);text-align:center;padding:52px 0;border-top:4px solid var(--brass)}
+.final h2{color:var(--cream)}.final p{color:#efe6cd;max-width:52ch;margin:0 auto 24px}
+footer{background:#10261d;color:#b9c6bb;padding:26px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--brass2)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">Ealdforn <span>·</span> The Trade Door</div>
+<nav><a href="#what">What's on it</a><a href="#example">Example</a><a href="#price">Price</a><a href="#start">Start</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<p class="kicker">For Maine solo trades</p>
+<h1>Your trade. One page. Customers can actually find you.</h1>
+<p class="lede">Electricians, plumbers, carpenters, handymen, roofers, landscapers — if your whole web presence is a Facebook page and a phone number somebody wrote on a napkin, this is your door: one fast page with your name, your work, your towns, and a button that calls you.</p>
+<div><span class="price-chip">$399 flat <small>· once · no monthly subscription</small></span></div>
+<div class="cta-row">
+<a class="btn btn-gold" href="mailto:ealdforn@gmail.com?subject=Trade%20Door%20—%20I%20want%20my%20page&amp;body=Name%20%2F%20business%3A%0ATrade%3A%0ATowns%20served%3A%0APhone%3A%0A">Claim your door</a>
+<a class="btn btn-ghost" href="#example">See an example</a>
+</div>
+</div></div>
+
+<section><div class="wrap">
+<h2>The problem is not your work. It's the door.</h2>
+<p class="sub">People hire who they can find, check, and call in under a minute — usually on a phone, usually standing in a kitchen with water coming through the ceiling.</p>
+<div class="grid">
+<div class="card"><h3>Facebook isn't a website</h3><p>Half your customers aren't on it, the other half can't find your number in the feed, and the platform can throttle or bury your page whenever it likes.</p></div>
+<div class="card"><h3>Google shows a pin, not a person</h3><p>A map listing with no page behind it tells a homeowner nothing about your services, your towns, or whether you answer. Your competitor's page does.</p></div>
+<div class="card"><h3>Renting is a leak</h3><p>Website builders charge every month, forever, for a page you don't own. Stop paying and your door disappears. A Trade Door is bought once and it's yours.</p></div>
+</div>
+</div></section>
+
+<section id="what" style="padding-top:0"><div class="wrap">
+<h2>What's on your door</h2>
+<p class="sub">Everything a customer needs, nothing they have to dig for. Built phone-first, because that's where the calls come from.</p>
+<ul class="checks">
+<li><b>Tap-to-call &amp; tap-to-text</b><br>Big buttons, top of the page. No hunting for a number.</li>
+<li><b>Services in plain words</b><br>What you do, what you don't, emergency or scheduled.</li>
+<li><b>Towns you serve</b><br>Named one by one, so the right customers call and the wrong ones don't.</li>
+<li><b>Photos of real work</b><br>Your jobs, your truck, your face. Proof beats promises.</li>
+<li><b>Reviews &amp; license line</b><br>Your best words from customers, your credentials up front.</li>
+<li><b>Quote request</b><br>A short form that lands in your email or texts — no app, no login, no database.</li>
+<li><b>Hours &amp; service area map</b><br>When you work and where you'll drive, stated plainly.</li>
+<li><b>Found on Google</b><br>Proper titles and descriptions so searches for your trade + town can land on you.</li>
+</ul>
+</div></section>
+
+<section id="example" style="padding-top:0"><div class="wrap">
+<h2>What it looks like</h2>
+<p class="sub">A sample door, built the way yours would be. Swap in your name, your trade, your towns, your photos — the bones stay this simple on purpose.</p>
+<div class="example">
+<div class="phone" aria-label="Sample Trade Door page on a phone"><div class="screen">
+<div class="bar"><div class="t">Harbor &amp; Pine Electric</div><div class="s">Licensed electrician · Bucksport, Maine</div></div>
+<div class="body">
+<div class="stars">★★★★★</div>
+<p style="margin:4px 0 0">“Showed up when he said, fixed it right, charged what he quoted.”</p>
+<a class="call" href="#example">📞 Call now</a>
+<a class="text-btn" href="#example">Text for a quote</a>
+<p style="margin:16px 0 0"><b class="sans">Services</b></p>
+<ul><li>Panel upgrades &amp; service changes</li><li>Generator hookups</li><li>Troubleshooting &amp; repairs</li><li>Lighting, outlets, ceiling fans</li></ul>
+<p style="margin:0"><b class="sans">Serving</b><br>Bucksport · Orland · Verona Island · Penobscot · Blue Hill</p>
+<p style="margin:12px 0 0"><b class="sans">Hours</b><br>Mon–Fri 7–5 · Emergency calls answered</p>
+</div></div></div>
+<div>
+<span class="sample-tag">Sample — fictional business</span>
+<h3 class="sans" style="color:var(--pine);margin-top:0">One page, one job: make the phone ring</h3>
+<p>No slideshow. No blog you'll never update. No chat widget pretending to be you. A customer lands, sees who you are, what you do, where you go, and taps call. That's the whole machine — and it loads fast on a weak signal in a basement, which is where your customers actually are.</p>
+<p>Your door can carry your own colors and photos, link to your Facebook page and Google reviews, and point at a domain name you own if you have one — or live at a free address until you want one.</p>
+<p><b class="sans">You own it outright.</b> The files are yours. If you ever want to move it, hand it to someone else, or have us change it, nothing is held hostage and there's no monthly bill keeping it alive.</p>
+</div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>How it works</h2>
+<p class="sub">Three steps. You keep working; the page gets built.</p>
+<div class="steps">
+<div class="step"><h3>Tell us the basics</h3><p>Name, trade, towns, phone, services, a few photos, your best review. A short email or a phone call covers it — no forms marathon.</p></div>
+<div class="step"><h3>See your door</h3><p>We build it and send you the live link. You look at it on your own phone, say what to change, and we change it before it counts as done.</p></div>
+<div class="step"><h3>It's yours</h3><p>Half down to start, half when you approve the live page. After that: no subscription, ever. Small updates are a flat $25 tune-up.</p></div>
+</div>
+</div></section>
+
+<section id="price" style="padding-top:0"><div class="wrap">
+<div class="price-box">
+<h2>The price, plain</h2>
+<div class="price-big">$399</div>
+<p style="margin:0;color:#efe6cd">Flat. Once. Half down, half on delivery.</p>
+<ul>
+<li>One complete page: call/text buttons, services, towns, photos, reviews, quote request</li>
+<li>Phone-first build, search-ready titles, share preview for Facebook and texts</li>
+<li>Your files, owned outright — no monthly subscription, no platform rent</li>
+<li>One round of changes before delivery included; later tune-ups $25 flat</li>
+<li>Already have a domain? We'll point it at your door. Don't? Start free, add one anytime.</li>
+</ul>
+<a class="btn btn-gold" href="mailto:ealdforn@gmail.com?subject=Trade%20Door%20—%20I%20want%20my%20page&amp;body=Name%20%2F%20business%3A%0ATrade%3A%0ATowns%20served%3A%0APhone%3A%0A">Start with an email</a>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>Doors we've already built</h2>
+<p class="sub">Don't take the pitch — walk through the work. These are live, public, and maintained from Bucksport, Maine.</p>
+<div class="proof">
+<a href="https://kairos-coder.github.io/maine-first/"><b>Maine First</b><span>A full Maine newsroom: daily wire, legislator profiles, towns, bills, maps.</span></a>
+<a href="https://kairos-coder.github.io/divination/"><b>Digital Divination</b><span>A working storefront and reading room with its own app and payment doors.</span></a>
+<a href="https://kairos-coder.github.io/ealdforn/"><b>Ealdforn</b><span>The house front door: fables, a planetarium, an academy — built page by page.</span></a>
+<a href="https://kairos-coder.github.io/ealdforn/academy/"><b>Ealdforn Academy</b><span>A living-library school: Latin, Greek, history and Scripture, one page at a time.</span></a>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>Straight answers</h2>
+<details><summary>Is there really no monthly fee?</summary><p>Really. The page is built once, hosted on free static hosting, and the files are yours. If you buy your own domain name, that registrar fee (usually $10–20 a year) is yours and optional. We don't rent you your own door.</p></details>
+<details><summary>What do you need from me?</summary><p>Your business name, trade, phone number, towns you serve, a list of services, a few photos of your work, and any reviews or license details you want shown. If you're short on photos, we'll work with what you have.</p></details>
+<details><summary>How fast?</summary><p>Days, not months. Once we have your basics and the first half, you get a live link to review, and the second half is due when you approve it.</p></details>
+<details><summary>What if I want changes later?</summary><p>A flat $25 tune-up covers a round of small changes — new photos, new towns, new services, seasonal hours. Bigger builds (more pages, a store) are quoted plainly first.</p></details>
+<details><summary>Who builds it?</summary><p>Matthew Hogan of Ealdforn, in Bucksport, Maine — an electrician by background who builds websites the way trades work should be done: show up, do it right, charge what was quoted.</p></details>
+</div></section>
+
+<div class="final" id="start"><div class="wrap">
+<h2>Hang your door.</h2>
+<p>Send your name, trade, towns, and phone number. You'll get a straight reply and a live page to judge with your own eyes before the second half is due.</p>
+<a class="btn btn-gold" href="mailto:ealdforn@gmail.com?subject=Trade%20Door%20—%20I%20want%20my%20page&amp;body=Name%20%2F%20business%3A%0ATrade%3A%0ATowns%20served%3A%0APhone%3A%0A">ealdforn@gmail.com</a>
+</div></div>
+
+<footer><div class="wrap">
+<div>The Trade Door · Ealdforn · Bucksport, Maine</div>
+<div><a href="https://kairos-coder.github.io/ealdforn/">Ealdforn front door</a> · <a href="mailto:ealdforn@gmail.com">ealdforn@gmail.com</a></div>
+</div></footer>
+</body>
+</html>
