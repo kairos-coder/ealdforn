@@ -11,3 +11,16 @@ All plates via Wikimedia Commons, public domain, credited in place on the page. 
 - `images/lantern-dulac.jpg` — Edmund Dulac, 1911 · Public domain · https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Nightingale_2.jpg
 - `images/lantern-storm-nielsen.jpg` — Kay Rasmus Nielsen, 1914 · Public domain · https://commons.wikimedia.org/wiki/File:Kay_Nielsen_-_East_of_the_sun_and_west_of_the_moon_-_The_north_wind_goes_over_the_sea.jpg
 - `images/lantern-hill-rackham.jpg` — Arthur Rackham, 1909 · Public domain · https://commons.wikimedia.org/wiki/File:Arthur_Rackham_1909_Undine_(9_of_15).jpg
+
+## Added 2026-12-13 (v0.3.0)
+
+Fable texts: *The Æsop for Children* (1919), Project Gutenberg eBook #19994 — public domain (https://www.gutenberg.org/ebooks/19994). Plates below via Wikimedia Commons, each file page tagged public domain; downloaded 2026-12-13, resized/compressed for the web.
+
+- `images/hare-tortoise-winter.jpg` — Milo Winter, 1919 · Public domain · https://commons.wikimedia.org/wiki/File:The_Tortoise_and_the_Hare_-_Project_Gutenberg_etext_19994.jpg
+- `images/north-wind-winter.jpg` — Milo Winter, 1919 · Public domain · https://commons.wikimedia.org/wiki/File:The_North_Wind_and_the_Sun_-_Wind_-_Project_Gutenberg_etext_19994.jpg
+- `images/north-sun-winter.jpg` — Milo Winter, 1919 · Public domain · https://commons.wikimedia.org/wiki/File:The_North_Wind_and_the_Sun_-_Sun_-_Project_Gutenberg_etext_19994.jpg
+- `images/town-mouse-winter.jpg` — Milo Winter, 1919 · Public domain · https://commons.wikimedia.org/wiki/File:The_Town_Mouse_and_the_Country_Mouse_-_town_mice_-_Project_Gutenberg_etext_19994.jpg
+- `images/country-mouse-winter.jpg` — Milo Winter, 1919 · Public domain · https://commons.wikimedia.org/wiki/File:The_Town_Mouse_and_the_Country_Mouse_-_country_mice_-_Project_Gutenberg_etext_19994.jpg
+- `images/ants-grasshopper-winter.jpg` — Milo Winter, 1919 · Public domain · https://commons.wikimedia.org/wiki/File:The_Ant_and_the_Grasshopper_-_Project_Gutenberg_etext_19994.jpg
+- `images/lion-mouse-winter.jpg` — Milo Winter, 1919 · Public domain · https://commons.wikimedia.org/wiki/File:The_Lion_and_the_Mouse_-_Project_Gutenberg_etext_19994.jpg
+- `images/fox-crow-chauveau.jpg` — François Chauveau, Century XVII · Public domain · https://commons.wikimedia.org/wiki/File:Chauveau_-_Fables_de_La_Fontaine_-_01-02.png

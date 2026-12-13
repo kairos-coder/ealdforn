@@ -1,6 +1,6 @@
 {
   "title": "The Fable Library",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "modes": [
     "linear",
     "branching"
@@ -25,7 +25,7 @@
         },
         {
           "file": "images/fox-chauveau.jpg",
-          "artist": "Fran\u00e7ois Chauveau",
+          "artist": "François Chauveau",
           "date": "Century XVII",
           "license": "Public domain",
           "source": "https://commons.wikimedia.org/wiki/File:Chauveau_-_Fables_de_La_Fontaine_-_03-11.png"
@@ -92,6 +92,110 @@
           "date": "1909",
           "license": "Public domain",
           "source": "https://commons.wikimedia.org/wiki/File:Arthur_Rackham_1909_Undine_(9_of_15).jpg"
+        }
+      ]
+    },
+    {
+      "id": "hare-and-tortoise",
+      "title": "The Hare and the Tortoise",
+      "type": "fable",
+      "textSource": "The Æsop for Children (1919), Project Gutenberg eBook #19994 — public domain",
+      "scenePictures": [
+        {
+          "file": "images/hare-tortoise-winter.jpg",
+          "artist": "Milo Winter",
+          "date": "1919",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Tortoise_and_the_Hare_-_Project_Gutenberg_etext_19994.jpg"
+        }
+      ]
+    },
+    {
+      "id": "north-wind-and-sun",
+      "title": "The North Wind and the Sun",
+      "type": "fable",
+      "textSource": "The Æsop for Children (1919), Project Gutenberg eBook #19994 — public domain",
+      "scenePictures": [
+        {
+          "file": "images/north-wind-winter.jpg",
+          "artist": "Milo Winter",
+          "date": "1919",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:The_North_Wind_and_the_Sun_-_Wind_-_Project_Gutenberg_etext_19994.jpg"
+        },
+        {
+          "file": "images/north-sun-winter.jpg",
+          "artist": "Milo Winter",
+          "date": "1919",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:The_North_Wind_and_the_Sun_-_Sun_-_Project_Gutenberg_etext_19994.jpg"
+        }
+      ]
+    },
+    {
+      "id": "town-mouse-country-mouse",
+      "title": "The Town Mouse and the Country Mouse",
+      "type": "fable",
+      "textSource": "The Æsop for Children (1919), Project Gutenberg eBook #19994 — public domain",
+      "scenePictures": [
+        {
+          "file": "images/town-mouse-winter.jpg",
+          "artist": "Milo Winter",
+          "date": "1919",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Town_Mouse_and_the_Country_Mouse_-_town_mice_-_Project_Gutenberg_etext_19994.jpg"
+        },
+        {
+          "file": "images/country-mouse-winter.jpg",
+          "artist": "Milo Winter",
+          "date": "1919",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Town_Mouse_and_the_Country_Mouse_-_country_mice_-_Project_Gutenberg_etext_19994.jpg"
+        }
+      ]
+    },
+    {
+      "id": "ants-and-grasshopper",
+      "title": "The Ants and the Grasshopper",
+      "type": "fable",
+      "textSource": "The Æsop for Children (1919), Project Gutenberg eBook #19994 — public domain",
+      "scenePictures": [
+        {
+          "file": "images/ants-grasshopper-winter.jpg",
+          "artist": "Milo Winter",
+          "date": "1919",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Ant_and_the_Grasshopper_-_Project_Gutenberg_etext_19994.jpg"
+        }
+      ]
+    },
+    {
+      "id": "lion-and-mouse",
+      "title": "The Lion and the Mouse",
+      "type": "fable",
+      "textSource": "The Æsop for Children (1919), Project Gutenberg eBook #19994 — public domain",
+      "scenePictures": [
+        {
+          "file": "images/lion-mouse-winter.jpg",
+          "artist": "Milo Winter",
+          "date": "1919",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Lion_and_the_Mouse_-_Project_Gutenberg_etext_19994.jpg"
+        }
+      ]
+    },
+    {
+      "id": "fox-and-crow",
+      "title": "The Fox and the Crow",
+      "type": "fable",
+      "textSource": "The Æsop for Children (1919), Project Gutenberg eBook #19994 — public domain",
+      "scenePictures": [
+        {
+          "file": "images/fox-crow-chauveau.jpg",
+          "artist": "François Chauveau",
+          "date": "Century XVII",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Chauveau_-_Fables_de_La_Fontaine_-_01-02.png"
         }
       ]
     }
