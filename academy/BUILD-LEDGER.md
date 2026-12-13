@@ -32,3 +32,8 @@ receives page-lessons in printed sequence. Nothing is silently skipped.
 - Vocabulary bank is per-page tables; cumulative cross-lesson bank not yet built.
 - Simulations (Taurineaux / Tribune) not yet linked from lessons.
 - Matthew's eye is the publication gate: teaching prose is house-drafted, marked reviewed by Clio only.
+
+## 2026-12-13 — Chunked reading UI + plates
+- Page-lessons now chunk into 9 manageable parts, one at a time (thumb bar, jump menu, See-all toggle, place remembered on-device).
+- 8 new public-domain/CC0 plates (Leighton Perseus, Cellini Perseus CC0, Graecia Antiqua map, Zeus columns 1839, Jerome/Vulgate, Rylands 458, Homer, Greek ligatures) credited in place; plate strips on Great Hall + Curriculum; hero plate on each class door.
+- Service worker v4 caches new plates offline.

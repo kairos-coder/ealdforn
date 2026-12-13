@@ -76,3 +76,9 @@ footer.foot{position:relative;z-index:1;text-align:center;color:#cdbb8d;padding:
 footer.foot a{color:var(--gold2)}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.panel{padding:17px}header.top{justify-content:center;text-align:center}nav.main{justify-content:center}}
+
+/* Plate strip — pictures in the hall (2026-12-13) */
+.platestrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.platestrip figure{margin:0}
+.platestrip img{width:100%;height:190px;object-fit:cover;object-position:top;border:1px solid #8a6d2f;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.platestrip figcaption{color:#b6ad93;font-size:.8rem;font-style:italic;margin-top:5px;text-align:center}

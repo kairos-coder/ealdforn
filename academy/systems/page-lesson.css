@@ -52,3 +52,35 @@ textarea{width:100%;min-height:110px;background:#10160f;color:var(--cream);borde
 footer{border-top:1px solid var(--line);padding:26px 18px;text-align:center;color:var(--muted);font-size:.85rem}
 .cross{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:600px){.teacher{flex-direction:column}.page p{font-size:1.05rem}table{font-size:.92rem}}
+
+/* --- Chunked reading UI (2026-12-13): one manageable part at a time --- */
+main{padding-bottom:130px}
+.chunk{background:rgba(24,32,22,.55);border:1px solid var(--line);border-radius:10px;padding:6px clamp(14px,4vw,28px) 22px;margin:18px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.chunk>h2{margin-top:1rem;border-bottom:1px solid var(--accent);padding-bottom:.45rem}
+.chunk .partchip{display:inline-block;margin-top:14px;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:#171a13;background:linear-gradient(170deg,var(--parch),var(--parch2));border:1px solid var(--gold2);border-radius:20px;padding:3px 12px}
+body.chunked .chunk{display:none}
+body.chunked .chunk.on{display:block;animation:chunkin .35s ease}
+@keyframes chunkin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){body.chunked .chunk.on{animation:none}}
+.unit{background:rgba(246,236,210,.05);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:12px 16px;margin:12px 0}
+.unit p{margin:.45rem 0}
+.exercise{border-left:3px solid var(--gold)}
+.plate{margin:20px 0;text-align:center}
+.plate img{max-width:100%;max-height:560px;width:auto;border:1px solid var(--gold2);border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.plate figcaption{color:var(--muted);font-size:.85rem;font-style:italic;margin-top:8px;max-width:640px;margin-left:auto;margin-right:auto}
+.platestrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.platestrip figure{margin:0}
+.platestrip img{width:100%;height:180px;object-fit:cover;object-position:top;border:1px solid var(--gold2);border-radius:6px}
+.platestrip figcaption{color:var(--muted);font-size:.78rem;font-style:italic;margin-top:5px;text-align:center}
+#chunkbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(12,17,11,.94);backdrop-filter:blur(10px);border-top:1px solid var(--gold2);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+#chunkbar .row{display:flex;align-items:center;gap:10px;max-width:860px;margin:auto}
+#chunkbar button{background:linear-gradient(170deg,var(--parch),var(--parch2));color:var(--ink);border:1px solid var(--gold2);border-radius:6px;padding:11px 16px;font:inherit;font-weight:bold;cursor:pointer;min-height:48px}
+#chunkbar button:disabled{opacity:.35;cursor:default}
+#chunkbar .mid{flex:1;text-align:center;min-width:0}
+#chunkbar .where{color:var(--parch);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chunkbar .track{height:5px;background:#2c3524;border-radius:3px;margin-top:6px;overflow:hidden}
+#chunkbar .fill{height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .3s}
+#chunkbar select{background:#10160f;color:var(--cream);border:1px solid var(--line);border-radius:6px;padding:10px 6px;font:inherit;max-width:38vw;min-height:48px}
+#chunkbar .mode{background:transparent;color:var(--gold);border-color:var(--line);font-weight:normal;padding:11px 10px}
+@media(max-width:600px){#chunkbar button{padding:11px 12px}#chunkbar .where{font-size:.8rem}}
+@media(max-width:600px){#chunkbar .where{display:none}#chunkbar select{flex:1;max-width:none}#chunkbar .mid{flex:0 0 54px}}
