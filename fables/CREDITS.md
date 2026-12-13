@@ -24,3 +24,7 @@ Fable texts: *The Æsop for Children* (1919), Project Gutenberg eBook #19994 —
 - `images/ants-grasshopper-winter.jpg` — Milo Winter, 1919 · Public domain · https://commons.wikimedia.org/wiki/File:The_Ant_and_the_Grasshopper_-_Project_Gutenberg_etext_19994.jpg
 - `images/lion-mouse-winter.jpg` — Milo Winter, 1919 · Public domain · https://commons.wikimedia.org/wiki/File:The_Lion_and_the_Mouse_-_Project_Gutenberg_etext_19994.jpg
 - `images/fox-crow-chauveau.jpg` — François Chauveau, Century XVII · Public domain · https://commons.wikimedia.org/wiki/File:Chauveau_-_Fables_de_La_Fontaine_-_01-02.png
+
+## Added 2026-12-13 (v0.4.0)
+
+Three Ealdforn-original house-draft fables (Mouse Who Read One Page, Keeper of the Small Hours, Ant and the Unfinished Road), awaiting Matthew's rewrite before canon. No new plates: existing public-domain plates matched to the tales, credited in place above.

@@ -1,6 +1,6 @@
 {
   "title": "The Fable Library",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "modes": [
     "linear",
     "branching"
@@ -196,6 +196,51 @@
           "date": "Century XVII",
           "license": "Public domain",
           "source": "https://commons.wikimedia.org/wiki/File:Chauveau_-_Fables_de_La_Fontaine_-_01-02.png"
+        }
+      ]
+    },
+    {
+      "id": "mouse-who-read-one-page",
+      "title": "The Mouse Who Read One Page",
+      "type": "fable",
+      "textSource": "Ealdforn original, house draft 2026-12-13, awaiting Matthew rewrite",
+      "scenePictures": [
+        {
+          "file": "images/country-mouse-winter.jpg",
+          "artist": "matched plate, see CREDITS.md",
+          "date": "",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Town_Mouse_and_the_Country_Mouse_-_country_mice_-_Project_Gutenberg_etext_19994.jpg"
+        }
+      ]
+    },
+    {
+      "id": "keeper-of-the-small-hours",
+      "title": "The Keeper of the Small Hours",
+      "type": "folktale",
+      "textSource": "Ealdforn original, house draft 2026-12-13, awaiting Matthew rewrite",
+      "scenePictures": [
+        {
+          "file": "images/lantern-dulac.jpg",
+          "artist": "matched plate, see CREDITS.md",
+          "date": "",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Edmund_Dulac_-_The_Nightingale_2.jpg"
+        }
+      ]
+    },
+    {
+      "id": "ant-and-the-unfinished-road",
+      "title": "The Ant and the Unfinished Road",
+      "type": "fable",
+      "textSource": "Ealdforn original, house draft 2026-12-13, awaiting Matthew rewrite",
+      "scenePictures": [
+        {
+          "file": "images/ants-grasshopper-winter.jpg",
+          "artist": "matched plate, see CREDITS.md",
+          "date": "",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Ant_and_the_Grasshopper_-_Project_Gutenberg_etext_19994.jpg"
         }
       ]
     }
