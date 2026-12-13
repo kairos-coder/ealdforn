@@ -47,3 +47,6 @@ academy/
 4. Student's Study Desk — local record done; assessment engine deepening, IndexedDB if records grow
 5. Faculty — subject tutors behind the duties in `data/faculty.json`
 6. Grand Library — knowledge graph (the Logos connection first), search, related concepts
+
+## Release 1.5 — The Library at Alexandria (2026-12-13)
+College of Strange Scholars (faculty/severus|theon|cassian|varro|diogenes.json — fictional personas, grounded, inventions labelled), Manuscript Room with actual plates (data/manuscripts.json, rights per plate), Ritchie 1903 reader embedded from Internet Archive, attempt-before-answer sittings kept on-device. Door: alexandria.html, linked from Great Hall nav + hall panel.

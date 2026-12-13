@@ -1,9 +1,10 @@
 /* Academia Ealdforniana — offline cache. Founding lessons open without a road. */
-var CACHE = "ealdforn-academy-v1";
+var CACHE = "ealdforn-academy-v2";
 var ASSETS = [
   "./", "index.html", "academy.css", "academy.js",
   "engines/lesson-engine.js", "engines/progress-engine.js",
-  "data/curriculum.json", "data/library.json", "data/faculty.json",
+  "data/curriculum.json", "data/library.json", "data/faculty.json", "data/manuscripts.json",
+  "alexandria.html", "images/alexandria-voncorven.jpg", "images/codex-sinaiticus-matthew.jpg",
   "lessons/term-01/lat-001.json", "lessons/term-01/gre-001.json",
   "lessons/term-01/bib-001.json", "lessons/term-01/hist-001.json",
   "lessons/term-01/phil-001.json"

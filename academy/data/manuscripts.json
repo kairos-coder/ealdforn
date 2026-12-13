@@ -1,0 +1,55 @@
+{
+ "schema": "ealdforn-academy-manuscripts/1",
+ "policy": "Actual digitized pages, not AI approximations. Public-domain text does not make every digital image unrestricted; each digitization's reuse terms are named. Linked where copying is not cleared.",
+ "manuscripts": [
+  {
+   "id": "codex-sinaiticus",
+   "title": "Codex Sinaiticus, Matthew 5:22-6:4",
+   "date": "4th century",
+   "kind": "manuscript page",
+   "image": "images/codex-sinaiticus-matthew.jpg",
+   "rights": "Public domain work; faithful reproduction via Wikimedia Commons",
+   "source": "https://commons.wikimedia.org/wiki/File:Codex_Sinaiticus_Matthew_5,22-6,4.JPG",
+   "explore": "https://www.codexsinaiticus.org/en/",
+   "school": "scripture"
+  },
+  {
+   "id": "library-of-alexandria-plate",
+   "title": "The Great Library of Alexandria (von Corven)",
+   "date": "19th century",
+   "kind": "artistic rendering, labelled as imagining",
+   "image": "images/alexandria-voncorven.jpg",
+   "rights": "Public domain via Wikimedia Commons",
+   "source": "https://commons.wikimedia.org/wiki/File:Ancientlibraryalex.jpg",
+   "school": "history"
+  },
+  {
+   "id": "fabulae-faciles-1903",
+   "title": "Ritchie's Fabulae Faciles, original printed edition",
+   "date": "1903",
+   "kind": "printed reader, digitized pages",
+   "rights": "Public domain text; scan via Internet Archive (Boston College Library copy)",
+   "source": "https://archive.org/details/ritchiesfabulaef00ritc_0",
+   "embed": "https://archive.org/embed/ritchiesfabulaef00ritc_0",
+   "school": "latin"
+  },
+  {
+   "id": "allen-greenough",
+   "title": "Allen & Greenough's New Latin Grammar",
+   "date": "1903 edition",
+   "kind": "grammar, digitized pages",
+   "rights": "Public domain text; scan via Internet Archive",
+   "source": "https://archive.org/details/allengreenoughsn00alleiala",
+   "school": "latin"
+  },
+  {
+   "id": "codex-vaticanus",
+   "title": "Codex Vaticanus (Vat. gr. 1209)",
+   "date": "4th century",
+   "kind": "manuscript, linked not copied",
+   "rights": "Images under Vatican Library terms; link only",
+   "source": "https://digi.vatlib.it/view/MSS_Vat.gr.1209/0001",
+   "school": "greek"
+  }
+ ]
+}

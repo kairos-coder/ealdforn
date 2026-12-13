@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Library at Alexandria — Academia Ealdforniana</title>
+<meta name="description" content="A living library: five strange scholars, actual manuscript pages, and the first readings of Latin and Greek.">
+<link rel="canonical" href="https://kairos-coder.github.io/ealdforn/academy/alexandria.html">
+<meta property="og:title" content="The Library at Alexandria — Ealdforn Academy">
+<meta property="og:description" content="Enter an ancient institution. Strange scholars, real manuscripts, attempt before answer.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kairos-coder.github.io/ealdforn/academy/images/alexandria-voncorven.jpg">
+<meta name="theme-color" content="#171a13">
+<link rel="icon" href="images/alexandria-voncorven.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141711;color:#ece2c8;font-family:Georgia,'Times New Roman',serif}
+a{color:#e8c877}.wrap{max-width:1060px;margin:auto;padding:0 16px 70px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;flex-wrap:wrap}
+.brand{letter-spacing:.18em;font-size:.8rem;color:#e8c877}.brand small{display:block;letter-spacing:.05em;color:#b9ad8d;text-transform:none}
+nav a{margin-left:14px;text-decoration:none;font-size:.9rem}
+.hero{position:relative;border:1px solid #8a6d2f;border-radius:10px;overflow:hidden;background:#000}
+.hero img{width:100%;height:min(52vh,460px);object-fit:cover;object-position:center 38%;display:block;opacity:.92}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 18px;background:linear-gradient(transparent,rgba(10,10,6,.94))}
+.eyebrow{letter-spacing:.32em;font-size:.65rem;color:#e8c877;text-transform:uppercase}
+h1{margin:.2em 0;font-weight:normal;font-size:clamp(2rem,7vw,3.6rem);color:#f6ecd2}
+.sub{font-style:italic;color:#d8cba6}.credit{font-size:.72rem;color:#a99c7c;margin-top:8px}
+h2{font-weight:normal;color:#f0dfae;margin:34px 0 4px}.lede{color:#cbbd97;line-height:1.65;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}
+.scholar{background:linear-gradient(160deg,#f6ecd2,#e3cb96);color:#2b2110;border:1px solid #a8842f;border-radius:8px;padding:18px;cursor:pointer;text-align:left;font:inherit;width:100%}
+.scholar:hover,.scholar.active{outline:3px solid #e8c877}
+.mono{width:64px;height:64px;border-radius:50%;border:2px solid #8a6d2f;display:grid;place-items:center;font-size:1.9rem;background:radial-gradient(circle at 35% 30%,#fff8e2,#d9bc7a);margin-bottom:10px}
+.scholar h3{margin:.1em 0;font-size:1.25rem}.office{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7a5c17}
+.scholar p{line-height:1.5;color:#4a3a1c}.quote{font-style:italic}
+.chamber{margin-top:22px;border:1px solid #8a6d2f;border-radius:10px;background:linear-gradient(170deg,#22271c,#171a13);padding:22px;display:none}
+.chamber.open{display:block}.chamber h3{margin:.1em 0;font-size:1.7rem;color:#f6ecd2;font-weight:normal}
+.speech{font-size:1.12rem;line-height:1.75;color:#e9dcba;white-space:pre-wrap}
+.passage{text-align:center;font-size:clamp(1.4rem,5vw,2.1rem);color:#f6ecd2;margin:20px 0 4px}
+.gloss{text-align:center;color:#b9ad8d;font-style:italic;margin-bottom:16px}
+.opts{display:grid;gap:9px;margin:14px 0}.opt{background:#11140e;color:#ece2c8;border:1px solid #6d5a2c;border-radius:7px;padding:13px 15px;text-align:left;font:inherit;cursor:pointer}
+.opt:hover{border-color:#e8c877}.opt.right{border-color:#9fc46a;background:#1d2a14}.opt.wrong{border-color:#c46a5a;background:#2c1812}
+.btn{background:#c9a24b;color:#1c1608;border:0;border-radius:7px;padding:11px 18px;font:inherit;cursor:pointer;margin-right:8px}
+.btn.ghost{background:transparent;color:#e8c877;border:1px solid #8a6d2f}
+.reply{border-left:3px solid #c9a24b;padding:8px 14px;margin:14px 0;line-height:1.65;color:#e9dcba;display:none}
+.reply.show{display:block}.tag{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#a99c7c}
+.ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.plate{border:1px solid #8a6d2f;border-radius:8px;overflow:hidden;background:#1b1f16}
+.plate img{width:100%;height:300px;object-fit:cover;object-position:top;display:block;cursor:zoom-in;transition:transform .3s}
+.plate img.zoom{object-fit:contain;height:auto;cursor:zoom-out;background:#000}
+.plate .body{padding:15px}.plate h3{margin:.1em 0;color:#f0dfae;font-weight:normal}
+.plate p{color:#cbbd97;line-height:1.55;font-size:.95rem}
+iframe.reader{width:100%;height:520px;border:1px solid #8a6d2f;border-radius:8px;background:#222}
+.rule{border:1px solid #6d5a2c;border-radius:8px;padding:16px 18px;line-height:1.65;color:#d8cba6;margin-top:26px}
+footer{color:#8f8468;font-size:.85rem;text-align:center;padding:30px 0}
+@media(max-width:560px){.chamber{padding:16px}iframe.reader{height:440px}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand">ᛟ ACADEMIA EALDFORNIANA<small>The Library at Alexandria</small></div>
+<nav><a href="./">🏛️ Great Hall</a><a href="../mosaic/">🧩 Mosaic</a><a href="../fables/">🦊 Fables</a><a href="../">ᛟ Ealdforn</a></nav></header>
+
+<section class="hero"><img src="images/alexandria-voncorven.jpg" alt="Nineteenth-century rendering of the Great Library of Alexandria">
+<div class="cap"><div class="eyebrow">The first signature room</div><h1>The Library at Alexandria</h1>
+<div class="sub">You have not enrolled in a course. You have been admitted to an ancient scholarly society.</div>
+<div class="credit">Plate: O. von Corven, 19th-century rendering of the Great Library — an imagining, labelled as such; no contemporary image survives. Public domain, via Wikimedia Commons.</div></div></section>
+
+<p class="lede">The books are the source material. The stories are the teaching method. The scholars are the guides —
+peculiar, opinionated, and bound by one law: <b>you attempt before you are told</b>, and they must always say
+whether a thing is what the source says, what scholars infer, or what they are inventing for the tale.</p>
+
+<h2>🎓 The College of Strange Scholars</h2>
+<p class="lede">Five fictional teaching personas — not historical individuals. Their knowledge is grounded in the
+sources on these shelves; their tempers are their own. Choose one and sit down.</p>
+<div class="grid" id="scholars"></div>
+
+<section class="chamber" id="chamber" aria-live="polite"></section>
+
+<h2>📜 The Manuscript Room</h2>
+<p class="lede">Actual pages, not approximations. Each digitization carries its own reuse terms — a public-domain
+text does not make every image of it unrestricted, so rights are named on every plate. Tap a plate to read it closer.</p>
+<div class="ms">
+ <article class="plate"><img id="sinaiticus" src="images/codex-sinaiticus-matthew.jpg" alt="Codex Sinaiticus, fourth-century Greek uncial page, Matthew 5:22–6:4">
+ <div class="body"><div class="tag">The manuscript · 4th century</div><h3>Codex Sinaiticus</h3>
+ <p>A real page of one of the oldest near-complete Bibles: Matthew 5:22–6:4 in Greek uncials, four columns to the
+ leaf, no spaces between words. This is what Brother Cassian means by <i>read it once for its words</i>.</p>
+ <p class="credit">Unknown scribe, 4th c. Faithful reproduction of a public-domain work, via Wikimedia Commons.
+ Explore the whole codex at <a href="https://www.codexsinaiticus.org/en/">codexsinaiticus.org</a>.</p></div></article>
+ <article class="plate"><img src="images/alexandria-voncorven.jpg" alt="Von Corven rendering of the Library of Alexandria">
+ <div class="body"><div class="tag">The room itself · imagined</div><h3>The Great Library</h3>
+ <p>Von Corven's 19th-century imagining, based on the archaeology of his day. We hang it as a painting, not as
+ evidence — the distinction is the first lesson of the house.</p>
+ <p class="credit">O. von Corven, 19th c. Public domain, via Wikimedia Commons.</p></div></article>
+</div>
+
+<h2>📖 The Latin Reader, Open on the Desk</h2>
+<p class="lede">Ritchie's <i>Fabulae Faciles</i> (1903) — the original printed pages, digitized by the Internet Archive.
+Perseus, Hercules, the Argonauts, Ulysses: four Greek myths retold in easy Latin. Magister Severus teaches from this book.</p>
+<iframe class="reader" title="Ritchie's Fabulae Faciles, 1903, Internet Archive reader" loading="lazy"
+ src="https://archive.org/embed/ritchiesfabulaef00ritc_0"></iframe>
+<p class="credit">Francis Ritchie, ed. John Copeland Kirtland, Longmans, Green &amp; Co., 1903. Public domain text;
+scan via <a href="https://archive.org/details/ritchiesfabulaef00ritc_0">Internet Archive</a> (Boston College Library copy).
+Grammar companion: <a href="https://archive.org/details/allengreenoughsn00alleiala">Allen &amp; Greenough's New Latin Grammar</a>.
+The Vatican codex: <a href="https://digi.vatlib.it/view/MSS_Vat.gr.1209/0001">Codex Vaticanus at the Vatican Library</a> — linked, not copied; its images carry the Library's terms.</p>
+
+<div class="rule"><b>The scholars' law.</b> A teacher must know the difference between what a historical source
+actually says, what scholars infer from it, and what the teacher is inventing for a story — and say which is which.
+Quotations are grounded or labelled. Where the evidence runs out, the College says <i>we don't know</i>.
+Your sittings are kept only on this device.</div>
+<footer>Academia Ealdforniana · Remember. Understand. Discover. · <a href="./">Return to the Great Hall</a></footer>
+</div>
+<script>
+var SCHOLARS=[
+{id:"severus",mono:"🏛️",name:"Magister Severus",office:"Keeper of the Latin Tongue",school:"latin",
+ blurb:"An elderly Roman grammarian in a worn toga. Severe, cryptic, occasionally amused.",
+ quote:"You have translated the words, young scholar. But have you understood the sentence?",
+ greet:"Salve, discipule. Sit. Before Rome was an empire, before Caesar crossed the Rubicon, before the eagles flew across the Mediterranean — there were words. Today we learn how to read them. From Ritchie's book, which lies open on the desk below us.",
+ lesson:"lat-001",
+ qs:[
+  {passage:"Puella aquam videt.",gloss:"The girl sees the water.",ask:"Do not translate yet. Tell me why puella is the subject.",
+   opts:["It is nominative — the case of the doer.","It is accusative — the case of the thing acted on.","It is the verb."],
+   right:0,hint:"Latin marks a word's job by its ending, not its place. -a here, -am there. Which ending does the doing?",
+   why:"Puella stands in the nominative; aquam carries the accusative -am of the thing seen; videt does the seeing. Word order is emphasis — endings are grammar. That is the whole secret, and it will take you a year to believe it."},
+  {passage:"Puellam aqua videt.",gloss:"The water sees the girl. (Strange — but grammatical.)",ask:"Same words, new endings. Who sees whom now?",
+   opts:["The girl still sees the water.","The water sees the girl.","Nobody sees anybody; the sentence is broken."],
+   right:1,hint:"Follow the -m. The accusative is the one being acted upon.",
+   why:"Puellam is accusative now, aqua nominative. Latin can move its words like furniture because the endings carry the meaning. English cannot. Remember which language you are in."},
+  {passage:"Aquam puella videt.",gloss:"The water — the girl sees it.",ask:"The words have moved. Has the meaning?",
+   opts:["Yes: now the water is the subject.","No: the girl still sees the water; the water is merely emphasised.","The sentence is now ungrammatical."],
+   right:1,hint:"Endings, discipule. Not positions.",
+   why:"Identical grammar, different spotlight. Ritchie will do this to you for a hundred pages until your eye reads endings first. Good. That is the training."}]},
+{id:"theon",mono:"🦉",name:"Theon of Alexandria",office:"Interpreter of the Hellenic Tongue",school:"greek",
+ blurb:"Speaks in riddles, loves etymology, and makes students discover meanings rather than handing them over.",
+ quote:"A word is a little history wearing a cloak.",
+ greet:"Ah, a new face among the scrolls. In this city we once kept every book in the world — or stole them from ships and kept the copies. Either way: we read. Greek first, for Greek is the cloak this whole library wears.",
+ lesson:"gre-001",
+ qs:[
+  {passage:"λόγος",gloss:"logos — word, reason, account, order.",ask:"Heraclitus used this word. John opened his Gospel with it. What single English word holds it?",
+   opts:["“Word” — that settles it.","“Reason” — that settles it.","None. The word carries word, reason, account and order at once; context chooses."],
+   right:2,hint:"A cloak, young scholar, can cover many shoulders.",
+   why:"Logos is a range, not a point: speech, reason, reckoning, the order things obey. Every translation is an argument. In Module 7 you will watch John spend that whole range in one sentence."},
+  {passage:"Ἐν ἀρχῇ ἦν ὁ λόγος",gloss:"In the beginning was the Logos. (John 1:1)",ask:"ἀρχή — archē. What else does it mean besides “beginning”?",
+   opts:["Rule, source, first principle.","End, conclusion.","Silence."],
+   right:0,hint:"An archbishop rules; an architect is the first builder. The root remembers.",
+   why:"Archē is beginning and rule and source in one breath — Genesis in Greek opens with the same word. John chose it on purpose. Theon does not deal in coincidences, and neither, mostly, did John."},
+  {passage:"καὶ θεὸς ἦν ὁ λόγος",gloss:"…and the Logos was God. (John 1:1)",ask:"Notice θεός has no article — ὁ λόγος has one. Why might that matter?",
+   opts:["It is a scribal error.","It may stress nature — what the Logos was — rather than simple identity.","Articles mean nothing in Greek."],
+   right:1,hint:"Greek spends its little words carefully. An absence can be a presence.",
+   why:"Scholars debate this clause to this day — that is documented fact, not my embroidery. The anarthrous θεός likely speaks of nature or quality. We flag it now; we settle it, if ever, in Module 7. We may say: not yet known."}]},
+{id:"cassian",mono:"🕯️",name:"Brother Cassian",office:"Reader of the Sacred Texts",school:"scripture",
+ blurb:"Patient, contemplative, historically literate. Separates evidence, interpretation and reflection.",
+ quote:"Read the passage once for its words. Again for its world. A third time for what it asks of you.",
+ greet:"Peace to you. The Sinaiticus page hangs in the Manuscript Room — go and look at it when we finish; four columns, no spaces, a fourth-century hand. Here we learn to read slowly, and to say plainly what kind of claim we are making.",
+ lesson:"bib-001",
+ qs:[
+  {passage:"Canon · Manuscript · Translation",gloss:"Three words students forever confuse.",ask:"Which of these is the list of books a community receives as Scripture?",
+   opts:["The manuscript.","The canon.","The translation."],
+   right:1,hint:"Canon is Greek for a measuring rod.",
+   why:"The canon is the list; a manuscript is a physical copy, like Sinaiticus; a translation is a rendering into another tongue. Confuse them and every argument that follows is built on sand."},
+  {passage:"Matthew 5:22–6:4, in uncials",gloss:"The plate in the Manuscript Room.",ask:"The page has no spaces between words and few marks of punctuation. What does that tell us?",
+   opts:["The scribe was careless.","Ancient readers were expected to know the text and supply the divisions.","The text is therefore unreliable."],
+   right:1,hint:"Books were read aloud, by people who had heard them.",
+   why:"Scriptio continua was normal practice, not carelessness. The page assumes a hearing community. Textual observation first; conclusions after. That order is the whole method."},
+  {passage:"“What the text says” / “what it means”",gloss:"Two different labours.",ask:"A scholar dates a Gospel's composition. Which labour is that?",
+   opts:["Theological reflection.","Historical hypothesis, argued from evidence.","Mere opinion, since it cannot be proven like geometry."],
+   right:1,hint:"Dating is argued from manuscripts, citations, language, events.",
+   why:"Historical hypotheses are neither certainties nor guesses; they are arguments with weights. We label them as such, and we do not smuggle theology into them — nor pretend theology is therefore worthless. Three readings, kept distinct."}]},
+{id:"varro",mono:"⚔️",name:"Lucius Varro",office:"Chronicler of Civilizations",school:"history",
+ blurb:"A dramatic old Roman historian of kings, wars, migrations, empires — and ordinary people.",
+ quote:"Empires are built by men who believe tomorrow belongs to them.",
+ greet:"You stand in Alexandria, student — a Greek city in Egypt, ruled by Macedonians, later taxed by Romans, where Jewish scholars translated their Law into Greek. If that sentence does not excite you, history will cure you or kill you. Sit.",
+ lesson:"hist-001",
+ qs:[
+  {passage:"Alexandria, founded 331 BC",gloss:"By Alexander, who barely stayed to see it.",ask:"Why did this city, of all places, gather the world's books?",
+   opts:["Pure love of learning, unmixed with power.","A royal court that funded scholars, a harbour that taxed trade, and kings who collected books as they collected territory.","Accident."],
+   right:1,hint:"Follow the money and the ships, student. Always.",
+   why:"The Ptolemies bought learning the way they bought soldiers: to outshine rival kings. Motive does not cancel achievement — the Septuagint and Euclid both came out of that harbour. History is usually both things at once."},
+  {passage:"The Septuagint",gloss:"The Hebrew Bible in Greek dress.",ask:"Why was it translated at all?",
+   opts:["For Jews of Alexandria who now spoke Greek more readily than Hebrew.","As a Roman propaganda exercise.","To replace the Hebrew text everywhere."],
+   right:0,hint:"Languages follow where people actually live.",
+   why:"A diaspora community needed its Scriptures in the tongue of its streets. Later legend dressed the work in miracles; the sober cause is a congregation and a language shift. Both stories are worth knowing — labelled as which is which."},
+  {passage:"“The library burned”",gloss:"Everyone knows this. Almost no one knows which fire.",ask:"What is the honest statement?",
+   opts:["One fire, one villain, one date — settled.","Losses came in stages across centuries; the famous single burning is a simplification.","Nothing was ever lost."],
+   right:1,hint:"Caesar's fire, Aurelian's war, Theodosius' century — pick your century.",
+   why:"The collection dwindled by fire, war, neglect and changing taste over hundreds of years. A chronicler who gives you one villain is selling you a story. I sell stories too — but I label the bottle."}]},
+{id:"diogenes",mono:"🏺",name:"Diogenes the Younger",office:"Questioner of Assumptions",school:"philosophy",
+ blurb:"An irreverent philosopher who refuses to let students get away with vague answers.",
+ quote:"You have an opinion. Excellent. Now give me a reason.",
+ greet:"No toga jokes. My namesake lived in a barrel and told Alexander to stop blocking his sun — that part is anecdote, labelled. I keep the method and skip the barrel. State something you believe; we shall see if it can stand.",
+ lesson:"phil-001",
+ qs:[
+  {passage:"Mythos and Logos",gloss:"Story and account — the two old ways of explaining.",ask:"Is mythos simply falsehood, and logos simply truth?",
+   opts:["Yes. That is the whole of it.","No: mythos is explanation by story, logos by argument; each can carry truth or error.","They are the same word."],
+   right:1,hint:"A story can be true. An argument can be rotten. Check your categories.",
+   why:"The early Greek thinkers did not abolish story; they added account-giving beside it. If your definitions do the arguing for you, you have not argued. Again."},
+  {passage:"“Everyone knows…”",gloss:"The most expensive phrase in philosophy.",ask:"What is wrong with it as a reason?",
+   opts:["Nothing; majorities are usually right.","It appeals to the crowd instead of giving grounds; the claim still needs its own support.","It is rude."],
+   right:1,hint:"Everyone once knew the sun went round the earth.",
+   why:"An appeal to popularity is a report about people, not about the matter. Bring me a reason that would still stand if the crowd went home."},
+  {passage:"Define your terms",gloss:"Socrates' whole trick, and it still works.",ask:"Two people argue about “freedom” for an hour without defining it. What are they doing?",
+   opts:["Philosophy.","Making noise in the same room; possibly arguing past each other entirely.","History."],
+   right:1,hint:"If the word means two things, the argument is two arguments.",
+   why:"Half of philosophy is refusing to let a word smuggle two meanings through one door. Define, then argue. You may go — and bring a reason next time."}]}
+];
+var store={};try{store=JSON.parse(localStorage.getItem("ealdforn.academy.scholars")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("ealdforn.academy.scholars",JSON.stringify(store))}catch(e){}}
+var grid=document.getElementById("scholars"),chamber=document.getElementById("chamber"),cur=null,qi=0,attempted=false;
+SCHOLARS.forEach(function(s){
+ var b=document.createElement("button");b.className="scholar";b.id="card-"+s.id;
+ var done=store[s.id]?(" · sitting kept ✓"):"";
+ b.innerHTML='<div class="mono">'+s.mono+'</div><div class="office">'+s.office+done+'</div><h3>'+s.name+'</h3><p>'+s.blurb+'</p><p class="quote">“'+s.quote+'”</p>';
+ b.onclick=function(){sit(s)};grid.appendChild(b);
+});
+function sit(s){cur=s;qi=0;
+ document.querySelectorAll(".scholar").forEach(function(c){c.classList.toggle("active",c.id==="card-"+s.id)});
+ chamber.className="chamber open";
+ chamber.innerHTML='<div class="tag">A sitting with</div><h3>'+s.mono+' '+s.name+'</h3><div class="office" style="color:#c9a24b">'+s.office+'</div>'
+ +'<p class="speech">'+s.greet+'</p><div id="qmount"></div>'
+ +'<p class="credit">Founding lesson: <a href="./#'+s.lesson+'">open '+s.lesson+' in the Great Hall</a> · This scholar is a fictional teaching persona; sources are labelled, inventions confessed.</p>';
+ chamber.scrollIntoView({behavior:"smooth",block:"start"});ask();
+}
+function ask(){attempted=false;var q=cur.qs[qi],m=document.getElementById("qmount");
+ if(!q){store[cur.id]=true;save();
+  m.innerHTML='<p class="speech">That is enough for one sitting. The scrolls will keep — and so, I trust, will you. Return when you have a reason, a question, or a better translation.</p>';
+  var c=document.getElementById("card-"+cur.id);if(c&&c.innerHTML.indexOf("sitting kept")<0)c.querySelector(".office").innerHTML+=" · sitting kept ✓";
+  return;}
+ m.innerHTML='<div class="tag">Question '+(qi+1)+' of '+cur.qs.length+' — attempt before answer</div>'
+ +'<div class="passage">'+q.passage+'</div><div class="gloss">'+q.gloss+'</div>'
+ +'<p class="speech">'+cur.name.split(" ").pop()+' asks: “'+q.ask+'”</p><div class="opts">'
+ +q.opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+'</button>'}).join("")
+ +'</div><button class="btn ghost" id="hintBtn">Ask for a hint</button>'
+ +'<div class="reply" id="reply"></div>';
+ m.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){answer(+b.dataset.i,b)}});
+ document.getElementById("hintBtn").onclick=function(){var r=document.getElementById("reply");
+  r.className="reply show";r.innerHTML="<i>Hint, freely given:</i> "+q.hint;};
+}
+function answer(i,btn){var q=cur.qs[qi],r=document.getElementById("reply");attempted=true;
+ document.querySelectorAll(".opt").forEach(function(b,j){b.classList.toggle("right",j===q.right);b.classList.toggle("wrong",j===i&&i!==q.right)});
+ r.className="reply show";
+ r.innerHTML=(i===q.right?"<b>✓ Just so.</b> ":"<b>Not so — but an honest attempt, which is the tuition.</b> ")+q.why
+ +'<br><br><button class="btn" id="nextBtn">'+(qi+1<cur.qs.length?"Next question":"End the sitting")+'</button>';
+ document.getElementById("nextBtn").onclick=function(){qi++;ask()};
+}
+document.getElementById("sinaiticus").onclick=function(){this.classList.toggle("zoom")};
+if(location.hash){var s=SCHOLARS.filter(function(x){return "#"+x.id===location.hash})[0];if(s)sit(s)}
+</script></body></html>
