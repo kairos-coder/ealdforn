@@ -1,0 +1,30 @@
+{
+  "title": "The Fable Library",
+  "version": "0.1.0",
+  "modes": [
+    "linear",
+    "branching"
+  ],
+  "preservation": {
+    "legacyStage": "preserve",
+    "visualWorldLoader": "preserve",
+    "existingAssets": "reuse-by-reference"
+  },
+  "stories": [
+    {
+      "id": "fox-and-grapes",
+      "title": "The Fox and the Grapes",
+      "type": "fable"
+    },
+    {
+      "id": "bell-under-the-well",
+      "title": "The Bell Under the Well",
+      "type": "folktale"
+    },
+    {
+      "id": "the-last-lantern",
+      "title": "The Last Lantern",
+      "type": "branching"
+    }
+  ]
+}
