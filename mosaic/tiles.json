@@ -1,0 +1,510 @@
+{
+ "connections": [
+  {
+   "documented": false,
+   "from": "persephone-descent",
+   "kind": "shared place & motif",
+   "to": "orpheus-underworld",
+   "why": "Both descend into Hades' house and bargain with its queen; Persephone is taken down, Orpheus walks down singing. The road between them is the oldest in the Descent."
+  },
+  {
+   "documented": true,
+   "from": "persephone-descent",
+   "kind": "shared characters",
+   "to": "demeter-search",
+   "why": "One hymn, two halves: the taking below and the searching above."
+  },
+  {
+   "documented": true,
+   "from": "persephone-descent",
+   "kind": "recurring object",
+   "to": "pomegranate",
+   "why": "The seed is the hinge of the whole myth — the reason return is seasonal, never final."
+  },
+  {
+   "documented": false,
+   "from": "persephone-descent",
+   "kind": "similar plot / older kin",
+   "to": "inanna-descent",
+   "why": "Inanna's descent predates Persephone's by two thousand years; scholars read the Greek tale in a Near-Eastern family of dying-and-returning gods. Interpretive kinship, not proven borrowing."
+  },
+  {
+   "documented": false,
+   "from": "persephone-descent",
+   "kind": "literary inheritance",
+   "to": "dante-inferno",
+   "why": "Dante's guided descent stands in a line that runs through Virgil back to the Greek katabasis Persephone's story anchors."
+  },
+  {
+   "documented": true,
+   "from": "orpheus-underworld",
+   "kind": "literary reference",
+   "to": "dante-inferno",
+   "why": "Dante descends with a guide as Orpheus descended with a song; Virgil, who told Orpheus's story in the Georgics, is the guide himself."
+  },
+  {
+   "documented": true,
+   "from": "orpheus-underworld",
+   "kind": "shared place",
+   "to": "hades",
+   "why": "Orpheus sings in the house itself, before its lord and queen."
+  },
+  {
+   "documented": true,
+   "from": "persephone-descent",
+   "kind": "shared place",
+   "to": "hades",
+   "why": "She becomes queen of the house she was taken to."
+  },
+  {
+   "documented": false,
+   "from": "inanna-descent",
+   "kind": "contrasting underworlds",
+   "to": "hades",
+   "why": "Two houses of the dead, two laws: Ereshkigal's gates strip; Hades' house bargains."
+  },
+  {
+   "documented": false,
+   "from": "jonah",
+   "kind": "similar motif",
+   "to": "orpheus-underworld",
+   "why": "Both cry out from inside death — one from the fish, one from the shades — and both are heard. Interpretive parallel across traditions."
+  },
+  {
+   "documented": false,
+   "from": "jonah",
+   "kind": "descent & return",
+   "to": "dante-inferno",
+   "why": "Three days in the deep, then cast up onto dry land: the shape Dante's three days underground deliberately echoes."
+  },
+  {
+   "documented": false,
+   "from": "eden",
+   "kind": "contrasting beginnings",
+   "to": "pandora",
+   "why": "Two first-women, two forbidden openings, two accounts of why sorrow entered the world. A comparison readers have made for centuries; neither text cites the other."
+  },
+  {
+   "documented": true,
+   "from": "pandora",
+   "kind": "shared mythology",
+   "to": "persephone-descent",
+   "why": "Both are daughters of Zeus's ordering of the world, given to mortals and the dead respectively."
+  },
+  {
+   "documented": true,
+   "from": "odysseus-cyclops",
+   "kind": "same work",
+   "to": "hades",
+   "why": "Odyssey IX's escape and Odyssey XI's consultation of the dead are two stations of one voyage home."
+  },
+  {
+   "documented": true,
+   "from": "fox-grapes",
+   "kind": "same collection",
+   "to": "hare-tortoise",
+   "why": "Neighbours in Æsop, neighbours on the shelf, neighbours here."
+  },
+  {
+   "documented": false,
+   "from": "bell-well",
+   "kind": "house echo",
+   "to": "orpheus-underworld",
+   "why": "A voice answering from below the water is the house's own small katabasis; Mara listens where Orpheus sang."
+  },
+  {
+   "documented": true,
+   "from": "bell-well",
+   "kind": "same collection",
+   "to": "last-lantern",
+   "why": "House tales, shelved together in the Fable Library."
+  },
+  {
+   "documented": false,
+   "from": "last-lantern",
+   "kind": "shared symbol",
+   "to": "demeter-search",
+   "why": "Demeter's torches and Mara's lantern: carried light searching for what the dark has taken."
+  },
+  {
+   "documented": false,
+   "from": "eden",
+   "kind": "recurring object",
+   "to": "pomegranate",
+   "why": "Fruit eaten against a command, in a garden and in the underworld; both bind the eater to a new season of the world."
+  }
+ ],
+ "note": "Source tiles, connections and saved-path contracts for the Ealdforn Mosaic. Source passages are public-domain translations or house originals, labelled per tile. Generated transitions are never stored here; they live in the reader's saved paths, clearly marked as mortar.",
+ "regions": [
+  {
+   "hue": "#3a2b4f",
+   "id": "underworld",
+   "name": "The Descent",
+   "x": 700,
+   "y": 620
+  },
+  {
+   "hue": "#274156",
+   "id": "greek",
+   "name": "Greek Mythology",
+   "x": 420,
+   "y": 180
+  },
+  {
+   "hue": "#4f3a1e",
+   "id": "biblical",
+   "name": "Biblical Literature",
+   "x": 1250,
+   "y": 210
+  },
+  {
+   "hue": "#2e4a2a",
+   "id": "fables",
+   "name": "Fables & Folklore",
+   "x": 1400,
+   "y": 720
+  },
+  {
+   "hue": "#50331f",
+   "id": "ealdforn",
+   "name": "Ealdforn Originals",
+   "x": 820,
+   "y": 1080
+  }
+ ],
+ "schema": "ealdforn-mosaic/1",
+ "tiles": [
+  {
+   "accent": "#c97b9a",
+   "glyph": "🌸",
+   "id": "persephone-descent",
+   "intro": "A girl gathering flowers, a chasm in the earth, and the first winter. The seed of every descent story after it.",
+   "motifs": [
+    "descent",
+    "abduction",
+    "seasons",
+    "mother and daughter",
+    "the underworld",
+    "return"
+   ],
+   "passage": "She was playing with the daughters of Oceanus and gathering flowers over a soft meadow, roses and crocuses and beautiful violets, irises also and hyacinths and the narcissus, which Earth made to grow at the will of Zeus and to please the Host of Many, to be a snare for the bloom-like girl — a marvellous, radiant flower. … The wide-pathed earth yawned there in the plain of Nysa, and the lord, Host of Many, with his immortal horses sprang out upon her — the Son of Cronos, He who has many names. He caught her up reluctant on his golden car and bare her away lamenting.",
+   "region": "underworld",
+   "rights": "Public domain translation",
+   "source": "Homeric Hymn to Demeter, trans. Hugh G. Evelyn-White (1914), public domain",
+   "title": "The Descent of Persephone",
+   "type": "story",
+   "w": 300,
+   "x": 560,
+   "y": 560
+  },
+  {
+   "accent": "#a9c77d",
+   "glyph": "🌾",
+   "id": "demeter-search",
+   "intro": "The mother with torches, refusing the harvest until her daughter is returned.",
+   "motifs": [
+    "search",
+    "grief",
+    "torches",
+    "harvest withheld",
+    "mother and daughter"
+   ],
+   "passage": "Then she sped, like a wild-bird, over the firm land and yielding sea, seeking her child; but no one would tell her the truth, neither god nor mortal man. … So for nine days queenly Deo wandered over the earth with flaming torches in her hands, and in her grief never tasted ambrosia and the sweet draught of nectar, nor sprinkled her body with water.",
+   "region": "greek",
+   "rights": "Public domain translation",
+   "source": "Homeric Hymn to Demeter, trans. Evelyn-White (1914), public domain",
+   "title": "Demeter Searches the Earth",
+   "type": "story",
+   "w": 260,
+   "x": 300,
+   "y": 330
+  },
+  {
+   "accent": "#b03a48",
+   "glyph": "🍎",
+   "id": "pomegranate",
+   "intro": "One sweet seed, eaten in the dark, binds the seasons forever.",
+   "motifs": [
+    "binding food",
+    "seasons",
+    "return",
+    "the underworld"
+   ],
+   "passage": "But he on his part secretly gave her sweet pomegranate seed to eat, taking care for himself that she might not remain continually with grave, dark-robed Demeter.",
+   "region": "underworld",
+   "rights": "Public domain translation",
+   "source": "Homeric Hymn to Demeter, trans. Evelyn-White (1914), public domain",
+   "title": "The Pomegranate Seed",
+   "type": "object",
+   "w": 220,
+   "x": 880,
+   "y": 500
+  },
+  {
+   "accent": "#7d9cc4",
+   "glyph": "🎵",
+   "id": "orpheus-underworld",
+   "intro": "The singer descends alive, charms the dead, and loses everything by looking back.",
+   "motifs": [
+    "descent",
+    "music",
+    "looking back",
+    "lost beloved",
+    "the underworld",
+    "return"
+   ],
+   "passage": "He came to Persephone and the lord of shades, who rules the joyless realm, and striking the strings to his song, he sang: … 'I have not come to see dark Tartarus, nor to bind the triple necks of the monster Medusa's offspring; the cause of my journey is my wife, into whose veins a viper poured its poison, and cut short her budding years.' … The condition was that he should not turn his eyes back until he had passed the bounds of Avernus, or the gift would be made void.",
+   "region": "underworld",
+   "rights": "Public domain translation",
+   "source": "Ovid, Metamorphoses X, trans. Brookes More (1922), public domain",
+   "title": "Orpheus Goes Down Singing",
+   "type": "story",
+   "w": 300,
+   "x": 700,
+   "y": 820
+  },
+  {
+   "accent": "#8a6d3b",
+   "glyph": "🌲",
+   "id": "dante-inferno",
+   "intro": "Midway upon the journey of our life, a man wakes in a wood and must go down to come up.",
+   "motifs": [
+    "descent",
+    "dark wood",
+    "guide",
+    "the underworld",
+    "return",
+    "midlife"
+   ],
+   "passage": "Midway upon the journey of our life I found myself within a forest dark, for the straightforward pathway had been lost. Ah me! how hard a thing it is to say what was this forest savage, rough, and stern, which in the very thought renews the fear.",
+   "region": "underworld",
+   "rights": "Public domain translation",
+   "source": "Dante, Inferno I, trans. Henry Wadsworth Longfellow (1867), public domain",
+   "title": "Dante Enters the Dark Wood",
+   "type": "work",
+   "w": 280,
+   "x": 1020,
+   "y": 800
+  },
+  {
+   "accent": "#c4a35a",
+   "glyph": "⭐",
+   "id": "inanna-descent",
+   "intro": "The oldest descent we have: a queen stripped of crown, jewels and robe at seven gates.",
+   "motifs": [
+    "descent",
+    "seven gates",
+    "stripping of powers",
+    "return",
+    "substitute"
+   ],
+   "passage": "At each of the seven gates of the underworld, Inanna was made to surrender one of her powers — her crown, her beads, her breastplate, her ring, her measuring rod, her robe — until she entered the throne room of her sister Ereshkigal naked and bowed low. There she was judged, struck down, and hung upon a hook like meat. Only the messengers made from the dirt under Enki's fingernails, who mourned with Ereshkigal instead of commanding her, won her return — at the price of a substitute.",
+   "region": "underworld",
+   "rights": "Ancient source; house summary",
+   "source": "Sumerian Descent of Inanna, ancient text; summary in house words, source tablets public domain",
+   "title": "Inanna at the Seven Gates",
+   "type": "story",
+   "w": 270,
+   "x": 330,
+   "y": 820
+  },
+  {
+   "accent": "#6b5b8a",
+   "glyph": "🏺",
+   "id": "hades",
+   "intro": "The place every road in this region leads to, whether the traveller wills it or not.",
+   "motifs": [
+    "the underworld",
+    "the dead",
+    "consulting the dead"
+   ],
+   "passage": "'How did you dare come down to Hades, where the senseless, burnt-out wraiths of mortals make their habitation?' … 'I came,' said I, 'to consult the soul of the blind Theban prophet Teiresias.'",
+   "region": "underworld",
+   "rights": "Public domain translation",
+   "source": "Homer, Odyssey XI, trans. Samuel Butler (1900), public domain",
+   "title": "The House of Hades",
+   "type": "place",
+   "w": 200,
+   "x": 665,
+   "y": 405
+  },
+  {
+   "accent": "#c48a5a",
+   "glyph": "🫙",
+   "id": "pandora",
+   "intro": "A jar, not a box — and hope stays under the rim.",
+   "motifs": [
+    "curiosity",
+    "evils released",
+    "hope",
+    "gift of the gods"
+   ],
+   "passage": "But the woman took off the great lid of the jar with her hands and scattered all these and her thought caused sorrow and mischief to men. Only Hope remained there in an unbreakable home within under the rim of the great jar, and did not fly out at the door; for ere that, the lid of the jar stopped her, by the will of Aegis-holding Zeus who gathers the clouds.",
+   "region": "greek",
+   "rights": "Public domain translation",
+   "source": "Hesiod, Works and Days, trans. Evelyn-White (1914), public domain",
+   "title": "Pandora's Jar",
+   "type": "story",
+   "w": 250,
+   "x": 640,
+   "y": 200
+  },
+  {
+   "accent": "#5a8a9c",
+   "glyph": "👁️",
+   "id": "odysseus-cyclops",
+   "intro": "'Nobody' blinds the giant and rides out under the sheep.",
+   "motifs": [
+    "cunning",
+    "false name",
+    "escape",
+    "the sea"
+   ],
+   "passage": "'Cyclops, you ask my name, and I will tell it you; give me then your promised present. My name is Noman; this is what my father and mother and my friends have always called me.' … 'Noman is killing me by fraud; no man is killing me by force.'",
+   "region": "greek",
+   "rights": "Public domain translation",
+   "source": "Homer, Odyssey IX, trans. Samuel Butler (1900), public domain",
+   "title": "Odysseus and the Cyclops",
+   "type": "scene",
+   "w": 260,
+   "x": 120,
+   "y": 140
+  },
+  {
+   "accent": "#7da95c",
+   "glyph": "🌳",
+   "id": "eden",
+   "intro": "A garden planted eastward, a river parted into four heads, two trees in the midst.",
+   "motifs": [
+    "garden",
+    "two trees",
+    "beginnings",
+    "exile"
+   ],
+   "passage": "And the LORD God planted a garden eastward in Eden; and there he put the man whom he had formed. And out of the ground made the LORD God to grow every tree that is pleasant to the sight, and good for food; the tree of life also in the midst of the garden, and the tree of knowledge of good and evil.",
+   "region": "biblical",
+   "rights": "Public domain translation",
+   "source": "Genesis 2, King James Version (1611), public domain",
+   "title": "The Garden of Eden",
+   "type": "place",
+   "w": 260,
+   "x": 1180,
+   "y": 150
+  },
+  {
+   "accent": "#4a7d8c",
+   "glyph": "🐋",
+   "id": "jonah",
+   "intro": "A prophet descends into the belly of the fish and prays from the bottom of the mountains.",
+   "motifs": [
+    "descent",
+    "the deep",
+    "prayer",
+    "return",
+    "three days"
+   ],
+   "passage": "I cried by reason of mine affliction unto the LORD, and he heard me; out of the belly of hell cried I, and thou heardest my voice. For thou hadst cast me into the deep, in the midst of the seas; and the floods compassed me about: all thy billows and thy waves passed over me.",
+   "region": "biblical",
+   "rights": "Public domain translation",
+   "source": "Jonah 2, King James Version (1611), public domain",
+   "title": "Jonah in the Deep",
+   "type": "story",
+   "w": 250,
+   "x": 1420,
+   "y": 380
+  },
+  {
+   "accent": "#8a9c4a",
+   "door": "../fables/",
+   "glyph": "🦊",
+   "id": "fox-grapes",
+   "image": "../fables/images/fox-winter.jpg",
+   "intro": "A hungry fox and the story he tells himself.",
+   "motifs": [
+    "self-deception",
+    "desire",
+    "sour grapes"
+   ],
+   "passage": "A Fox one day spied a beautiful bunch of ripe grapes hanging from a vine trained along the branches of a tree. The grapes seemed ready to burst with juice, and the Fox's mouth watered as he gazed longingly at them. … 'What a fool I am,' he said. 'Here I am wearing myself out to get a bunch of sour grapes that are not worth gaping for.'",
+   "region": "fables",
+   "rights": "Public domain text and plate",
+   "source": "The Æsop for Children (1919), Project Gutenberg #19994, public domain; plate Milo Winter 1919",
+   "title": "The Fox and the Grapes",
+   "type": "story",
+   "w": 240,
+   "x": 1300,
+   "y": 700
+  },
+  {
+   "accent": "#6d9c7d",
+   "door": "../fables/",
+   "glyph": "🐢",
+   "id": "hare-tortoise",
+   "image": "../fables/images/hare-tortoise-winter.jpg",
+   "intro": "Slow and steady, against the oldest sprinter in the fables.",
+   "motifs": [
+    "pride",
+    "perseverance",
+    "race"
+   ],
+   "passage": "The Hare was once boasting of his speed before the other animals. 'I have never yet been beaten,' said he, 'when I put forth my full speed. I challenge any one here to race with me.' The Tortoise said quietly, 'I accept your challenge.'",
+   "region": "fables",
+   "rights": "Public domain text and plate",
+   "source": "The Æsop for Children (1919), public domain; plate Milo Winter 1919",
+   "title": "The Hare and the Tortoise",
+   "type": "story",
+   "w": 240,
+   "x": 1580,
+   "y": 620
+  },
+  {
+   "accent": "#7d8aa9",
+   "door": "../fables/",
+   "glyph": "🔔",
+   "id": "bell-well",
+   "image": "../fables/images/bell-well-rackham.jpg",
+   "intro": "A bell rings beneath a village well every winter. House original, under the Tribune's rewrite gate.",
+   "motifs": [
+    "descent",
+    "the deep",
+    "voice below",
+    "winter",
+    "remembering"
+   ],
+   "passage": "In the village of Bracken Mere there was a well older than the church. On the first night of winter, a bell answered from beneath the water. Three slow notes. Then silence. This winter, Mara carried a lantern to the well. 'If someone is down there,' she called, 'you have been a long time waiting.' A voice answered: 'Not waiting. Remembering.'",
+   "region": "ealdforn",
+   "rights": "House original; public domain plate",
+   "source": "Ealdforn house tale; plate Arthur Rackham 1906, public domain",
+   "title": "The Bell Under the Well",
+   "type": "story",
+   "w": 250,
+   "x": 620,
+   "y": 1120
+  },
+  {
+   "accent": "#c9a35a",
+   "door": "../fables/",
+   "glyph": "🏮",
+   "id": "last-lantern",
+   "image": "../fables/images/lantern-dulac.jpg",
+   "intro": "A stranger arrives at the abbey gate during a storm, carrying a blue flame. House original.",
+   "motifs": [
+    "lantern",
+    "storm",
+    "carrying the light",
+    "choice",
+    "dawn"
+   ],
+   "passage": "The rain came sideways over the moor. A stranger stood beneath the abbey gate. Their cloak was soaked, but the lantern in their hands burned with a steady blue flame. 'I have carried this from the far shore,' they said. 'It must reach the hill before dawn.' Will you take it?",
+   "region": "ealdforn",
+   "rights": "House original; public domain plate",
+   "source": "Ealdforn house tale, branching; plate Edmund Dulac 1911, public domain",
+   "title": "The Last Lantern",
+   "type": "story",
+   "w": 250,
+   "x": 940,
+   "y": 1120
+  }
+ ],
+ "version": "0.1.0"
+}

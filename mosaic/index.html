@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171208">
+<title>The Ealdforn Mosaic — Literature as Geography</title>
+<meta name="description" content="A living canvas of stories: pan across the Descent, Greek myth, Eden, Æsop and the house tales, follow golden seams between them, and let the Browser Model write the road from one story to another.">
+<meta property="og:title" content="The Ealdforn Mosaic">
+<meta property="og:description" content="Story → Connection → Transition → Story. The works are the stones; the Browser Model supplies the mortar.">
+<meta property="og:image" content="https://kairos-coder.github.io/ealdforn/fables/images/lantern-dulac.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#171208;color:#f0e4c8;font-family:Literata,Georgia,serif}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 40%,#2b1f10,#171208 75%)}
+#stage:active{cursor:grabbing}
+#world{position:absolute;left:0;top:0;width:1900px;height:1400px;transform-origin:0 0}
+.region{position:absolute;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:.55}
+.region .halo{width:640px;height:460px;border-radius:50%;filter:blur(60px);opacity:.5;margin:auto}
+.region h2{font-family:"IM Fell English",serif;font-weight:400;letter-spacing:.35em;text-transform:uppercase;font-size:22px;color:#d8bd7e;margin:-300px 0 0;text-shadow:0 2px 12px #000}
+svg#seams{position:absolute;left:0;top:0;width:1900px;height:1400px;overflow:visible}
+.seam{fill:none;stroke:#c9a35a;stroke-width:2;opacity:.4;stroke-dasharray:1 7;stroke-linecap:round;pointer-events:stroke;cursor:pointer}
+.seam:hover{opacity:.95;stroke-width:3.5}
+.seam.saved{stroke:#ffd977;opacity:.95;stroke-width:3.5;stroke-dasharray:none;filter:drop-shadow(0 0 6px #c9a35a)}
+.tile{position:absolute;transform:translate(-50%,-50%);background:linear-gradient(160deg,#f6ecd2,#e3cb96);color:#2c1f0e;border:2px solid #a9823f;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 0 0 4px #f6ecd2,inset 0 0 0 5px #c9a35a;padding:12px 14px;cursor:pointer;transition:box-shadow .2s}
+.tile:hover{box-shadow:0 14px 38px rgba(0,0,0,.65),0 0 22px rgba(201,163,90,.55),inset 0 0 0 4px #f6ecd2,inset 0 0 0 5px #c9a35a}
+.tile .glyph{font-size:30px;line-height:1}
+.tile img{width:100%;height:110px;object-fit:cover;object-position:top;border:1px solid #a9823f;border-radius:3px;display:block;margin-bottom:8px}
+.tile h3{font-family:"IM Fell English",serif;font-weight:400;font-size:21px;margin:6px 0 3px;line-height:1.15}
+.tile .kind{font-family:Manrope,sans-serif;font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#8a6a2a}
+.tile p{font-size:13.5px;line-height:1.45;margin:5px 0 0;color:#4a3717}
+.tile .accent{height:5px;border-radius:3px;margin-bottom:9px}
+.tile.sel{outline:3px solid #ffd977;outline-offset:3px}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(rgba(20,14,5,.92),rgba(20,14,5,.55) 80%,transparent);pointer-events:none}
+header>*{pointer-events:auto}
+.brand{font-family:"IM Fell English",serif;font-size:20px;color:#e8cf8f;text-decoration:none;white-space:nowrap}
+.brand small{display:block;font-family:Manrope,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:.3em;color:#b89b5e;text-transform:uppercase}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav a,nav button{font-family:Manrope,sans-serif;font-size:11px;font-weight:700;color:#e8cf8f;background:rgba(43,31,16,.85);border:1px solid #8a6a2a;border-radius:999px;padding:7px 12px;text-decoration:none;cursor:pointer}
+nav a:hover,nav button:hover{background:#4a3717}
+#hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;font-family:Manrope,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#e8cf8f;background:rgba(20,14,5,.88);border:1px solid #8a6a2a;border-radius:999px;padding:8px 16px;text-align:center;max-width:94vw}
+#panel{position:fixed;inset:0;z-index:10;display:none;background:rgba(10,7,2,.72);backdrop-filter:blur(3px)}
+#panel.open{display:block}
+.sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,94vw);max-height:92dvh;overflow:auto;background:linear-gradient(165deg,#f8efdb,#ecd9ab);color:#2c1f0e;border:2px solid #a9823f;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.7),inset 0 0 0 5px #f8efdb,inset 0 0 0 6px #c9a35a;padding:26px 28px 30px}
+.sheet .kind{font-family:Manrope,sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:#8a6a2a}
+.sheet h2{font-family:"IM Fell English",serif;font-weight:400;font-size:34px;margin:6px 0 4px;line-height:1.1}
+.sheet .source{font-style:italic;color:#6b5226;font-size:14px}
+.sheet .passage{font-size:17.5px;line-height:1.75;margin:18px 0;padding-left:16px;border-left:3px solid #c9a35a}
+.sheet .mortar{font-size:17.5px;line-height:1.8;margin:18px 0;padding:18px;background:linear-gradient(150deg,#3a2a12,#241a08);color:#f3e3ba;border:1px solid #c9a35a;border-radius:6px}
+.sheet .mortar .tag{font-family:Manrope,sans-serif;font-size:9px;font-weight:800;letter-spacing:.26em;color:#ffd977;text-transform:uppercase;display:block;margin-bottom:10px}
+.sheet img.hero{width:100%;max-height:240px;object-fit:cover;object-position:top;border:1px solid #a9823f;border-radius:4px;margin:14px 0 4px}
+.conn{display:block;width:100%;text-align:left;background:rgba(255,250,235,.65);border:1px solid #c9a35a;border-radius:6px;padding:11px 14px;margin:8px 0;cursor:pointer;font-family:inherit;color:#2c1f0e}
+.conn:hover{background:#fff8e6}
+.conn b{font-family:"IM Fell English",serif;font-weight:400;font-size:17px}
+.conn span{display:block;font-size:13px;color:#5c451d;margin-top:2px;line-height:1.45}
+.conn .doc{font-family:Manrope,sans-serif;font-size:8.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8a6a2a}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn{font-family:Manrope,sans-serif;font-size:12.5px;font-weight:800;border-radius:999px;padding:10px 18px;cursor:pointer;border:1px solid #8a6a2a;background:transparent;color:#5c451d}
+.btn.gold{background:linear-gradient(160deg,#d8b96a,#b08a3e);color:#241a08;border-color:#8a6a2a}
+.btn:hover{filter:brightness(1.07)}
+.x{position:absolute;top:12px;right:14px;background:none;border:none;font-size:22px;cursor:pointer;color:#8a6a2a}
+select{font-family:inherit;font-size:15px;padding:9px;border:1px solid #a9823f;border-radius:6px;background:#fff8e6;color:#2c1f0e;max-width:100%}
+label{font-family:Manrope,sans-serif;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8a6a2a;display:block;margin:16px 0 6px}
+.small{font-size:13px;color:#6b5226;line-height:1.55}
+@media(max-width:600px){.sheet{padding:20px 18px 24px}.sheet h2{font-size:27px}.brand{font-size:17px}#hint{font-size:10.5px}}
+</style></head><body>
+<div id="stage"><div id="world"><svg id="seams"></svg></div></div>
+<header><a class="brand" href="../">ᛟ Ealdforn<small>The Mosaic · literature as geography</small></a>
+<nav><button id="homeBtn" type="button">⌂ The Descent</button><button id="pathsBtn" type="button">✦ Saved paths</button><a href="../fables/">📚 Fables</a><a href="../planetarium.html">🪐 Planetarium</a></nav></header>
+<div id="hint">Drag to wander · pinch or scroll to zoom · tap a stone to read · tap a golden seam to see why two stories touch</div>
+<div id="panel"><div class="sheet" id="sheet"></div></div>
+<script>
+"use strict";
+var stage=document.getElementById('stage'),world=document.getElementById('world'),svg=document.getElementById('seams'),panel=document.getElementById('panel'),sheet=document.getElementById('sheet');
+var DATA=null,byId={},view={x:0,y:0,k:0.55},saved=[];
+try{saved=JSON.parse(localStorage.getItem('ealdforn-mosaic-paths')||'[]')}catch(e){saved=[]}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function apply(){world.style.transform='translate('+view.x+'px,'+view.y+'px) scale('+view.k+')'}
+function centerOn(x,y,k){if(k)view.k=k;view.x=innerWidth/2-x*view.k;view.y=innerHeight/2-y*view.k;apply()}
+function connsOf(id){return DATA.connections.filter(function(c){return c.from===id||c.to===id})}
+function other(c,id){return c.from===id?c.to:c.from}
+function isSaved(a,b){return saved.some(function(p){return(p.from===a&&p.to===b)||(p.from===b&&p.to===a)})}
+function seamPath(a,b){var mx=(a.x+b.x)/2,my=(a.y+b.y)/2-46;return 'M'+a.x+','+a.y+' Q'+mx+','+my+' '+b.x+','+b.y}
+function render(){
+ DATA.regions.forEach(function(r){var d=document.createElement('div');d.className='region';d.style.left=r.x+'px';d.style.top=r.y+'px';
+  d.innerHTML='<div class="halo" style="background:'+r.hue+'"></div><h2>'+esc(r.name)+'</h2>';world.appendChild(d)});
+ DATA.connections.forEach(function(c){var a=byId[c.from],b=byId[c.to];if(!a||!b)return;
+  var p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',seamPath(a,b));p.setAttribute('class','seam'+(isSaved(c.from,c.to)?' saved':''));
+  p.dataset.from=c.from;p.dataset.to=c.to;
+  p.addEventListener('click',function(ev){ev.stopPropagation();openSeam(c)});
+  svg.appendChild(p)});
+ DATA.tiles.forEach(function(t){var d=document.createElement('article');d.className='tile';d.id='tile-'+t.id;
+  d.style.left=t.x+'px';d.style.top=t.y+'px';d.style.width=t.w+'px';
+  d.innerHTML='<div class="accent" style="background:'+t.accent+'"></div>'+(t.image?'<img src="'+t.image+'" alt="" loading="lazy">':'<div class="glyph">'+t.glyph+'</div>')
+   +'<div class="kind">'+esc(t.type)+' · '+esc((DATA.regions.filter(function(r){return r.id===t.region})[0]||{}).name||'')+'</div><h3>'+esc(t.title)+'</h3><p>'+esc(t.intro)+'</p>';
+  d.addEventListener('click',function(ev){if(moved>6)return;ev.stopPropagation();openTile(t.id)});
+  world.appendChild(d)});
+}
+function refreshSeams(){svg.querySelectorAll('.seam').forEach(function(p){p.setAttribute('class','seam'+(isSaved(p.dataset.from,p.dataset.to)?' saved':''))})}
+function openSheet(html){sheet.innerHTML='<button class="x" aria-label="Close">✕</button>'+html;panel.classList.add('open');sheet.scrollTop=0;
+ sheet.querySelector('.x').onclick=closeSheet}
+function closeSheet(){panel.classList.remove('open')}
+panel.addEventListener('click',function(e){if(e.target===panel)closeSheet()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+function openTile(id){var t=byId[id];if(!t)return;
+ document.querySelectorAll('.tile.sel').forEach(function(x){x.classList.remove('sel')});
+ var el=document.getElementById('tile-'+id);if(el)el.classList.add('sel');
+ var cs=connsOf(id).map(function(c){var o=byId[other(c,id)];return '<button class="conn" data-go="'+o.id+'"><span class="doc">'+(c.documented?'Documented':'Interpretive')+' · '+esc(c.kind)+'</span><b>'+o.glyph+' '+esc(o.title)+'</b><span>'+esc(c.why)+'</span></button>'}).join('');
+ var opts=DATA.tiles.filter(function(x){return x.id!==id}).map(function(x){return '<option value="'+x.id+'">'+esc(x.title)+'</option>'}).join('');
+ openSheet('<div class="kind">'+esc(t.type)+' · source stone</div><h2>'+t.glyph+' '+esc(t.title)+'</h2><div class="source">'+esc(t.source)+'</div>'
+  +(t.image?'<img class="hero" src="'+t.image+'" alt="">':'')
+  +'<p class="small">'+esc(t.intro)+'</p><div class="passage">'+esc(t.passage)+'</div>'
+  +'<p class="small">Provenance: '+esc(t.rights)+' · Motifs: '+esc(t.motifs.join(', '))+'</p>'
+  +(t.door?'<div class="row"><a class="btn" href="'+t.door+'">Read on the Fable shelf ↗</a></div>':'')
+  +'<label>Paths from this stone</label>'+(cs||'<p class="small">No seams yet.</p>')
+  +'<label>Ask the Browser Model to write the road</label>'
+  +'<div class="row" style="margin-top:0;align-items:center"><span class="small">From <b>'+esc(t.title)+'</b> to</span><select id="destSel">'+opts+'</select>'
+  +'<button class="btn gold" id="bridgeBtn" type="button">✦ Write the bridge</button></div>'
+  +'<p class="small">The Browser Model never rewrites the source. It writes the mortar between two stones, from their shared motifs — and says so.</p>');
+ sheet.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){openTile(b.dataset.go)}});
+ var sel=document.getElementById('destSel');
+ var pref=connsOf(id).map(function(c){return other(c,id)});if(pref.length)sel.value=pref[0];
+ document.getElementById('bridgeBtn').onclick=function(){openBridge(id,sel.value)};
+}
+/* The Browser Model, local mortar v1: composes a transition from the two
+   stones' motifs and their recorded connection. No download, no network;
+   the passage is new writing, labelled as generated, never source text. */
+function composeBridge(a,b){
+ var c=DATA.connections.filter(function(x){return(x.from===a.id&&x.to===b.id)||(x.from===b.id&&x.to===a.id)})[0];
+ var shared=a.motifs.filter(function(m){return b.motifs.indexOf(m)>-1});
+ var thread=shared.length?shared.join(', '):(c?c.kind:'a likeness the reader has felt');
+ var why=c?c.why:'No seam was recorded between these stones; the road is the reader\u2019s own, and the Mosaic honours it as interpretive.';
+ var text='Leave '+a.title+' by the door it leaves open: '+a.motifs[0]+'. The road does not argue; it descends by likeness — '+thread+' — the way one lamp is lit from another without the first flame lessening. '
+  +why+' '
+  +'So the path bends, as all true paths in this country bend, toward '+b.title+', where '+b.motifs[0]+' waits in its own tongue and its own century. '
+  +'Carry nothing across but attention. The stones were always neighbours; only the mortar was missing, and now, for this reader, it is laid.';
+ return{text:text,why:why,shared:shared,documented:!!(c&&c.documented)};
+}
+function openBridge(fromId,toId){var a=byId[fromId],b=byId[toId];var br=composeBridge(a,b);
+ var already=isSaved(fromId,toId);
+ openSheet('<div class="kind">Golden seam · '+(br.documented?'documented connection':'interpretive connection')+'</div>'
+  +'<h2>'+a.glyph+' → '+b.glyph+'</h2><div class="source">'+esc(a.title)+' &nbsp;⟶&nbsp; '+esc(b.title)+'</div>'
+  +'<div class="mortar"><span class="tag">✦ Browser Model mortar — new writing, not source text</span>'+esc(br.text)+'</div>'
+  +'<p class="small">Why these stones touch: '+esc(br.why)+'<br>Shared motifs: '+esc(br.shared.join(', ')||'none recorded — reader\u2019s road')
+  +'<br>Model record: browser-model · local mortar v1 (no download) · prompt: bridge/'+a.id+'→'+b.id+'</p>'
+  +'<div class="row"><button class="btn gold" id="contBtn" type="button">Continue to '+esc(b.title)+' →</button>'
+  +'<button class="btn" id="saveBtn" type="button">'+(already?'✦ Path saved':'Save this path')+'</button>'
+  +'<button class="btn" id="backBtn" type="button">← Back to '+esc(a.title)+'</button></div>');
+ document.getElementById('contBtn').onclick=function(){closeSheet();centerOn(b.x,b.y,Math.max(view.k,0.7));openTile(b.id)};
+ document.getElementById('backBtn').onclick=function(){openTile(a.id)};
+ document.getElementById('saveBtn').onclick=function(){
+  if(!isSaved(fromId,toId)){saved.push({id:'bridge-'+fromId+'-'+toId,from:fromId,to:toId,type:'literary-transition',model:'browser-model/local-mortar-v1',content:br.text,connection:br.shared,status:'saved',approved:true,at:new Date().toISOString()});
+   try{localStorage.setItem('ealdforn-mosaic-paths',JSON.stringify(saved))}catch(e){}
+   refreshSeams()}
+  this.textContent='✦ Path saved — it will still be here when you return'};
+}
+function openSeam(c){var a=byId[c.from],b=byId[c.to];
+ openSheet('<div class="kind">Golden seam · '+(c.documented?'documented':'interpretive')+' · '+esc(c.kind)+'</div>'
+  +'<h2>'+a.glyph+' '+esc(a.title)+'<br>⟷ '+b.glyph+' '+esc(b.title)+'</h2>'
+  +'<p class="passage" style="border-left-color:#a9823f">'+esc(c.why)+'</p>'
+  +'<div class="row"><button class="btn gold" id="seamBridge" type="button">✦ Write the bridge</button>'
+  +'<button class="btn" id="seamA" type="button">Read '+esc(a.title)+'</button>'
+  +'<button class="btn" id="seamB" type="button">Read '+esc(b.title)+'</button></div>');
+ document.getElementById('seamBridge').onclick=function(){openBridge(a.id,b.id)};
+ document.getElementById('seamA').onclick=function(){openTile(a.id)};
+ document.getElementById('seamB').onclick=function(){openTile(b.id)};
+}
+document.getElementById('pathsBtn').onclick=function(){
+ if(!saved.length){openSheet('<div class="kind">Saved paths</div><h2>No roads laid yet</h2><p class="small">Open a stone — Persephone is a fine beginning — choose a destination, and ask the Browser Model to write the bridge. Save it, and the seam turns solid gold, here after every reload.</p>');return}
+ var rows=saved.map(function(p,i){var a=byId[p.from],b=byId[p.to];if(!a||!b)return'';
+  return '<button class="conn" data-path="'+i+'"><span class="doc">Saved path · '+esc(p.model)+'</span><b>'+a.glyph+' '+esc(a.title)+' → '+b.glyph+' '+esc(b.title)+'</b><span>'+esc(p.content.slice(0,140))+'…</span></button>'}).join('');
+ openSheet('<div class="kind">Saved paths · '+saved.length+'</div><h2>Your roads through the Mosaic</h2>'+rows
+  +'<p class="small">Saved on this device only. The canvas accumulates your literary geography; no account, no tracking.</p>');
+ sheet.querySelectorAll('[data-path]').forEach(function(btn){btn.onclick=function(){var p=saved[+btn.dataset.path];openBridge(p.from,p.to)}});
+};
+document.getElementById('homeBtn').onclick=function(){centerOn(700,650,innerWidth<600?0.5:0.72)};
+/* pan + pinch + wheel */
+var pointers={},moved=0,lastDist=0;
+stage.addEventListener('pointerdown',function(e){pointers[e.pointerId]={x:e.clientX,y:e.clientY};moved=0});
+stage.addEventListener('pointermove',function(e){var p=pointers[e.pointerId];if(!p)return;
+ var ids=Object.keys(pointers);
+ if(ids.length===2){pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var a=pointers[ids[0]],b=pointers[ids[1]];var d=Math.hypot(a.x-b.x,a.y-b.y);
+  if(lastDist){var k=Math.min(2.2,Math.max(0.22,view.k*d/lastDist));var cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;
+   view.x=cx-(cx-view.x)*k/view.k;view.y=cy-(cy-view.y)*k/view.k;view.k=k;apply()}
+  lastDist=d;moved+=2;return}
+ var dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);
+ if(moved>6&&stage.setPointerCapture){try{stage.setPointerCapture(e.pointerId)}catch(err){}}
+ view.x+=dx;view.y+=dy;pointers[e.pointerId]={x:e.clientX,y:e.clientY};apply()});
+function endPointer(e){delete pointers[e.pointerId];lastDist=0;setTimeout(function(){moved=0},60)}
+stage.addEventListener('pointerup',endPointer);stage.addEventListener('pointercancel',endPointer);
+stage.addEventListener('wheel',function(e){e.preventDefault();var k=Math.min(2.2,Math.max(0.22,view.k*(e.deltaY<0?1.1:0.9)));
+ view.x=e.clientX-(e.clientX-view.x)*k/view.k;view.y=e.clientY-(e.clientY-view.y)*k/view.k;view.k=k;apply()},{passive:false});
+fetch('tiles.json').then(function(r){return r.json()}).then(function(d){DATA=d;
+ d.tiles.forEach(function(t){byId[t.id]=t});render();
+ centerOn(700,650,innerWidth<600?0.5:0.72);
+ var h=location.hash.replace('#','');if(h&&byId[h]){centerOn(byId[h].x,byId[h].y,0.8);openTile(h)}
+}).catch(function(){document.getElementById('hint').textContent='The stones could not be loaded — check tiles.json beside this page.'});
+</script></body></html>
