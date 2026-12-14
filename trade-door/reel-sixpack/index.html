@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SixPack Electric Reel — FICTIONAL SAMPLE | $99 Door</title>
+<meta name="description" content="10-second HTML reel scene: fictional sample Joe SixPack Electric door, built to show the $99 Porch Door small-business website by Digital Divination / Ealdforn Trade Door. Not a real business.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#082642">
+<style>
+  *{box-sizing:border-box} html,body{margin:0;background:#04182e;color:#eaf6ff;font-family:Verdana,Geneva,'DejaVu Sans',sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px}
+  #stage{width:min(100vw - 20px, calc((100vh - 90px) * 9 / 16));aspect-ratio:9/16;background:#082642;box-shadow:0 12px 50px rgba(0,0,0,.55)}
+  canvas{display:block;width:100%;height:100%}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  button{background:#ffb627;color:#10131a;border:0;padding:10px 16px;font:700 14px Verdana,sans-serif;cursor:pointer}
+  button.ghost{background:transparent;color:#ffd166;border:2px solid #ffb627}
+  p.note{margin:0;font-size:12px;color:#a9cdea;text-align:center;max-width:560px}
+  body.capture{padding:0;background:#082642} body.capture .bar,body.capture p.note{display:none}
+  body.capture #stage{width:100vw;height:100vh;box-shadow:none}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="720" height="1280" aria-label="Animated reel: fictional sample Joe SixPack Electric website door, $99 flat once, no monthly"></canvas></div>
+<div class="bar">
+  <button id="play">Pause</button><button id="restart" class="ghost">Restart</button>
+  <button id="capture" class="ghost">Capture (hide controls)</button>
+</div>
+<p class="note">FICTIONAL SAMPLE — Joe SixPack Electric is not a real business. 10s silent scene, 720×1280. Add music in your editor. Door: kairos-coder.github.io/ealdforn/trade-door/</p>
+<script>
+const cv=document.getElementById('c'), x=cv.getContext('2d');
+const W=720,H=1280, DUR=10;
+const BP='#082642',BP2='#0b3460',LINE='#7fd4ff',LINE2='#2e7fc2',INK='#eaf6ff',DIM='#a9cdea',AMBER='#ffb627',AMBER2='#ffd166',RED='#93260f';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=v=>1-Math.pow(1-clamp(v),3);
+const fade=(t,a,b,c,d)=>ease(seg(t,a,b))*(1-ease(seg(t,c,d)));
+function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function txt(s,px,py,size,color=INK,align='center',weight=700,font='Verdana,Geneva,"DejaVu Sans",sans-serif',ls=0){
+  x.save();x.globalAlpha*=1;x.fillStyle=color;x.textAlign=align;x.textBaseline='middle';
+  x.font=`${weight} ${size}px ${font}`; try{x.letterSpacing=ls+'px'}catch(e){}
+  x.fillText(s,px,py); x.restore();
+}
+function bolt(cx,cy,s,alpha=1){
+  x.save();x.globalAlpha*=alpha;x.fillStyle=AMBER;x.strokeStyle=AMBER2;x.lineWidth=3;
+  x.shadowColor=AMBER;x.shadowBlur=34;
+  x.beginPath();
+  const p=[[0.18,-1],[-0.42,0.18],[-0.02,0.18],[-0.20,1],[0.46,-0.22],[0.04,-0.22]];
+  p.forEach(([px,py],i)=> i?x.lineTo(cx+px*s,cy+py*s):x.moveTo(cx+px*s,cy+py*s));
+  x.closePath();x.fill();x.stroke();x.restore();
+}
+function bg(t){
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0e447c');g.addColorStop(.45,BP2);g.addColorStop(1,'#061c33');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(127,212,255,.13)';x.lineWidth=1;
+  for(let i=0;i<=W;i+=60){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}
+  for(let i=0;i<=H;i+=60){x.beginPath();x.moveTo(0,i);x.lineTo(W,i);x.stroke()}
+  x.strokeStyle='rgba(127,212,255,.05)';
+  for(let i=0;i<=W;i+=12){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}
+  // drifting sparks
+  for(let i=0;i<26;i++){
+    const sx=(i*173+((t*28*(1+i%3))%760))%760-20, sy=(i*211)%1180+60;
+    x.save();x.globalAlpha=.18+.3*Math.abs(Math.sin(t*2+i));x.fillStyle=i%4?LINE:AMBER2;
+    x.beginPath();x.arc(sx,sy,i%3+1.4,0,7);x.fill();x.restore();
+  }
+  // fictional sample bar — always on screen
+  x.fillStyle=RED;x.fillRect(0,0,W,64);
+  x.fillStyle=AMBER;x.fillRect(0,64,W,4);
+  txt('FICTIONAL SAMPLE — NOT A REAL BUSINESS',W/2,33,25,'#fff','center',800,'ui-monospace,Menlo,Consolas,monospace',1);
+  // progress
+  x.fillStyle='rgba(127,212,255,.25)';x.fillRect(0,H-10,W,10);
+  x.fillStyle=AMBER;x.fillRect(0,H-10,W*clamp(t/DUR),10);
+}
+function hook(t){
+  const a=fade(t,0,.45,1.85,2.25); if(a<=0)return;
+  x.save();x.globalAlpha=a;
+  const flick=(t>0.55&&t<0.68)||(t>1.25&&t<1.33)?0.25:1;
+  bolt(W/2,300,120,flick*(0.85+0.15*Math.sin(t*9)));
+  txt('YOUR TRADE.',W/2,545,76,INK);
+  txt('NO WEBSITE?',W/2,635,76,AMBER);
+  x.fillStyle=LINE;x.fillRect(210,700,300,4);
+  txt("Customers can't call",W/2,775,38,DIM,'center',400);
+  txt("a page that doesn't exist.",W/2,830,38,DIM,'center',400);
+  txt('TRADE DOOR  ·  SHEET 01',W/2,1120,24,LINE,'center',700,'ui-monospace,Menlo,monospace',3);
+  x.restore();
+}
+function sampleCard(t){
+  const a=fade(t,2.05,2.5,4.75,5.15); if(a<=0)return;
+  const rise=(1-ease(seg(t,2.05,2.7)))*90;
+  x.save();x.globalAlpha=a;x.translate(0,rise);
+  txt('THIS COULD BE YOUR DOOR',W/2,150,34,AMBER2,'center',800,'Verdana,sans-serif',2);
+  // phone / door card
+  x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=36;x.shadowOffsetY=16;
+  rr(105,205,510,800,34);x.fillStyle='rgba(6,32,58,.96)';x.fill();x.restore();
+  rr(105,205,510,800,34);x.strokeStyle=LINE;x.lineWidth=4;x.stroke();
+  x.fillStyle='rgba(127,212,255,.18)';x.fillRect(105,205,510,10);
+  bolt(360,325,58,1);
+  txt('JOE SIXPACK',W/2,445,54,INK);
+  txt('ELECTRIC',W/2,512,58,AMBER,'center',800,'Verdana,sans-serif',10);
+  txt('Sampletown, Maine  ·  fictional sample',W/2,568,24,DIM,'center',400);
+  const rows=['Panel upgrades','Troubleshooting & repair','Generator hookups'];
+  rows.forEach((r,i)=>{
+    const ra=ease(seg(t,2.7+i*.35,3.05+i*.35));
+    x.save();x.globalAlpha*=ra;x.translate((1-ra)*-36,0);
+    txt('✓',165,650+i*64,32,AMBER,'center',800);
+    txt(r,200,650+i*64,30,INK,'left',400);
+    x.restore();
+  });
+  const ba=ease(seg(t,3.8,4.15));
+  x.save();x.globalAlpha*=ba;const s=.92+.08*ba;x.translate(W/2,905);x.scale(s,s);x.translate(-W/2,-905);
+  rr(165,858,390,94,16);x.fillStyle=AMBER;x.fill();
+  txt('☎  TAP TO CALL',W/2,906,36,'#10131a');
+  x.restore();
+  txt('(207) 555-0100  ·  sample number',W/2,1120,24,DIM,'center',400,'ui-monospace,Menlo,monospace');
+  x.restore();
+}
+function checklist(t){
+  const a=fade(t,4.95,5.35,7.0,7.4); if(a<=0)return;
+  x.save();x.globalAlpha=a;
+  txt('ONE PAGE.',W/2,205,66,INK);
+  txt('EVERYTHING ON IT.',W/2,285,52,AMBER);
+  const rows=[
+    ['Tap-to-call + text + email','the button customers actually use'],
+    ['Services & towns served','what you do, where you go'],
+    ['All your socials linked','Facebook, Instagram, YouTube…'],
+    ['Google + AI-search ready','built to be found, honestly'],
+  ];
+  rows.forEach(([h,s],i)=>{
+    const ra=ease(seg(t,5.35+i*.38,5.7+i*.38));
+    x.save();x.globalAlpha*=ra;x.translate((1-ra)*70,0);
+    const y=430+i*165;
+    rr(70,y-62,580,132,18);x.fillStyle='rgba(10,52,96,.78)';x.fill();
+    x.strokeStyle=LINE2;x.lineWidth=2;x.stroke();
+    x.beginPath();x.arc(132,y,30,0,7);x.fillStyle=AMBER;x.fill();
+    txt('✓',132,y+2,36,'#10131a','center',900);
+    txt(h,185,y-24,31,INK,'left',800);
+    txt(s,185,y+24,25,DIM,'left',400);
+    x.restore();
+  });
+  x.restore();
+}
+function finale(t){
+  const a=ease(seg(t,7.2,7.65)); if(a<=0)return;
+  x.save();x.globalAlpha=a;
+  bolt(W/2,235,72,.9+.1*Math.sin(t*7));
+  txt('THE PORCH DOOR',W/2,390,38,LINE,'center',800,'ui-monospace,Menlo,monospace',6);
+  const pop=.86+.14*ease(seg(t,7.35,7.95));
+  x.save();x.translate(W/2,575);x.scale(pop,pop);x.translate(-W/2,-575);
+  x.save();x.shadowColor=AMBER;x.shadowBlur=42;txt('$99',W/2,575,225,AMBER,'center',900);x.restore();
+  x.restore();
+  txt('flat once  ·  no monthly  ·  you own it',W/2,745,30,INK,'center',700);
+  x.fillStyle=LINE;x.fillRect(190,800,340,4);
+  txt('Digital Divination',W/2,880,46,AMBER2,'center',800);
+  txt('small business websites',W/2,940,34,DIM,'center',400,'Verdana,sans-serif',2);
+  const ba=ease(seg(t,8.35,8.8));
+  x.save();x.globalAlpha*=ba;
+  rr(75,1010,570,92,16);x.fillStyle=AMBER;x.fill();
+  txt('OPEN YOUR DOOR  →',W/2,1057,36,'#10131a');
+  x.restore();
+  txt('kairos-coder.github.io/ealdforn/trade-door',W/2,1160,24,LINE,'center',400,'ui-monospace,Menlo,monospace');
+  txt('Sample shown: fictional Joe SixPack Electric',W/2,1210,22,DIM,'center',400);
+  x.restore();
+}
+function renderAt(t){
+  t=((t%DUR)+DUR)%DUR;
+  x.clearRect(0,0,W,H); bg(t); hook(t); sampleCard(t); checklist(t); finale(t);
+  return t;
+}
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, start=performance.now(), offset=0;
+const q=new URLSearchParams(location.search);
+if(q.has('capture')){document.body.classList.add('capture');playing=false;renderAt(parseFloat(q.get('t')||'8.8'))}
+function loop(now){ if(playing){renderAt(offset+(now-start)/1000)} requestAnimationFrame(loop) }
+requestAnimationFrame(loop);
+const playBtn=document.getElementById('play'); playBtn.textContent=playing?'Pause':'Play';
+playBtn.onclick=()=>{ if(playing){offset+= (performance.now()-start)/1000; playing=false; playBtn.textContent='Play'}
+  else{start=performance.now(); playing=true; playBtn.textContent='Pause'} };
+document.getElementById('restart').onclick=()=>{offset=0;start=performance.now();playing=true;playBtn.textContent='Pause'};
+document.getElementById('capture').onclick=()=>{document.body.classList.add('capture')};
+document.getElementById('stage').onclick=()=>{if(document.body.classList.contains('capture'))document.body.classList.remove('capture')};
+window.SixPackReel={renderAt,duration:DUR,width:W,height:H};
+</script>
+</body>
+</html>
