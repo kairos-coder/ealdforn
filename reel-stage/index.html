@@ -288,7 +288,8 @@ $('hide').onclick=e=>{e.stopPropagation();document.body.classList.add('capture')
  const hint=document.getElementById('hint');hint.style.opacity='.85';
  setTimeout(()=>hint.style.opacity='0',1800);};
 document.getElementById('stage').addEventListener('click',e=>{
- if(document.body.classList.contains('capture')){document.body.classList.remove('capture');return;}
+ if(document.body.classList.contains('capture')){
+  if(e.target===cv||e.target.id==='stage')document.body.classList.remove('capture');return;}
  if(e.target===cv){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
   if(x>.72)setScene(idx+1);else if(x<.28)setScene(idx-1);}});
 addEventListener('keydown',e=>{
