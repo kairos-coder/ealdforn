@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "counts": {
+    "all": 27,
+    "live": 15,
+    "held": 12
+  },
+  "fragments": [
+    {
+      "id": "EC-001",
+      "status": "live",
+      "date": "2242 BC",
+      "title": "Fall of Babel",
+      "youtube": "https://youtube.com/shorts/w3iCeiNX9Nc"
+    },
+    {
+      "id": "EC-002",
+      "status": "live",
+      "date": "c.2276 BC",
+      "title": "Harkhuf Returns from Yam",
+      "youtube": "https://youtube.com/shorts/93O9Hc1-2go"
+    },
+    {
+      "id": "EC-003",
+      "status": "live",
+      "date": "c.2230 BC",
+      "title": "Great Revolt Against Naram-Sin",
+      "youtube": "https://youtube.com/shorts/7bKqB5Y1-38"
+    },
+    {
+      "id": "EC-004",
+      "status": "live",
+      "date": "c.2230-2218 BC",
+      "title": "Naram-Sin Defeats the Lullubi",
+      "youtube": "https://youtube.com/shorts/JFPuDxX8DpM"
+    },
+    {
+      "id": "EC-005",
+      "status": "live",
+      "date": "c.2205 BC",
+      "title": "Shar-kali-sharri Comes Down to Sumer",
+      "youtube": "https://youtube.com/shorts/gjCuIMPd0wk"
+    },
+    {
+      "id": "EC-006",
+      "status": "live",
+      "date": "Reign of Shar-kali-sharri",
+      "title": "Battle Against Elam and Zahara",
+      "youtube": "https://youtube.com/shorts/K9VFl0rDtkg"
+    },
+    {
+      "id": "EC-007",
+      "status": "live",
+      "date": "Reign of Shar-kali-sharri",
+      "title": "Amorites Defeated",
+      "youtube": "https://youtube.com/shorts/u1-12XyBx0E"
+    },
+    {
+      "id": "EC-008",
+      "status": "live",
+      "date": "Reign of Shar-kali-sharri",
+      "title": "Sarlag Captured",
+      "youtube": "https://youtube.com/shorts/TQ227plSAhE"
+    },
+    {
+      "id": "EC-009",
+      "status": "live",
+      "date": "Reign of Pepi II, provisional",
+      "title": "Pepynakht in Nubia",
+      "youtube": "https://youtube.com/shorts/O4jKSPrbxyk"
+    },
+    {
+      "id": "EC-010",
+      "status": "live",
+      "date": "Reign of Pepi II, provisional",
+      "title": "Chiefs of Nubia Submit",
+      "youtube": "https://youtube.com/shorts/ewJ-bRprSsU"
+    },
+    {
+      "id": "EC-011",
+      "status": "live",
+      "date": "Reign of Pepi II, provisional",
+      "title": "Pepynakht Recovers the Dead",
+      "youtube": "https://youtube.com/shorts/FbvZu9wTL1w"
+    },
+    {
+      "id": "EC-012",
+      "status": "live",
+      "date": "c.2130-2110 BC",
+      "title": "Gudea Builds for Ningirsu",
+      "youtube": "https://youtube.com/shorts/YqYWBD0b5yw"
+    },
+    {
+      "id": "EC-013",
+      "status": "live",
+      "date": "Reign of Gudea",
+      "title": "Cedar from the Mountains",
+      "youtube": "https://youtube.com/shorts/wXkSDyUB2uI"
+    },
+    {
+      "id": "EC-014",
+      "status": "live",
+      "date": "Reign of Gudea",
+      "title": "The Black Stone Returns",
+      "youtube": "https://youtube.com/shorts/kWEMysEbp_0"
+    },
+    {
+      "id": "EC-015",
+      "status": "live",
+      "date": "Reign of Gudea",
+      "title": "Victory over Anshan (claimed)",
+      "youtube": "https://youtube.com/shorts/REekRZ-nqj8"
+    },
+    {
+      "id": "EC-016",
+      "status": "held",
+      "title": "Ur-Nammu destroys Susa",
+      "youtube": null
+    },
+    {
+      "id": "EC-017",
+      "status": "held",
+      "title": "War against Anshan",
+      "youtube": null
+    },
+    {
+      "id": "EC-018",
+      "status": "held",
+      "title": "Roads of Sumer restored",
+      "youtube": null
+    },
+    {
+      "id": "EC-019",
+      "status": "held",
+      "title": "2088 BC Der restored",
+      "youtube": null
+    },
+    {
+      "id": "EC-020",
+      "status": "held",
+      "title": "2082 BC Ishtaran installed at Der",
+      "youtube": null
+    },
+    {
+      "id": "EC-021",
+      "status": "held",
+      "title": "2075 BC Queen of Marhashi",
+      "youtube": null
+    },
+    {
+      "id": "EC-022",
+      "status": "held",
+      "title": "2074 BC Der restored again",
+      "youtube": null
+    },
+    {
+      "id": "EC-023",
+      "status": "held",
+      "title": "2072 BC Der destroyed",
+      "youtube": null
+    },
+    {
+      "id": "EC-024",
+      "status": "held",
+      "title": "2069 BC Karahar destroyed",
+      "youtube": null
+    },
+    {
+      "id": "EC-025",
+      "status": "held",
+      "title": "2068 BC Simurrum destroyed",
+      "youtube": null
+    },
+    {
+      "id": "EC-026",
+      "status": "held",
+      "title": "2067 BC Simurrum destroyed again",
+      "youtube": null
+    },
+    {
+      "id": "EC-027",
+      "status": "held",
+      "title": "2066 BC Harshi destroyed",
+      "youtube": null
+    }
+  ]
+}
