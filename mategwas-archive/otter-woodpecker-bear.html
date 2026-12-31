@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otter, Woodpecker, Bear — A Mategwas Choose-Your-Own Adventure (Invention / Modern Gloss)</title>
+<meta name="description" content="First-person interactive retelling after Book of Mategwas Chapter 1 (Leland I–III), with Alger Chapter 8 and Speck Chapter 10 variation doors. Invention / modern gloss, not record.">
+<style>
+:root{--bg:#14100c;--panel:#211a12;--panel2:#2a2116;--ink:#f0e4c8;--mut:#b8a67f;--acc:#e08a3c;--acc2:#7fb3a3;--line:#453723;--red:#c9503c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Georgia,"Times New Roman",serif}
+.wrap{max-width:720px;margin:0 auto;padding:14px 16px 64px}
+.banner{border:2px solid var(--red);background:#2b1710;border-radius:12px;padding:14px 16px;font:15px/1.55 -apple-system,system-ui,sans-serif;margin:10px 0 16px}
+.banner b{color:#ffb59d;letter-spacing:.04em}
+.banner a{color:#ffc98a}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.12;margin:14px 0 6px;text-align:center}
+.sub{text-align:center;color:var(--mut);font-style:italic;margin:0 0 8px}
+.kicker{text-align:center;font:12px/1.4 -apple-system,system-ui,sans-serif;letter-spacing:.22em;color:var(--acc);text-transform:uppercase}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(20,16,12,.96);border-bottom:1px solid var(--line);padding:10px 0 8px;margin:0 -4px}
+.progress-row{display:flex;justify-content:space-between;gap:10px;font:13px/1.4 -apple-system,system-ui,sans-serif;color:var(--mut)}
+.track{height:10px;background:#0d0a07;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .45s ease}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tools button{flex:1;min-height:52px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px -apple-system,system-ui,sans-serif;cursor:pointer}
+.tools button:active{border-color:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.art{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px;background:#0d1420}
+.art svg{display:block;width:100%;height:auto}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.tag{font:700 11px/1 -apple-system,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:6px 10px}
+.tag.src{border-color:var(--acc2);color:var(--acc2)}
+h2{font-size:clamp(24px,6vw,32px);line-height:1.2;margin:4px 0 10px}
+p{margin:0 0 14px}
+.lesson{border-left:4px solid var(--acc2);background:var(--panel2);border-radius:0 10px 10px 0;padding:12px 14px;margin:16px 0;font-size:16.5px}
+.lesson b{color:var(--acc2);font-family:-apple-system,system-ui,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.choices{display:grid;gap:10px;margin-top:18px}
+.choice{min-height:56px;width:100%;text-align:left;border-radius:12px;border:1.5px solid var(--acc);background:#2e2013;color:var(--ink);padding:13px 16px;font:600 17px/1.35 -apple-system,system-ui,sans-serif;cursor:pointer}
+.choice small{display:block;font-weight:400;color:var(--mut);font-size:14px;margin-top:3px}
+.choice:active,.choice:focus-visible{background:#3d2a16;outline:2px solid var(--acc2);outline-offset:2px}
+.choice.door{border-color:var(--acc2);background:#16241f}
+.saved{font:13px -apple-system,system-ui,sans-serif;color:var(--mut);text-align:center;min-height:20px}
+.path{font-size:15px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:9px;vertical-align:top;text-align:left}
+th{color:var(--acc);font-family:-apple-system,system-ui,sans-serif;font-size:13px}
+a{color:#f0a55c}
+.sourcelinks{display:grid;gap:10px;margin:16px 0}
+.sourcelinks a{display:flex;align-items:center;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel);text-decoration:none;font:600 16px -apple-system,system-ui,sans-serif}
+footer{color:var(--mut);font-size:14px;text-align:center;padding:10px 4px 30px}
+@media(min-width:640px){body{font-size:19px}.wrap{padding:20px 24px 70px}.card{padding:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">🐇 The Mategwas Archive · A Door, Not a Chapter</div>
+  <h1>Otter, Woodpecker, Bear</h1>
+  <p class="sub">I am Mahtigwess. I keep trying other people’s trades.<br>A first-person choose-your-own adventure.</p>
+
+  <div class="banner" role="note">
+    <b>INVENTION — MODERN GLOSS, NOT RECORD.</b>
+    This is a house retelling in my voice, built <em>from</em> the documentary
+    <a href="book-of-mategwas.html">Book of Mategwas</a> — it is not itself a source,
+    and no choice you make here changes what any telling says. The spine is
+    <a href="book-of-mategwas.html#cut1">Chapter 1, Leland I–III (1884, Mi’kmaq as Leland attributed it — his spelling “Micmac”)</a>.
+    Two variation doors step sideways into
+    <a href="book-of-mategwas.html#cut12">Chapter 8, Alger (1897)</a> and
+    <a href="book-of-mategwas.html#cut22speck1915">Chapter 10, Speck (1915)</a> —
+    different tellings, kept different. Lessons are house interpretation, labeled as such.
+    Where the tellings disagree, this page shows you the disagreement instead of smoothing it.
+  </div>
+
+  <div class="topbar">
+    <div class="progress-row"><span id="sceneLabel">Scene 1</span><span id="pctLabel">0%</span></div>
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <div class="tools">
+      <button type="button" id="backBtn">‹ Back</button>
+      <button type="button" id="restartBtn">↺ Restart</button>
+      <button type="button" id="bookBtn">📖 The Book</button>
+    </div>
+  </div>
+
+  <main id="stage" aria-live="polite"></main>
+  <p class="saved" id="savedNote"></p>
+
+  <nav class="sourcelinks" aria-label="Source chapters in the Book of Mategwas">
+    <a href="book-of-mategwas.html#cut1">📖 Read the record — Chapter 1 · Leland I–III, Keeoony / Woodpecker / Bear</a>
+    <a href="book-of-mategwas.html#cut12">📖 Variation — Chapter 8 · Alger, Why the Rabbit’s Nose Is Split</a>
+    <a href="book-of-mategwas.html#cut22speck1915">📖 Variation — Chapter 10 · Speck, Rabbit and Otter (The Bungling Host)</a>
+    <a href="index.html">‹ Back to the Mategwas Archive</a>
+  </nav>
+
+  <footer>House invention after the Book of Mategwas · spellings follow each source ·
+  original scene drawings made for this page · your place is saved on this device only</footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- original inline SVG scene art (drawn for this page) ---------- */
+function rabbit(x,y,s,flip){return `<g transform="translate(${x} ${y}) scale(${(flip?-s:s)} ${s})">
+<ellipse cx="0" cy="0" rx="34" ry="22" fill="#cfc4ae"/><circle cx="30" cy="-16" r="15" fill="#d8cdb6"/>
+<ellipse cx="24" cy="-46" rx="6" ry="24" fill="#d8cdb6" transform="rotate(-12 24 -46)"/>
+<ellipse cx="36" cy="-46" rx="6" ry="24" fill="#c9bda2" transform="rotate(8 36 -46)"/>
+<ellipse cx="25" cy="-46" rx="2.6" ry="17" fill="#b98a7a" transform="rotate(-12 25 -46)"/>
+<circle cx="36" cy="-19" r="2.6" fill="#241a10"/><ellipse cx="44" cy="-12" rx="3" ry="2.2" fill="#a96a5e"/>
+<ellipse cx="-8" cy="20" rx="18" ry="6" fill="#bcae94"/><circle cx="-34" cy="-6" r="8" fill="#efe8d8"/></g>`}
+function otter(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">
+<path d="M-70 8 Q-105 16 -118 2 Q-96 -4 -68 -4 Z" fill="#5b3d27"/>
+<ellipse cx="0" cy="0" rx="62" ry="20" fill="#6e4a2f"/><circle cx="56" cy="-10" r="17" fill="#7a5436"/>
+<ellipse cx="66" cy="-4" rx="10" ry="7" fill="#a98a68"/><circle cx="60" cy="-15" r="2.6" fill="#1c120a"/>
+<circle cx="48" cy="-24" r="5" fill="#5b3d27"/><ellipse cx="18" cy="18" rx="16" ry="6" fill="#54381f"/>
+<ellipse cx="-34" cy="18" rx="16" ry="6" fill="#54381f"/></g>`}
+function woodpecker(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">
+<path d="M-8 26 L-30 58 L-14 58 L4 30 Z" fill="#3c3c44"/>
+<ellipse cx="0" cy="0" rx="17" ry="27" fill="#e8e2d2" transform="rotate(18)"/>
+<path d="M-14 -18 Q-24 16 -6 30 Q2 4 4 -20 Z" fill="#2e2e36"/>
+<circle cx="14" cy="-28" r="13" fill="#efe9da"/><path d="M4 -38 Q14 -52 27 -38 Q16 -32 4 -38Z" fill="#c93b2e"/>
+<path d="M25 -30 L52 -24 L25 -18 Z" fill="#8a7a5c"/><circle cx="17" cy="-30" r="2.6" fill="#1c120a"/></g>`}
+function bear(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">
+<ellipse cx="0" cy="0" rx="72" ry="46" fill="#4a3421"/><circle cx="66" cy="-26" r="30" fill="#543c26"/>
+<circle cx="48" cy="-52" r="10" fill="#543c26"/><circle cx="80" cy="-54" r="10" fill="#543c26"/>
+<ellipse cx="88" cy="-16" rx="16" ry="11" fill="#9a7c58"/><circle cx="100" cy="-20" r="4" fill="#1c120a"/>
+<circle cx="70" cy="-34" r="3.4" fill="#120c06"/>
+<rect x="-52" y="34" width="24" height="42" rx="10" fill="#3e2c1b"/><rect x="30" y="34" width="24" height="42" rx="10" fill="#3e2c1b"/></g>`}
+function turtle(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">
+<path d="M-52 14 Q-50 -30 0 -34 Q52 -30 54 14 Z" fill="#4d6b4a"/>
+<path d="M-30 -8 L0 -28 L30 -8 L18 12 L-18 12 Z" fill="none" stroke="#33492f" stroke-width="4"/>
+<circle cx="66" cy="2" r="12" fill="#7d9b6e"/><circle cx="70" cy="-2" r="2.4" fill="#16210f"/>
+<ellipse cx="-34" cy="20" rx="14" ry="7" fill="#7d9b6e"/><ellipse cx="36" cy="20" rx="14" ry="7" fill="#7d9b6e"/></g>`}
+function pine(x,y,s,c){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="0" width="8" height="34" fill="#4a3421"/>
+<path d="M0 -96 L30 -34 L14 -34 L36 4 L-36 4 L-14 -34 L-30 -34 Z" fill="${c||'#2c4a3a'}"/></g>`}
+function wigwam(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">
+<path d="M-62 40 Q-58 -38 0 -52 Q58 -38 62 40 Z" fill="#8a6b48"/>
+<path d="M-62 40 Q-58 -38 0 -52 Q58 -38 62 40" fill="none" stroke="#6b5136" stroke-width="5"/>
+<path d="M-14 40 L-10 -6 Q0 -16 10 -6 L14 40 Z" fill="#2b1c10"/>
+<path d="M-6 -52 L-16 -86 M8 -52 L18 -84" stroke="#6b5136" stroke-width="5" stroke-linecap="round"/>
+<path d="M0 -88 q8 -14 0 -26 q-8 -12 2 -24" fill="none" stroke="#cfd6d2" stroke-width="5" stroke-linecap="round" opacity=".65"/></g>`}
+function eels(x,y,n){let s="";for(let i=0;i<n;i++){s+=`<path d="M${x} ${y+i*13} q22 -12 44 0 q22 12 44 0" fill="none" stroke="#5e7d6b" stroke-width="6" stroke-linecap="round"/>`}return s}
+const ART={
+winter:`<rect width="640" height="360" fill="#16233a"/><circle cx="548" cy="58" r="30" fill="#e9e2c8"/><circle cx="536" cy="50" r="27" fill="#16233a"/>
+${pine(60,268,1.15)}${pine(128,282,.85)}${pine(566,276,1.05)}${pine(500,292,.75)}
+<path d="M0 292 Q180 262 340 288 T640 284 V360 H0Z" fill="#dfe6ea"/>
+${wigwam(300,252,1.15)}${rabbit(448,300,.95)}
+<g fill="#fff" opacity=".85">${Array.from({length:26},(_,i)=>`<circle cx="${(i*67)%640}" cy="${(i*41)%210}" r="${2+(i%3)}"/>`).join("")}</g>`,
+river:`<rect width="640" height="360" fill="#1a2c42"/><circle cx="84" cy="56" r="26" fill="#f2d492"/>
+${pine(560,250,1.1)}${pine(492,266,.8)}${pine(52,258,.9)}
+<path d="M0 250 Q220 226 640 244 V360 H0Z" fill="#dfe6ea"/>
+<path d="M210 268 L640 252 V360 H300 Q240 316 210 268Z" fill="#33566e"/>
+<path d="M300 306 q60 -14 130 0 M380 336 q70 -14 150 0" stroke="#8fc3d4" stroke-width="5" fill="none" stroke-linecap="round"/>
+${wigwam(150,214,1.05)}<path d="M196 252 L330 306 L306 322 L176 262Z" fill="#bcd6de"/>
+${otter(452,300,.9)}${rabbit(238,238,.8)}`,
+slide:`<rect width="640" height="360" fill="#1a2c42"/>
+${pine(70,240,1)}${pine(580,246,1.05)}
+<path d="M0 236 Q300 210 640 232 V360 H0Z" fill="#dfe6ea"/>
+<path d="M250 252 L640 238 V360 H330 Q272 306 250 252Z" fill="#33566e"/>
+<path d="M150 226 L420 322 L396 340 L128 242Z" fill="#c4dde6"/>
+${wigwam(118,192,.95)}${rabbit(300,262,.9)}
+<path d="M352 246 l34 52" stroke="#7a5a38" stroke-width="6" stroke-linecap="round"/>
+<path d="M420 318 q26 -22 52 0 M452 336 q30 -20 60 0" stroke="#bfe0ea" stroke-width="6" fill="none" stroke-linecap="round"/>
+${otter(540,306,.72)}`,
+splash:`<rect width="640" height="360" fill="#1a2c42"/>
+<path d="M0 210 Q320 188 640 206 V360 H0Z" fill="#2c4f68"/>
+<path d="M0 210 Q320 188 640 206 L640 232 Q320 214 0 236Z" fill="#dfe6ea"/>
+${rabbit(320,238,1.05)}
+<g stroke="#bfe0ea" stroke-width="6" stroke-linecap="round" fill="none">
+<path d="M238 252 q-30 -34 -58 -30"/><path d="M404 252 q30 -34 58 -30"/>
+<path d="M262 282 q58 22 118 0"/><path d="M226 306 q94 30 190 0"/></g>
+<g fill="#dff2f8"><circle cx="210" cy="196" r="6"/><circle cx="432" cy="190" r="7"/><circle cx="386" cy="158" r="5"/><circle cx="256" cy="160" r="5"/></g>
+${otter(110,292,.75)}`,
+wood:`<rect width="640" height="360" fill="#20301f"/><circle cx="560" cy="54" r="28" fill="#f2d492"/>
+${pine(64,292,1.15)}${pine(580,296,1.1)}
+<rect x="288" y="30" width="58" height="330" rx="20" fill="#6b4a2e"/>
+<path d="M302 40 V350 M326 40 V350" stroke="#523822" stroke-width="6"/>
+<path d="M346 120 Q430 84 500 104" stroke="#6b4a2e" stroke-width="18" fill="none" stroke-linecap="round"/>
+<path d="M0 322 Q320 300 640 320 V360 H0Z" fill="#e4e9e4"/>
+${woodpecker(382,150,1.05)}${woodpecker(150,238,.8)}${rabbit(150,306,.9)}
+${wigwam(512,282,.78)}`,
+climb:`<rect width="640" height="360" fill="#24351f"/>
+<rect x="272" y="0" width="92" height="360" fill="#6b4a2e"/>
+<path d="M296 0 V360 M330 0 V360" stroke="#523822" stroke-width="7"/>
+<g fill="#3d2a18"><circle cx="306" cy="80" r="7"/><circle cx="338" cy="150" r="6"/><circle cx="302" cy="230" r="7"/></g>
+<path d="M0 330 Q320 310 640 328 V360 H0Z" fill="#e4e9e4"/>
+${rabbit(238,196,1)}<path d="M282 178 L338 168" stroke="#8a7a5c" stroke-width="7" stroke-linecap="round"/>
+${woodpecker(452,120,.9)}${woodpecker(150,96,.72)}${woodpecker(520,238,.66)}`,
+bear:`<rect width="640" height="360" fill="#241a12"/>
+<path d="M70 360 Q60 90 320 52 Q580 90 570 360Z" fill="#3a2c1e"/>
+<path d="M150 360 Q150 140 320 116 Q490 140 490 360Z" fill="#191008"/>
+<ellipse cx="320" cy="330" rx="230" ry="30" fill="#0f0a05"/>
+${bear(392,238,1.05)}${rabbit(168,292,.85)}
+<g><path d="M258 316 h76 l-10 34 h-56Z" fill="#3c3c44"/><path d="M258 316 q38 -18 76 0" fill="#c96f2e"/>
+<path d="M282 292 q10 -20 0 -38 M312 292 q10 -20 0 -38" stroke="#cfd6d2" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></g>`,
+foot:`<rect width="640" height="360" fill="#2a1e12"/>
+${wigwam(120,262,.95)}<path d="M0 322 Q320 300 640 320 V360 H0Z" fill="#e4e9e4"/>
+${rabbit(300,286,1)}${bear(492,262,.95)}
+<g><path d="M368 322 h84 l-11 30 h-62Z" fill="#3c3c44"/><path d="M368 322 q42 -20 84 0" fill="#c96f2e"/>
+<path d="M396 296 q10 -20 0 -38 M428 296 q10 -20 0 -38" stroke="#cfd6d2" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></g>`,
+eeltree:`<rect width="640" height="360" fill="#22331f"/><circle cx="84" cy="54" r="26" fill="#f2d492"/>
+<rect x="386" y="24" width="76" height="336" rx="24" fill="#7a6a52"/>
+<path d="M404 30 V350 M436 30 V350" stroke="#5d5040" stroke-width="6"/>
+<path d="M0 324 Q320 302 640 322 V360 H0Z" fill="#d8dfd2"/>
+${woodpecker(352,168,1.1)}${eels(452,150,4)}${rabbit(170,302,.92)}${wigwam(84,282,.72)}`,
+turtle:`<rect width="640" height="360" fill="#1d3049"/>
+<path d="M0 238 Q320 216 640 234 V360 H0Z" fill="#33566e"/>
+<path d="M0 238 Q320 216 640 234 L640 258 Q320 240 0 262Z" fill="#cfe0d8"/>
+<path d="M120 306 q70 -16 150 0 M360 330 q80 -16 170 0" stroke="#8fc3d4" stroke-width="5" fill="none" stroke-linecap="round"/>
+${turtle(430,268,1.15)}${eels(392,150,3)}${rabbit(150,252,.9)}${woodpecker(548,120,.75)}`,
+pond:`<rect width="640" height="360" fill="#1a2c42"/>
+${wigwam(118,220,.95)}${wigwam(522,220,.95)}
+<ellipse cx="320" cy="300" rx="250" ry="52" fill="#33566e"/>
+<path d="M170 296 q60 -14 130 0 M350 318 q70 -14 140 0" stroke="#8fc3d4" stroke-width="5" fill="none" stroke-linecap="round"/>
+${otter(320,282,.85)}${rabbit(150,300,.78)}`,
+trunk:`<rect width="640" height="360" fill="#26331f"/>
+<rect x="286" y="18" width="74" height="342" rx="18" fill="#8a7a62"/>
+<path d="M306 24 V354 M338 24 V354" stroke="#6b5d49" stroke-width="6"/>
+<g fill="#e8dcc0"><circle cx="322" cy="150" r="6"/><circle cx="306" cy="196" r="5"/><circle cx="340" cy="226" r="5"/></g>
+<path d="M0 328 Q320 308 640 326 V360 H0Z" fill="#e4e9e4"/>
+${rabbit(224,240,1)}${woodpecker(458,150,.95)}
+<path d="M150 322 h64 l-8 26 h-48Z" fill="#c9a877"/>`,
+night:`<rect width="640" height="360" fill="#101a2e"/><circle cx="548" cy="58" r="30" fill="#e9e2c8"/>
+${pine(70,286,1.1)}${pine(580,290,1.05)}
+<path d="M0 306 Q320 282 640 302 V360 H0Z" fill="#cfdbe2"/>
+${wigwam(320,252,1.1)}${rabbit(452,308,.82)}
+<g><rect x="150" y="268" width="54" height="66" rx="8" fill="#7a5a38"/><path d="M150 288 h54 M150 312 h54" stroke="#5d4326" stroke-width="6"/></g>
+<g fill="#fff" opacity=".8">${Array.from({length:20},(_,i)=>`<circle cx="${(i*83)%640}" cy="${(i*37)%180}" r="2"/>`).join("")}</g>`,
+chip:`<rect width="640" height="360" fill="#1c2a3a"/>
+<path d="M0 308 Q320 284 640 304 V360 H0Z" fill="#dfe6ea"/>
+${pine(72,282,1.05)}${pine(572,286,1)}
+${wigwam(320,238,1.25)}
+<g transform="translate(320 282)"><circle cx="0" cy="-34" r="17" fill="#c9a888"/><path d="M-22 34 Q-18 -14 0 -18 Q18 -14 22 34Z" fill="#5c5348"/>
+<path d="M-16 -44 Q0 -58 16 -44 L14 -34 Q0 -44 -14 -34Z" fill="#e8e8e8"/></g>
+${otter(520,312,.72)}<rect x="120" y="322" width="42" height="10" rx="4" fill="#a9825a" transform="rotate(-8 120 322)"/>`,
+house:`<rect width="640" height="360" fill="#22344a"/><circle cx="84" cy="54" r="25" fill="#f2d492"/>
+<path d="M0 318 Q320 298 640 316 V360 H0Z" fill="#d8e2e6"/>
+<g><rect x="220" y="150" width="220" height="168" fill="#e6ddc8"/><path d="M204 152 L330 76 L456 152Z" fill="#7a4a34"/>
+<rect x="212" y="238" width="236" height="14" fill="#c9bda2"/>
+${[232,282,332,382,422].map(x=>`<rect x="${x}" y="252" width="10" height="66" fill="#c9bda2"/>`).join("")}
+<rect x="306" y="176" width="48" height="62" fill="#5d4326"/><rect x="248" y="182" width="36" height="42" fill="#f2d492"/><rect x="378" y="182" width="36" height="42" fill="#f2d492"/></g>
+<g transform="translate(330 272)"><circle cx="0" cy="-42" r="15" fill="#d8cdb6"/><path d="M-16 38 L-12 -24 Q0 -32 12 -24 L16 38Z" fill="#f4f1e8"/>
+<ellipse cx="-10" cy="44" rx="15" ry="6" fill="#cfc4ae"/><ellipse cx="14" cy="44" rx="15" ry="6" fill="#cfc4ae"/>
+<rect x="16" y="-30" width="30" height="40" fill="#fff" transform="rotate(8)"/></g>
+${otter(540,316,.72)}`,
+ship:`<rect width="640" height="360" fill="#27435e"/><circle cx="556" cy="54" r="27" fill="#f2d492"/>
+<path d="M0 252 Q320 232 640 250 V360 H0Z" fill="#2c4f68"/>
+<path d="M60 306 q70 -16 150 0 M380 330 q80 -16 170 0" stroke="#8fc3d4" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g><path d="M170 252 L470 252 L428 306 L214 306Z" fill="#4a3421"/>
+<rect x="252" y="96" width="9" height="158" fill="#6b4a2e"/><rect x="368" y="76" width="9" height="178" fill="#6b4a2e"/>
+<path d="M261 104 Q330 140 261 196Z" fill="#efe9da"/><path d="M377 86 Q452 126 377 190Z" fill="#efe9da"/>
+<path d="M377 76 l44 12 l-44 12Z" fill="#c93b2e"/></g>
+<g transform="translate(320 226)"><circle cx="0" cy="-30" r="13" fill="#d8cdb6"/><path d="M-14 26 L-10 -16 Q0 -22 10 -16 L14 26Z" fill="#f4f1e8"/></g>
+${otter(540,312,.78)}`,
+hearth:`<rect width="640" height="360" fill="#241a12"/>
+<path d="M90 360 Q110 110 320 84 Q530 110 550 360Z" fill="#332619"/>
+<ellipse cx="320" cy="330" rx="220" ry="28" fill="#170f08"/>
+<g><path d="M272 322 h96 l-13 32 h-70Z" fill="#3c3c44"/><path d="M272 322 q48 -22 96 0" fill="#c96f2e"/>
+<path d="M300 294 q12 -24 0 -46 M342 294 q12 -24 0 -46" stroke="#cfd6d2" stroke-width="6" fill="none" stroke-linecap="round" opacity=".75"/></g>
+${rabbit(168,296,.9)}
+<g transform="translate(468 286)"><circle cx="0" cy="-44" r="19" fill="#c9a888"/>
+<path d="M-26 40 Q-22 -20 0 -26 Q22 -20 26 40Z" fill="#6b5136"/>
+<path d="M-18 -58 Q0 -72 18 -58 L16 -46 Q0 -56 -16 -46Z" fill="#d8d8d8"/></g>`
+};
+function artSVG(kind,label){
+  return `<div class="art" role="img" aria-label="${label}"><svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">${ART[kind]||ART.winter}</svg></div>`;
+}
+
+/* ---------- scenes ----------
+   tag: where the beat comes from. "House connective / what-if" = our invention,
+   never presented as something a telling says. */
+const NODES={
+start:{art:"winter",alt:"A rabbit outside a wigwam in falling snow, midwinter",pct:4,
+ tag:"House opening · after Leland I",title:"I am Mahtigwess, and the pot is empty",
+ body:`<p>I am Mahtigwess — Ableegumooch, in the tongue Leland wrote down. I live with my grandmother, and it is midwinter: ice on the river, snow on the plain, and hard work to provide even for our small household.</p>
+ <p>That is how the first telling opens, and I will not pretend otherwise. What happens between its beats — the choices, the sideways doors — is ours. Walk it with me and watch what I do every single time somebody feeds me well.</p>`,
+ lesson:"I never give up. The telling itself calls that my one virtue — and, in the same breath, the thing that keeps humbling me.",
+ choices:[
+  {t:"Run through the forest and see who is cooking",s:"The Leland path — Chapter 1, part I",go:"otter-door"},
+  {t:"Ask Grandmother first",s:"House connective — she already knows me",go:"grandmother"},
+  {t:"Show me the three tellings before I start",s:"Leland · Alger · Speck, kept separate",go:"doors",door:1}]},
+
+grandmother:{art:"hearth",alt:"Rabbit and his grandmother beside a cooking pot",pct:8,
+ tag:"House connective — invention",title:"Grandmother looks at the pot, then at me",
+ body:`<p>“Grandson,” she says, “whatever you are about to admire, remember whose body it belongs to.”</p>
+ <p>She does not say that in Leland. In Leland she says it later, and shorter, and to my guests: <em>he has seen somebody do something, and he is trying to do likewise.</em> I am giving her the line early because she earned it. Then I go out into the snow anyway. I always go out into the snow anyway.</p>`,
+ lesson:"The warning is never the hard part. Hearing it before the invitation goes out — that is the hard part.",
+ choices:[
+  {t:"Go anyway. Follow the smell of somebody else’s dinner",s:"Leland I begins",go:"otter-door"},
+  {t:"Stay home and be sensible",s:"A what-if ending — no telling says I did this",go:"sensible",door:1}]},
+
+sensible:{art:"hearth",alt:"A quiet hearth, the road not taken",pct:100,
+ tag:"House what-if — no telling ends here",title:"I stay home. Nothing happens. (That is the problem.)",
+ body:`<p>We eat what we have. Nobody laughs at me. Nobody has to fish me out of anything. My nose stays whole, my feet stay whole, and there is no story — which is exactly why no telling ends here.</p>
+ <p>Every version of me that survived in print went out the door. Judge that however you like; the record only kept the one who went.</p>`,
+ lesson:"Safety leaves no tale. That is not the same as saying the tale endorses the risk.",
+ choices:[
+  {t:"Rewind — go out into the snow after all",s:"Back to the Leland path",go:"otter-door"},
+  {t:"Restart the adventure",s:"",go:"start"}]},
+
+doors:{art:"winter",alt:"Three doors in the snow: otter, woodpecker, bear",pct:8,
+ tag:"House map — provenance",title:"Three tellings, three doors",
+ body:`<p><b>The Leland door</b> (1884, Chapter 1) is the spine: Keeoony the Otter, then the Woodpecker Girls, then Mooin the Bear — three dinners, three imitations, three rescues.</p>
+ <p><b>The Alger door</b> (1897, Chapter 8) tells it differently: one red-headed Woodpecker pulls <em>eels</em> out of a rotten tree, my nose flattens and my lip splits, and old man Turtle does the diving. Alger warned in his own preface that he combined versions into one whole — the Book keeps that warning standing.</p>
+ <p><b>The Speck door</b> (1915, Chapter 10, Cape Breton) runs Otter and Woodpecker together, splits my nose for good — and then keeps going, into eel-theft and a chase I escape by wishing. Darker. It is in the Book; I will not soften it here.</p>`,
+ lesson:"Same hunger, different tellers. The differences are the evidence — walk more than one door and compare.",
+ choices:[
+  {t:"Take the Leland door first",s:"Otter → Woodpecker Girls → Bear",go:"otter-door"},
+  {t:"Step straight through the Alger door",s:"Eels from a rotten tree · Turtle",go:"alger-visit",door:1},
+  {t:"Step straight through the Speck door",s:"The Bungling Host — and what follows",go:"speck-pond",door:1}]},
+
+"otter-door":{art:"river",alt:"An otter by a river lodge with an ice slide to the water",pct:14,
+ tag:"Leland I · Chapter 1",title:"Keeoony’s lodge, and the ice road down to dinner",
+ body:`<p>Running through the forest, I find a lonely wigwam on the bank of a river. Keeoony the Otter lives there, and a smooth road of ice slants from his door straight down to the water.</p>
+ <p>He makes me welcome. He tells his housekeeper to get ready to cook, takes the hooks he strings fish on, sets himself at the top of the slide — and coasts in, under the water, gone. Then up he comes with a great bunch of eels, and soon we are dining like fishing-folk, fine fare and cheap.</p>
+ <p><em>By my life,</em> I think. <em>Cannot I, who am so clever, do as well as this mere Otter? Of course I can. Why not?</em></p>`,
+ lesson:"Watch the thought, not the slide. The slide is Otter’s body and Otter’s trade. The thought — “why not me?” — is mine, and it is the whole engine.",
+ choices:[
+  {t:"Invite Keeoony to dine with me on the third day",s:"What Leland says I did",go:"move-lake"},
+  {t:"Ask Keeoony to teach me first",s:"House what-if — pride, interrupted",go:"ask-otter",door:1}]},
+
+"ask-otter":{art:"river",alt:"Rabbit and otter talking by the river",pct:20,
+ tag:"House what-if — invention",title:"“Teach me,” I say. It nearly kills the story.",
+ body:`<p>Keeoony looks at my feet. He looks at the water. “You are built for the snow, cousin,” he says, “the way I am built for this.” In this branch I almost listen. Almost is doing a lot of work in that sentence.</p>
+ <p>No telling gives me this conversation. I invented it to show you the fork I never take: apprenticeship, or imitation. Imitation is faster, and it has an audience.</p>`,
+ lesson:"Asking would have cost me nothing but the performance. That was apparently too much.",
+ choices:[
+  {t:"Invite him anyway. Third day. My lodge.",s:"Back to what Leland says",go:"move-lake"},
+  {t:"Take the lesson and go home fed and humble",s:"What-if ending",go:"sensible",door:1}]},
+
+"move-lake":{art:"slide",alt:"Rabbit at the top of an ice slide above open water",pct:24,
+ tag:"Leland I · Chapter 1",title:"We move the wigwam. I build the slide. The guest arrives.",
+ body:`<p>“Come on!” I tell Grandmother the next morning. “Let us remove our wigwam down to the lake.” We choose a site like Otter’s. The cold obliges: I make my road of ice from the door to the water, and all is well — from a distance.</p>
+ <p>Keeoony arrives at the time set. I call Grandmother to get ready to cook. “But what am I to cook, grandson?” she asks — the most honest line in the whole cycle, and she will say it again.</p>
+ <p>“Truly, I will see to that.” I make a <em>nabogun</em>, a stick to string eels on, and I step onto my beautiful ice road like one skilled in the art.</p>`,
+ lesson:"I copied the furniture of the feat — lodge, slide, stringing-stick — everything except the body that makes it work.",
+ choices:[
+  {t:"Slide",s:"Right side… left side…",go:"slide-fail"}]},
+
+"slide-fail":{art:"splash",alt:"Rabbit splashing in cold water, otter watching",pct:32,
+ tag:"Leland I · Chapter 1",title:"I go in with a bob backwards",
+ body:`<p>First to the right side, then to the left. I hitch and I jump the whole way down, and at the water I go in backwards. Of all swimmers and divers the Rabbit is the very worst, and I am no better than my brothers. The water is cold. I lose my breath. I struggle. I am well-nigh drowned in front of my dinner guest.</p>
+ <p>“But what on earth ails the fellow?” Keeoony asks Grandmother.</p>
+ <p>“Well,” she says, “he has seen somebody do something, and is trying to do likewise.”</p>`,
+ lesson:"Grandmother’s diagnosis, delivered flat, while I am still in the water. She is the only one who is never surprised.",
+ choices:[
+  {t:"Hand over the nabogun when he shouts for it",s:"“Ho! Come out of that now!”",go:"otter-rescue"}]},
+
+"otter-rescue":{art:"river",alt:"Otter returning with fish while rabbit shivers by the lodge",pct:40,
+ tag:"Leland I · Chapter 1",title:"Fed, frozen, and left at my own table",
+ body:`<p>I come out shivering, near frozen, and limp into the lodge, where Grandmother nurses me. Keeoony plunges in and returns with a load of fish — and then, disgusted at me for attempting what I could not perform, he throws them down as a gift and goes home without tasting the meal.</p>
+ <p>Read that ending again. I am fed. I am also alone at my own feast, wrapped in nursing and somebody else’s charity. The telling does not call that a victory, and neither will I.</p>`,
+ lesson:"Imitation got me dinner and cost me the guest. Both halves are the lesson; take only the first and you are me.",
+ choices:[
+  {t:"Follow Leland onward — find the Woodpecker Girls",s:"Chapter 1, part II",go:"wood-girls"},
+  {t:"Step sideways through the Alger door",s:"Where Woodpecker pulls eels from a tree",go:"alger-visit",door:1},
+  {t:"Step sideways through the Speck door",s:"Cape Breton tells Otter and Woodpecker together",go:"speck-pond",door:1}]},
+
+"wood-girls":{art:"wood",alt:"Woodpecker girls with red head-dresses in a tall tree",pct:48,
+ tag:"Leland II · Chapter 1",title:"The Woodpecker Girls, and rice from the tree",
+ body:`<p>Disappointed, not discouraged — I never give up; it is my one virtue and my whole problem. Wandering the wilderness, I find a wigwam full of young women in red head-dresses. Woodpeckers, of course.</p>
+ <p>I am well-bred, a melody to all voices, and I am cheerfully bidden to dinner. One of the red-polled girls takes a <em>woltes</em>, a wooden dish, and climbs the tree so lightly she seems to run — tapping here and there, gathering the insects the telling calls <em>apchel-moal-timpkawal</em>, “rice,” because they so resemble it. Boiled, it is a dainty dish, for those who like it.</p>
+ <p><em>La! How easily some folks live!</em> “Ho, you girls! Come over and dine with me the day after to-morrow!”</p>`,
+ lesson:"Notice: no eels in this tree. Leland’s Woodpeckers harvest insect-rice. The eel-tree is Alger’s telling — keep them apart and both stay true to their tellers.",
+ choices:[
+  {t:"Fasten an eel-spear head to my nose for a bill",s:"What Leland says I did. Yes, really.",go:"wood-climb"},
+  {t:"Serve what a rabbit can actually gather",s:"House what-if",go:"sensible",door:1}]},
+
+"wood-climb":{art:"climb",alt:"Rabbit climbing a tree trunk with a spear-point bill, woodpeckers laughing",pct:56,
+ tag:"Leland II · Chapter 1",title:"I play woodpecker. Bad is the best I can climb.",
+ body:`<p>The guests arrive. I have fastened the head of an eel-spear to my nose to make a bill, and up the tree I go — as well as I can, and bad is the best. I get no rice. The only way I succeed in resembling a Woodpecker is the red poll: my pate is torn and bleeding, bruised by my own fishing-point.</p>
+ <p>The pretty birds look and laugh and wonder what I am about.</p>
+ <p>“Ah,” says Grandmother, “I suppose he is trying again to do something which he has seen some one do. ’Tis just like him.”</p>`,
+ lesson:"A tool strapped to the wrong body is not a bill. It is a wound with a handle.",
+ choices:[
+  {t:"Come down when Miss Woodpecker calls",s:"“Give me your dish!” — through the laughing",go:"wood-rescue"}]},
+
+"wood-rescue":{art:"wood",alt:"A woodpecker scampering up the trunk with the dish",pct:63,
+ tag:"Leland II · Chapter 1",title:"Dinner, again, by somebody else’s body",
+ body:`<p>She takes my dish, scampers up the trunk, and soon brings down a dinner. We eat. And it is long before I hear the last of it from those gay tree-tappers — the telling makes sure you know the laughter outlasted the meal.</p>
+ <p>Twice now: fed, and made a story for other people’s firesides. You would think — the third part opens by saying exactly this — that I would have had enough of trying other people’s trades.</p>`,
+ lesson:"Being rescued is not the same as being taught. I keep accepting the dinner and declining the information.",
+ choices:[
+  {t:"Follow Leland to the last trade — Mooin the Bear",s:"Chapter 1, part III",go:"bear-cave"},
+  {t:"Step through the Alger door instead",s:"Split nose, and Turtle",go:"alger-visit",door:1},
+  {t:"Step through the Speck door instead",s:"Split nose — and then the theft",go:"speck-pond",door:1}]},
+
+"bear-cave":{art:"bear",alt:"Mooin the Bear in his cave beside a boiling pot",pct:71,
+ tag:"Leland III · Chapter 1",title:"Mooin feeds his folk from his own foot",
+ body:`<p>One day in Bear’s cave I watch how Mooin feeds his household. He sets a great pot on the fire, cuts a little slice from his own foot, drops it in the boiling water — and it spreads and grows into a mess of meat that serves for all. There is even a great piece for me to take home to my family.</p>
+ <p>The Book keeps the old footnote beside this: Rand observed it alludes to the bear being supposed to live through winter by sucking his own paws. A winter body, feeding itself from itself. Remember whose body that is.</p>
+ <p><em>Now truly, this is a thing which I can indeed do. Is it not recorded in the family wampum that whatever a Bear can do well, a Rabbit can do better?</em> “Come and dine with me, the day after to-morrow.”</p>`,
+ lesson:"This time the feat is not a skill at all — it is a nature. Imitating a nature is where the comedy turns to injury.",
+ choices:[
+  {t:"“Grandmother, set your pot to boiling!”",s:"Whet the knife on a stone…",go:"bear-knife"}]},
+
+"bear-knife":{art:"foot",alt:"Rabbit with a knife by the pot, Bear watching",pct:79,
+ tag:"Leland III · Chapter 1",title:"Little from my small, thin soles",
+ body:`<p>Bear is in my lodge. The pot boils. I whet my knife on a stone and try to do as Mooin did — and little do I get from my small, thin soles, though I cut myself madly and sadly.</p>
+ <p>“What can he be trying to do?” growls my guest.</p>
+ <p>“Ah,” sighs Grandmother, “something which he has seen some one else do.” Third time she has said it. She does not even look up anymore. That is the review of my whole career, delivered as a sigh.</p>`,
+ lesson:"The sigh is the data. Everyone at my table already knows the pattern; only the host is still performing it.",
+ choices:[
+  {t:"Give Bear the knife when he demands it",s:"“Ho! I say there! Give me the knife.”",go:"bear-rescue"}]},
+
+"bear-rescue":{art:"hearth",alt:"A full pot, rabbit recovering, grandmother beside him",pct:87,
+ tag:"Leland III · Chapter 1",title:"A good dinner. Many days to get well.",
+ body:`<p>Mooin takes a slice from his own sole, which does him no harm, and with magic and fire gives us a good dinner. But I am in sad case, and it is many a day before I get well.</p>
+ <p>That is where Leland’s three parts end: not with me mastering anything, but with me healing. The third and last time, his heading says, that Master Rabbit made a fool of himself. The wider cycle will test that “last” — but inside Chapter 1, the pattern is complete: Otter’s water, Woodpecker’s tree, Bear’s foot. Three bodies, three trades, none of them mine.</p>`,
+ lesson:"House reading: the tale is not “don’t try.” It is “know which body you are.” My gift was never the slide, the bill, or the foot — it was surviving my own invitations.",
+ choices:[
+  {t:"Close the Leland door and compare the tellings",s:"The ending table",go:"ending"},
+  {t:"Now walk the Alger door",s:"Eels from a rotten tree · Turtle · split lip",go:"alger-visit",door:1},
+  {t:"Now walk the Speck door",s:"Bungling host, split nose, eel-theft, chase",go:"speck-pond",door:1}]},
+
+"alger-visit":{art:"eeltree",alt:"A red-headed woodpecker pulling eels from a rotten tree",pct:45,
+ tag:"Alger · Chapter 8 (1897)",title:"Through the Alger door: eels out of a rotten tree",
+ body:`<p>Different telling, different furniture — watch it change. Here the Red Headed Woodpecker comes to visit <em>me</em>, sees I am very poor with nothing to eat, and decides to help. He ties a green withe round his waist. “Now I will catch some eels.”</p>
+ <p>He goes to the side of a rotten tree and — pick, pick — pulls out eel after eel, stringing them on a stick until it is full. We cook them, we eat supper, we feel happy. Then he takes his leave, inviting me to return the visit soon.</p>
+ <p>No insect-rice, no girls, no eel-spear bill. Alger combined versions by his own admission; the Book files this as his combined telling, not a single named teller’s words.</p>`,
+ lesson:"Same hunger, new physics: in Alger’s world the tree itself holds eels. Variation is not error — it is what living tales do between mouths.",
+ choices:[
+  {t:"Wait about three weeks, then return the visit",s:"“My turn now to get supper.”",go:"alger-return"}]},
+
+"alger-return":{art:"trunk",alt:"Rabbit picking at a tree trunk with his nose",pct:58,
+ tag:"Alger · Chapter 8 (1897)",title:"Pick, pick, pick — harder",
+ body:`<p>At Woodpecker’s I announce my turn, because of course I think I can catch eels just as he did. I tie the withe about me, go to a tree, and pick, pick, pick — harder, then so hard that my nose is flattened and my lip split. I catch no eels.</p>
+ <p>There it is: Alger’s answer to why the rabbit’s nose is split. Not a spear-point, not a knife — my own face, used as a tool it never was, against a tree that only opens for a beak.</p>`,
+ lesson:"Etiology as scar tissue: the telling explains my face by my imitation. The mark stays; the eels don’t come.",
+ choices:[
+  {t:"Let old man Turtle, who is visiting, take pity",s:"Alger’s rescuer is not Woodpecker",go:"alger-turtle"}]},
+
+"alger-turtle":{art:"turtle",alt:"Old man Turtle diving and returning with eels",pct:72,
+ tag:"Alger · Chapter 8 (1897)",title:"Turtle dives. I bounce. We are friends forever.",
+ body:`<p>Turtle ties the withe round his own body, dives into the lake, and comes up with a back-load of eels. And I — you know me by now — think: <em>Well, I can do that.</em> I invite him to my place.</p>
+ <p>He is a slow traveller, so I figure I have plenty of time. Withe on, I jump into the water — and every time, I bounce right back. I cannot dive at all. “I have tried and tried,” I tell him. “I guess there are none here.”</p>
+ <p>Turtle knows exactly what the trouble is and says only: “Let me have the withe.” In no time: a back-load of eels, cooked at home. And Alger ends it warm — I liked Turtle so well that we were good friends forever after.</p>`,
+ lesson:"The gentlest ending of the three doors, and the only rescuer who never laughs or leaves disgusted. Kindness, in Alger, is also a variation.",
+ choices:[
+  {t:"Close the Alger door and compare the tellings",s:"The ending table",go:"ending"},
+  {t:"Walk the Leland door",s:"Otter → Woodpecker Girls → Bear",go:"otter-door",door:1},
+  {t:"Walk the Speck door",s:"The same split nose, a harder road after",go:"speck-pond",door:1}]},
+
+"speck-pond":{art:"pond",alt:"Two wigwams facing a pond, otter diving for eels",pct:42,
+ tag:"Speck · Chapter 10 (1915)",title:"Through the Speck door: two wigwams, one pond",
+ body:`<p>Cape Breton, 1915. Speck wrote these tales down from the dictation of Chief Joe Julian of the Sydney band and John Joe of Wycogamagh — collectively; he does not assign this tale to one teller, and neither does the Book.</p>
+ <p>Here Otter and I each live with our grandmother, in two wigwams, with a pond right in front of Otter’s camp. I visit; he asks if I have anything to eat at home; I say no; his grandmother has nothing to cook. So Otter jumps into the pond and catches a nice long string of eels while I watch to see how it is done.</p>
+ <p>“Come over to my camp tomorrow and have dinner.” Next morning my grandmother hangs the pot and says it plainly: “We have nothing, no fish, meat, or anything — but you go out and get something.” I dive. I cannot dive, no matter how hard I try. Otter finds me all wet with nothing to show, jumps in himself, and gets a big string of fish. We dine. He goes home.</p>`,
+ lesson:"Speck compresses Leland’s whole first act into a pond and a morning — no ice slide, no disgusted exit. The bungling is the same; the temperature is different.",
+ choices:[
+  {t:"Next day: visit Woodpecker",s:"Speck keeps the sequence tight",go:"speck-wood"}]},
+
+"speck-wood":{art:"trunk",alt:"Rabbit picking meal from a dry trunk with his nose, woodpecker watching",pct:58,
+ tag:"Speck · Chapter 10 (1915)",title:"Meal from the dry trunk, and my nose splits for good",
+ body:`<p>Woodpecker lives with his grandmother too. She starts for a pot; there is nothing to cook. So Woodpecker goes to the dry tree-trunk in front of the wigwam and picks a quantity of meal out of it, and we all have dinner. I watch how he does it. I invite him over. You can set your watch by me.</p>
+ <p>Next day: pot, grandmother, nothing to cook. I go out with my birch-bark vessel to fill it with meal as he did — picking at the trunk with my nose. After a while Woodpecker comes out to see what ails me, and finds my nose all flattened out and split from trying to break into the wood.</p>
+ <p>So Woodpecker leaves. And Speck’s telling stamps it permanent: <em>ever since then Rabbit has had his nose split.</em></p>`,
+ lesson:"Alger split my lip; Speck splits my nose forever and has the guest simply leave. Same wound, three tellings, three meanings — the Book keeps all of them standing.",
+ choices:[
+  {t:"Stop here, at the split nose",s:"Close the Speck door early",go:"ending"},
+  {t:"Keep going — Speck’s telling does",s:"Out of food, I start stealing eels. Darker from here.",go:"speck-theft",door:1}]},
+
+"speck-theft":{art:"night",alt:"Rabbit at night beside an eel barrel under the moon",pct:70,
+ tag:"Speck · Chapter 10 (1915) — dark passage, not softened",title:"Every second night, I steal Otter’s eels",
+ body:`<p>Being out of food, I think I will go and see Otter and steal some eels. I get into the habit of it — every second night. Towards spring his barrel is getting low, and one morning he finds my tracks around it. “I’m going to kill Rabbit for stealing my eels.”</p>
+ <p>I know what is coming and I have already fled when he reaches my camp. Grandmother tells him the truth — I brought home eels last night and went away — and Otter starts to trail me.</p>
+ <p>No house varnish on this: in Speck’s telling the bungling host becomes a thief, and the pursuit is earned. Other tellings argue my innocence; this one does not, and the disagreement stays in the Book where it belongs.</p>`,
+ lesson:"Imitation failed me, so I took. The tale does not excuse it — it just follows what I do next, which is run and wish.",
+ choices:[
+  {t:"Otter is gaining. Pick up a little chip and wish",s:"The magician-escape begins",go:"speck-chip"}]},
+
+"speck-chip":{art:"chip",alt:"A wigwam with a blind old man inside, otter at the door",pct:80,
+ tag:"Speck · Chapter 10 (1915)",title:"A chip becomes a wigwam. I become an old blind man.",
+ body:`<p>As Otter gains on me I pick up a little chip and say for it to become a wigwam — and it does, and I turn myself into an old man sitting inside, gray-headed and blind. Otter comes to the door, does not know me, and out of pity gathers firewood for me. Has he seen a Rabbit passing? “No,” says the old man.</p>
+ <p>When Otter doubles back, the wigwam is gone. Only a chip remains, and my tracks where I jumped out. “He won’t trick me again!”</p>`,
+ lesson:"Here is the power the dinners never showed: not another body’s trade, but wishing itself. It works — and it is spent on escaping the consequences of theft.",
+ choices:[
+  {t:"Another chip. A house this time.",s:"Verandah, white suit, a paper to read",go:"speck-house"}]},
+
+"speck-house":{art:"house",alt:"A fine house with a gentleman in white on the verandah",pct:88,
+ tag:"Speck · Chapter 10 (1915)",title:"The big gentleman in white has rabbit feet",
+ body:`<p>The chip becomes a house with a verandah, and a big gentleman dressed all in white walks back and forth reading a paper. “Did you see Rabbit?” He appears not to hear. Asked again, he answers in supposed English — the telling keeps the phrase and footnotes it; read it in the Book, where the seam about its spelling is kept honest.</p>
+ <p>But Otter looks hard, and notices the gentleman’s feet. They are a rabbit’s feet. Bread and wine are offered; Otter starts off, thinks better of it, hurries back — house gone, tracks running away. “He won’t trick me again, that’s his last time!”</p>`,
+ lesson:"The disguise is perfect except for the body underneath it. Even my magic cannot give me somebody else’s feet.",
+ choices:[
+  {t:"Run for the head of the bay",s:"A little island, almost jumpable",go:"speck-ship"}]},
+
+"speck-ship":{art:"ship",alt:"A great man-of-war at anchor, otter swimming toward it",pct:95,
+ tag:"Speck · Chapter 10 (1915)",title:"The island becomes a man-of-war",
+ body:`<p>I jump onto the little island and wish it into a big man-of-war. Otter comes out to the shore and sees the ship at anchor, the gentleman in white walking the deck. “You can’t trick me now! You’re the man!” He swims out to board her and kill me.</p>
+ <p>And there Speck’s text, as the Book prints it, stops — on the gentleman’s shout to his sailors about what Otter would be worth over in France. I will not invent the next line. The telling ends mid-threat, with my power at its largest and my position at its worst: a warship, wished up to outrun a debt of stolen eels.</p>`,
+ lesson:"House reading: the bungler and the magician are the same rabbit. Power was never my lack — a trade of my own was.",
+ choices:[
+  {t:"Close the Speck door and compare the tellings",s:"The ending table",go:"ending"},
+  {t:"Walk the Leland door",s:"Where it all started, gentler",go:"otter-door",door:1}]},
+
+ending:{art:"hearth",alt:"Rabbit and grandmother by the hearth, the pot finally full",pct:100,
+ tag:"House ending — comparison, not canon",title:"Three doors, one hunger",
+ body:`<p>However you walked it, you watched the same shape: I am fed by somebody else’s body, I invite them to watch me do it with mine, and somebody — disgusted, laughing, sighing, pitying, or leaving — has to rescue the dinner.</p>
+ <table>
+ <tr><th></th><th>Leland 1884 · Ch. 1</th><th>Alger 1897 · Ch. 8</th><th>Speck 1915 · Ch. 10</th></tr>
+ <tr><td><b>Otter</b></td><td>Ice slide, eels; I nearly drown; he leaves disgusted</td><td>—</td><td>Pond dive; he quietly fishes for me</td></tr>
+ <tr><td><b>Woodpecker</b></td><td>Girls, insect-rice, eel-spear bill, torn pate, laughter</td><td>One woodpecker, eels from a rotten tree; nose flattened, lip split</td><td>Meal from dry trunk; nose split forever; he leaves</td></tr>
+ <tr><td><b>Third act</b></td><td>Mooin the Bear’s foot; many days to heal</td><td>Turtle dives; friends forever</td><td>Eel-theft, chase, chip-wigwam, house, man-of-war</td></tr>
+ </table>
+ <p>That table is house summary — the tellings themselves, with their provenance and their seams, live in the Book. Go read them in their own words, and notice who is telling each one. That, the house keeps saying, is where the meaning sits: rabbit is rabbit, but who tells the story changes how the story is told.</p>`,
+ lesson:"Know which body you are. Invite people to your own table anyway. And when Grandmother sighs, listen the first time.",
+ choices:[
+  {t:"Walk it again — take a different door",s:"Restart from the snow",go:"start"},
+  {t:"Read Chapter 1 in the Book",s:"Leland I–III, the record",go:"__book1",door:1}]}
+};
+
+/* ---------- engine: progress, back, restart, localStorage save ---------- */
+const KEY="mategwas-otter-woodpecker-bear-v1";
+let state={node:"start",history:[],path:[]};
+const stage=document.getElementById("stage"),fill=document.getElementById("fill"),
+ pctLabel=document.getElementById("pctLabel"),sceneLabel=document.getElementById("sceneLabel"),
+ savedNote=document.getElementById("savedNote");
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));
+ savedNote.textContent="Place saved on this device · "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}catch(e){savedNote.textContent="Saving unavailable in this browser."}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));
+ if(s&&NODES[s.node]){state={node:s.node,history:Array.isArray(s.history)?s.history:[],path:Array.isArray(s.path)?s.path:[]};return true}}catch(e){}return false}
+
+function render(){
+ const n=NODES[state.node];if(!n)return;
+ const step=state.history.length+1;
+ sceneLabel.textContent="Scene "+step+" · "+n.tag.split("·")[0].trim();
+ pctLabel.textContent=n.pct+"%";
+ fill.style.width=n.pct+"%";
+ document.getElementById("backBtn").disabled=state.history.length===0;
+ stage.innerHTML=`<article class="card">
+  ${artSVG(n.art,n.alt)}
+  <div class="tagrow"><span class="tag">Invention · Modern Gloss</span><span class="tag src">${n.tag}</span></div>
+  <h2>${n.title}</h2>
+  ${n.body}
+  ${n.lesson?`<div class="lesson"><b>House interpretation — not a source claim</b><br>${n.lesson}</div>`:""}
+  ${state.path.length?`<p class="path">Your road so far: ${state.path.join(" → ")}</p>`:""}
+  <div class="choices">${n.choices.map((c,i)=>
+    `<button type="button" class="choice${c.door?" door":""}" data-i="${i}">${c.t}${c.s?`<small>${c.s}</small>`:""}</button>`).join("")}
+  </div></article>`;
+ stage.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>{
+   const c=n.choices[+btn.dataset.i];
+   if(c.go==="__book1"){location.href="book-of-mategwas.html#cut1";return}
+   if(c.go==="start"){state={node:"start",history:[],path:[]};}
+   else{state.history.push(state.node);state.path.push(c.t.replace(/<[^>]+>/g,""));state.node=c.go;}
+   save();render();window.scrollTo({top:0,behavior:"smooth"});
+ }));
+}
+document.getElementById("backBtn").addEventListener("click",()=>{
+ if(!state.history.length)return;
+ state.node=state.history.pop();state.path.pop();save();render();window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("restartBtn").addEventListener("click",()=>{
+ state={node:"start",history:[],path:[]};
+ try{localStorage.removeItem(KEY)}catch(e){}
+ save();render();window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("bookBtn").addEventListener("click",()=>{location.href="book-of-mategwas.html#cut1"});
+
+/* deep-link for testing/sharing a scene: ?scene=bear-cave (does not overwrite a saved road unless chosen) */
+const q=new URLSearchParams(location.search).get("scene");
+if(q&&NODES[q]){state={node:q,history:[],path:[]};render();savedNote.textContent="Opened at scene “"+q+"” from link."}
+else{const resumed=load();render();
+ if(resumed&&state.node!=="start")savedNote.textContent="Resumed your saved place. Restart any time with ↺.";
+ else save();}
+</script>
+</body>
+</html>
